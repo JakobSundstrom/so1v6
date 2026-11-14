@@ -11,8 +11,9 @@ Raspberry Pi Zero 2 W + IMX477-kamera ombord, ArduPilot-flygkontroller, styrs vi
 | `commands/recipes/` | Sammansatta kommandon (t.ex. inspect_pole) |
 | `core/` | Säkerhetskontroller, batterivakt, MAVLink-anslutning, loggning |
 | `pi/` | systemd-tjänster, installationsskript, Pi-konfiguration |
+| `sim/` | ArduCopter SITL: startskript, smoke test, anvisningar för QGroundControl |
 | `cad/` | STL/STEP/FCStd för låda, lock, hållare m.m. |
-| `logs/` | Utvalda flygloggar för analys |
+| `logs/` | Utvalda flygloggar för analys (bl.a. `logs/sim/` för simulatorn) |
 
 ## Principer
 1. Ett kommando per fil, inga dolda beroenden.

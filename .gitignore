@@ -3,3 +3,21 @@ __pycache__/
 .env
 *.key
 secrets*
+
+# Simulator: processfiler och tunga loggar, men små CSV:er i logs/sim/ ska versionshanteras.
+sim/*.pid
+logs/sim/*.log
+logs/sim/*.BIN
+logs/sim/*.bin
+logs/sim/*.tlog
+logs/sim/eeprom.bin
+logs/sim/*.parm
+*.tlog
+eeprom.bin
+
+logs/sim/**/*.BIN
+logs/sim/**/*.bin
+logs/sim/*.tlog.raw
+*.tlog.raw
+logs/sim/terrain/
+logs/sim/logs/
