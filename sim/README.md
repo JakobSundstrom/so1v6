@@ -17,9 +17,12 @@ Från repots rot, när SITL redan är byggt på den här datorn:
 Hempositionen är Skellefteå (lat 64.7507, lon 20.9528, alt 20 m, nos norrut).
 Valfria flaggor:
 
-- `--wipe` – rensa SITL-EEPROM och börja med fabriksparametrar
+- `--wipe` – rensa SITL-EEPROM och börja med defaults (använd efter byte av ram eller batteriparametrar)
 - `--speedup N` – kör simulationen N gånger snabbare
-- `--expose-tailscale` – publicera QGroundControl-porten på Tailscale (se nedan)
+- `--frame so1v6` – SO1V6-ram och Tattu 2200 6S (standard)
+- `--frame generic` – ursprunglig generisk + quad, utan Tattu-parametrar
+- `--expose-tailscale` – publicera QGroundControl-porten på Tailscale (se nedan).
+  Använd bara om serve inte redan kör; rör inte en befintlig serve-regel.
 
 Stoppa med:
 
@@ -44,6 +47,35 @@ CIRCLE så att höjden hålls, sedan släpps RC vid RTL.
 | UDP `127.0.0.1:14550` | MAVProxy skickar hit (lokal GCS lyssnar med `udpin`) |
 | TCP `0.0.0.0:5770` | MAVProxy `tcpin`, avsedd för QGroundControl |
 
+## Ram och batteri
+
+Standardmodellen är `sim/frames/so1v6.json`: 855 g, 5-tums X (BetaFlightX),
+iFlight XING2 2207 1750KV, HQ Ethix S5 5x4x3 och Tattu R-Line V5 2200 mAh 6S.
+Värden, källor och osäkerheter står i `sim/frames/README.md`.
+
+SITL startas med `--model bfx:<sökväg.json relativ till logs/sim/>` (Copter 4.7.2,
+se `SIM_Frame.cpp`). Absolut sökväg fungerar inte: SITL stryker inledande `/`. Parametrarna i `sim/params/so1v6_tattu2200.parm` laddas
+som tillägg till ArduPilots `copter.parm` (kommaseparerade `--defaults`).
+Där finns bland annat:
+
+- `BATT_CAPACITY=2200`, `SIM_BATT_CAP_AH=2.2`, `SIM_BATT_VOLTAGE=25.2`
+- Låg nivå 21,0 V / 550 mAh kvar (25 %) → RTL (`BATT_FS_LOW_ACT=2`)
+- Kritisk nivå 20,4 V / 330 mAh kvar (15 %) → Land (`BATT_FS_CRT_ACT=1`)
+- `MOT_BAT_VOLT_MIN/MAX` för 6S (19,8 / 25,2 V) i stället för 3S i `copter.parm`
+- `FRAME_TYPE=12` (BetaFlightX), måste matcha `--model bfx`
+
+Samma `BATT_*` bör sättas på den riktiga flygkontrollern när Tattun används.
+Filen rör bara simulatorn; rör inte Pi:n eller den riktiga FC:n.
+
+Varje omstart av SITL börjar med fullt batteri. Smoke test och
+`hover_endurance.py` nollställer dessutom SoC i början (ändrar
+`SIM_BATT_VOLTAGE` / `SIM_BATT_CAP_AH` så att SITL-modellen återinitieras,
+plus `MAV_CMD_BATTERY_RESET` för FC-monitorn). Hoppa över med
+`--no-reset-battery`.
+
+Efter att ha bytt ram eller batteriparametrar: starta en gång med `--wipe`
+så att inte gamla 3S-värden sitter kvar i SITL-EEPROM under `logs/sim/`.
+
 ## Smoke test
 
 Med simulatorn igång:
@@ -52,12 +84,42 @@ Med simulatorn igång:
 python3 sim/smoke_test.py
 ```
 
-Testet väntar på GPS-fix och EKF, sätter GUIDED, armar, lyfter till 50 m,
-flyger ungefär ett varv i CIRCLE med 20 m radie, gör RTL och bekräftar att
-farkosten är landad och disarmad. Höjd, läge och batteri skrivs till
-`logs/sim/smoke_test.csv`.
+Testet nollställer batteriet till 100 %, väntar på GPS-fix och EKF, sätter
+GUIDED, armar, lyfter till 50 m, flyger ungefär ett varv i CIRCLE med 20 m
+radie, gör RTL och bekräftar att farkosten är landad och disarmad. Höjd,
+läge, batteri, ström och gas skrivs till `logs/sim/smoke_test.csv`.
+
+## Hovringsuthållighet
+
+```bash
+python3 sim/hover_endurance.py          # standard: --speedup 5, nollställ batteri
+```
+
+Lyfter till 10 m, hovrar tills 25 % reserv eller låg-failsafe (RTL) och
+skriver tid, medelgas, ström och spänning till
+`logs/sim/hover_endurance.csv`. Återställer `SIM_SPEEDUP` till 1 när testet
+är klart, så att QGroundControl inte lämnas i snabbspolning.
+
+## Första valideringen med SO1V6-ramen (2026-11-15)
+
+Körd mot Copter 4.7.2, hem i Skellefteå, Tattu 2200-parametrar, speedup 1
+för smoke test och speedup 5 för hovring (återställd till 1 efteråt).
+
+**Smoke test** (`sim/smoke_test.py`): 24,9 s till 50 m, cirkel 50,0–50,3 m
+i 18,3 s, RTL+landning 60,4 s, totalt 118 s. Batteri 100 % → 88 %
+(takeoff 3, cirkel 2, RTL 7 procentenheter). Mot slutet av stigningen:
+gas 20,2 %, 8,51 A, 24,88 V. I cirkeln: gas 22,0 %, 9,38 A, 24,62 V.
+`MOT_THST_HOVER` inlärd till 0,224.
+
+**Hovringsuthållighet** (`sim/hover_endurance.py`): medelgas 23,3 %,
+medelström 10,02 A, 23,01 V. Låg-failsafe (RTL) efter **9,52 min** på
+20,91 V och 26 % kvar — spänningströskeln 21,0 V under last kom strax
+före kapacitetströskeln 550 mAh (25 %). Det ligger i överkant av den
+tidigare grova skattningen 6–9 min. SITL:s LiPo-kurva och hovringsström
+är fortfarande en uppskattning tills de kalibreras mot en riktig Tattu-logg.
 
 ## QGroundControl på Macen
+
 
 För att se drönaren på en karta i QGroundControl:
 
@@ -81,10 +143,11 @@ Lokalt har vi testat att:
 - En anslutning via `tailscale nc <app-tailscale-ip> 5770` når MAVProxy när serve
   är igång (se testanteckning vid första körningen).
 
-**Anslutning från Macen / QGroundControl är inte testad ännu.** Det kräver att
-Tailscale-appen körs på Macen mot samma konto, och att någon faktiskt öppnar
-QGC där. Direkt TCP till `<app-tailscale-ip>:5770` utan `tailscale serve` ska du
-inte räkna med i userspace-läge.
+Anslutning från Macen går via `tailscale serve --tcp 5770` på den här datorn
+och en reläprocess på Macen som återansluter automatiskt. Direkt TCP till
+`<app-tailscale-ip>:5770` utan `tailscale serve` ska du inte räkna med i
+userspace-läge. Rör inte en redan igångvarande serve-regel när du startar
+om bara SITL/MAVProxy.
 
 Efter omstart av den här datorn måste userspace-tailscaled startas igen
 (det finns ingen systemd här):
@@ -114,9 +177,16 @@ pip3 install --user pymavlink MAVProxy empy==3.3.4 pexpect
 
 ## Begränsningar
 
-- Fysiken är en generisk quad, inte exakt SO1V6:s vikt och motorer.
-- Batterisiffror kommer från SITL:s egen modell och måste kalibreras mot
-  riktiga flygningar.
-- Kameran och Pi-hårdvaran simuleras inte.
+- Fysiken är en uppskattad SO1V6-ram (vikt, 5-tumsprop, 6S, Tattu 2200),
+  inte en kalibrering mot en riktig flygning. Hovringsström, luftmotstånd
+  och packresistans har störst osäkerhet. Kalibrera mot Tattu-logg när den
+  finns.
+- Batterikurvan är SITL:s generiska LiPo-tabell (vilospänning per cell),
+  inte en mätning av just den här Tattu-packens spänningskurva.
+- Kameran och Pi-hårdvaran simuleras inte (deras lilla tomgångsström är
+  bara inbakad grovt i hovringsströmmen).
 - Flygkontrollerns riktiga parameterfil är inte inläst än; SITL körs med
-  standardparametrar (plus CIRCLE-radie 20 m i smoke testet).
+  `copter.parm` plus `so1v6_tattu2200.parm` (och CIRCLE-radie 20 m i
+  smoke testet).
+- `stop_sim.sh` rör inte `tailscale serve`. Lämna serve igång så länge
+  QGroundControl på Macen ska kunna återansluta till port 5770.

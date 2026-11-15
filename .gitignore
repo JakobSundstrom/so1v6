@@ -21,3 +21,7 @@ logs/sim/*.tlog.raw
 *.tlog.raw
 logs/sim/terrain/
 logs/sim/logs/
+
+# SITL-kraschdumpar från misslyckade starter
+logs/sim/dumpstack.sh_*
+logs/sim/dumpcore.sh_*

@@ -1,0 +1,55 @@
+# Batteri- och ramparametrar för SO1V6 SITL med Tattu R-Line V5 2200 mAh 6S.
+# Laddas som tillägg till ArduPilots copter.parm:
+#   --defaults copter.parm,/sökväg/so1v6_tattu2200.parm
+#
+# Samma BATT_* bör sättas på den riktiga flygkontrollern när Tattun används.
+# Den här filen rör bara simulatorn. Rör inte Pi:n eller den riktiga FC:n.
+
+# Analog spänningsövervakning (samma typ som i copter.parm).
+BATT_MONITOR 4
+
+# Kapacitet 2200 mAh. SITL sätter också detta från ramfilens battCapacityAh
+# som default, men vi låser värdet här.
+BATT_CAPACITY 2200
+
+# SITL-batterimodellen. 0 skulle betyda oändlig kapacitet (konstant spänning).
+# Att ändra SIM_BATT_VOLTAGE eller SIM_BATT_CAP_AH i drift nollställer SoC.
+SIM_BATT_CAP_AH 2.2
+SIM_BATT_VOLTAGE 25.2
+
+# Låg nivå: 3,50 V/cell under last. Vid 25 % SoC är vilospänningen i
+# SITL-tabellen ca 3,50 V/cell (21,0 V). Med 10 A och 0,024 Ω packresistans
+# sjunker det ytterligare ~0,24 V, så varningen kan komma strax före 25 %.
+BATT_LOW_VOLT 21.0
+
+# Kritisk nivå: 3,40 V/cell under last. Under det ökar risken för cellskada
+# och att spänningen störtar. Lämnar marginal till 3,3 V/cell.
+BATT_CRT_VOLT 20.4
+
+# 25 % reserv = 550 mAh kvar. Låg nivå (RTL) triggas där.
+# ArduPilot jämför återstående kapacitet, inte förbrukad.
+BATT_LOW_MAH 550
+
+# Kritisk nivå (Land) vid 15 % kvar = 330 mAh, om RTL inte hunnit hem.
+# Inte samma tröskel som LOW, annars skulle Land ta över direkt.
+BATT_CRT_MAH 330
+
+# Copter: 2 = RTL, 1 = Land (se AP_BattMonitor_Params).
+BATT_FS_LOW_ACT 2
+BATT_FS_CRT_ACT 1
+
+# 6S-spänningskompensation för motorerna. copter.parm har 3S (9,6 / 12,8 V).
+# Utan de här värdena blir gasen fel när packspänningen är ~25 V.
+MOT_BAT_VOLT_MIN 19.8
+MOT_BAT_VOLT_MAX 25.2
+
+# Startgissning för hovringsgas, samma som ramfilens hoverThrOut.
+# Copter lär om värdet i luften (MOT_HOVER_LEARN).
+MOT_THST_HOVER 0.22
+MOT_THST_EXPO 0.65
+MOT_SPIN_MIN 0.15
+MOT_SPIN_MAX 0.95
+
+# BetaFlight X, måste matcha --model bfx. copter.parm har FRAME_TYPE 0 (Plus).
+FRAME_CLASS 1
+FRAME_TYPE 12

@@ -1,0 +1,62 @@
+# SO1V6 SITL-ram: 5-tums X (BetaFlightX) med Tattu R-Line V5 2200 mAh 6S.
+# Laddas med: arducopter --model bfx:/absolut/sökväg/so1v6.json
+# Fält och källor förklaras i sim/frames/README.md.
+# Värdena är en uppskattning tills de kalibreras mot en riktig Tattu-flygning.
+
+{
+    # Total flygvikt med Tattu 2200. Tidigare ~0,750 kg med 247 g 1500 mAh-pack;
+    # torrvikt ~0,503 kg. 0,503 + 0,358 (Tattu typvikt) ≈ 0,861 kg, avrundat
+    # till 0,855 kg enligt den överenskomna uppskattningen (osäkerhet ca ±30 g).
+    "mass" : 0.855,
+
+    # Motor-till-motor-diagonal för typisk 5-tumsram (220 mm). Inte uppmätt på SO1V6 ännu.
+    "diagonal_size" : 0.22,
+
+    # Referens för luftmotstånd (inget eget flygtest finns än).
+    # 10 m/s och 18° lutar som en rimlig förflyttning, inte racertempo.
+    # refVoltage/refCurrent är däremot Hovringsvärden: SITL använder
+    # refCurrent*refVoltage som hover_power när den räknar power_factor
+    # (se libraries/SITL/SIM_Frame.cpp), så hovringsström ger rätt uthållighet.
+    "refSpd" : 10.0,
+    "refAngle" : 18.0,
+    "refVoltage" : 23.0,
+    "refCurrent" : 10.0,
+    "refAlt" : 20,
+    "refTempC" : 15,
+    # Packresistans: 4 mΩ/cell * 6 = 0,024 Ω. Återförsäljare anger ibland
+    # ~1,3 mΩ/cell för R-Line V5, vilket är ovanligt lågt och overifierat.
+    # 4 mΩ/cell är en konservativ mitt-i-livet-skattning för ett 2200 mAh-pack.
+    "refBatRes" : 0.024,
+
+    # Fulladdad 6S LiPo (4,2 V/cell).
+    "maxVoltage" : 25.2,
+
+    # Tattu R-Line V5 2200 mAh = 2,2 Ah (48,84 Wh nominellt).
+    "battCapacityAh" : 2.2,
+
+    # MOT_THST_EXPO, typiskt 0,65 för 5-tumspropeller.
+    "propExpo" : 0.65,
+
+    # Inspektionsdrönare, inte freestyle. max gissad girhastighet.
+    "refRotRate" : 200,
+
+    # Förväntad CTUN.ThO i hovring. XING2 2207 1750KV / 6S / 5" ger ca 588 g
+    # och 7,5 A per motor vid 50 % (GF51466-bänk). Hovring 214 g/motor ligger
+    # tydligt under 50 %, runt 20–25 % gas.
+    "hoverThrOut" : 0.22,
+
+    "pwmMin" : 1000,
+    "pwmMax" : 2000,
+    "spin_min" : 0.15,
+    "spin_max" : 0.95,
+    "slew_max" : 150,
+
+    # Fyra 5-tumspropellrar: 4 * π * (5*0,0254/2)² = 0,0507 m².
+    # (ArduPilots exempel freestyle.json har 0,204, vilket är diameter som radie.)
+    "disc_area" : 0.0507,
+
+    # Öppna propellrar, samma storleksordning som 5-tumsexemplet.
+    "mdrag_coef" : 0.10,
+
+    "num_motors" : 4
+}

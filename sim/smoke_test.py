@@ -12,6 +12,7 @@ eller flygkontrollern.
 Användning (simulatorn måste redan köra):
     python3 sim/smoke_test.py
     python3 sim/smoke_test.py --conn tcp:127.0.0.1:5762
+    python3 sim/smoke_test.py --no-reset-battery   # behåll aktuellt SoC
 """
 from __future__ import annotations
 
@@ -48,6 +49,9 @@ class FlightLog:
                 "alt_m",
                 "battery_pct",
                 "voltage_v",
+                "current_a",
+                "throttle_pct",
+                "consumed_mah",
                 "armed",
                 "lat",
                 "lon",
@@ -65,6 +69,9 @@ class FlightLog:
             "alt_m": f"{state.get('alt_m', float('nan')):.2f}",
             "battery_pct": f"{state.get('battery_pct', float('nan')):.1f}",
             "voltage_v": f"{state.get('voltage_v', float('nan')):.2f}",
+            "current_a": f"{state.get('current_a', float('nan')):.2f}",
+            "throttle_pct": f"{state.get('throttle_pct', float('nan')):.1f}",
+            "consumed_mah": f"{state.get('consumed_mah', float('nan')):.0f}",
             "armed": int(bool(state.get("armed"))),
             "lat": f"{state.get('lat', float('nan')):.7f}",
             "lon": f"{state.get('lon', float('nan')):.7f}",
@@ -79,6 +86,9 @@ class FlightLog:
                 "mode": row["mode"],
                 "alt_m": float(row["alt_m"]),
                 "battery_pct": float(row["battery_pct"]),
+                "voltage_v": float(row["voltage_v"]),
+                "current_a": float(row["current_a"]),
+                "throttle_pct": float(row["throttle_pct"]),
                 "armed": int(row["armed"]),
             }
         )
@@ -112,6 +122,8 @@ def connect(conn: str) -> mavutil.mavfile:
         mavutil.mavlink.MAVLINK_MSG_ID_EXTENDED_SYS_STATE,
         mavutil.mavlink.MAVLINK_MSG_ID_BATTERY_STATUS,
         mavutil.mavlink.MAVLINK_MSG_ID_VFR_HUD,
+        mavutil.mavlink.MAVLINK_MSG_ID_SERVO_OUTPUT_RAW,
+        mavutil.mavlink.MAVLINK_MSG_ID_SYSTEM_TIME,
     ):
         master.mav.command_long_send(
             master.target_system,
@@ -149,6 +161,8 @@ def poll(master: mavutil.mavfile, state: dict, timeout: float = 0.2, hold_rc: bo
             # Relativ höjd i VFR_HUD.alt är MSL; föredra GLOBAL_POSITION_INT.
             state["heading"] = msg.heading
             state["climb"] = msg.climb
+            # 0–100, ungefär CTUN.ThO * 100.
+            state["throttle_pct"] = float(msg.throttle)
         elif t == "GPS_RAW_INT":
             state["fix_type"] = msg.fix_type
             state["satellites"] = msg.satellites_visible
@@ -160,12 +174,31 @@ def poll(master: mavutil.mavfile, state: dict, timeout: float = 0.2, hold_rc: bo
                 state["battery_pct"] = float(msg.battery_remaining)
             if msg.voltage_battery > 0:
                 state["voltage_v"] = msg.voltage_battery / 1000.0
+            # current_battery är i cA (0,01 A), -1 om okänt.
+            if msg.current_battery >= 0:
+                state["current_a"] = msg.current_battery / 100.0
         elif t == "BATTERY_STATUS":
             if msg.battery_remaining >= 0:
                 state["battery_pct"] = float(msg.battery_remaining)
             volts = [v for v in msg.voltages if 0 < v < 65535]
             if volts:
                 state["voltage_v"] = sum(volts) / 1000.0
+            if msg.current_battery >= 0:
+                state["current_a"] = msg.current_battery / 100.0
+            if msg.current_consumed >= 0:
+                state["consumed_mah"] = float(msg.current_consumed)
+        elif t == "SERVO_OUTPUT_RAW":
+            pwms = [getattr(msg, f"servo{i}_raw", 0) or 0 for i in range(1, 5)]
+            live = [v for v in pwms if v > 0]
+            if live:
+                state["motor_pwm"] = list(pwms)
+                state["motor_pwm_avg"] = sum(live) / len(live)
+        elif t == "SYSTEM_TIME":
+            if msg.time_boot_ms:
+                state["time_boot_ms"] = int(msg.time_boot_ms)
+        elif t == "HEARTBEAT" and msg.get_srcSystem() == master.target_system and getattr(msg, "time_boot_ms", 0):
+            # Certain dialects may not have this on HEARTBEAT; SYSTEM_TIME is preferred.
+            pass
         elif t == "EXTENDED_SYS_STATE":
             state["landed_state"] = msg.landed_state
         elif t == "STATUSTEXT":
@@ -249,6 +282,71 @@ def set_param(master, name: str, value: float) -> None:
     print(f"  (ingen bekräftelse på {name}, fortsätter)")
 
 
+def get_param(master, name: str, timeout: float = 3.0) -> float | None:
+    master.mav.param_request_read_send(
+        master.target_system,
+        master.target_component,
+        name.encode("ascii"),
+        -1,
+    )
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        msg = master.recv_match(type="PARAM_VALUE", blocking=True, timeout=0.5)
+        if msg is None:
+            continue
+        ident = msg.param_id
+        if isinstance(ident, bytes):
+            ident = ident.decode("ascii", "replace")
+        ident = ident.split("\x00", 1)[0]
+        if ident == name:
+            return float(msg.param_value)
+    return None
+
+
+def reset_sitl_battery(master, voltage: float = 25.2, capacity_ah: float = 2.2) -> None:
+    """Nollställ SITL-batteriet till fullt och FC:ns förbrukade mAh till 100 %.
+
+    SITL återinitierar SoC när SIM_BATT_VOLTAGE eller SIM_BATT_CAP_AH *ändras*
+    (SIM_Frame.cpp / SIM_Battery.cpp). Sätter därför först ett avvikande värde
+    och sedan målvärdet. MAV_CMD_BATTERY_RESET nollställer FC-monitorn, som
+    annars skulle komma ihåg förbrukad mAh.
+    """
+    print(f"Nollställer SITL-batteri till {voltage:.1f} V, {capacity_ah:.1f} Ah (100 %)")
+    # Tvinga en förändring så att SITL detekterar den.
+    set_param(master, "SIM_BATT_VOLTAGE", voltage - 0.15)
+    time.sleep(0.2)
+    set_param(master, "SIM_BATT_VOLTAGE", voltage)
+    set_param(master, "SIM_BATT_CAP_AH", max(0.1, capacity_ah - 0.01))
+    time.sleep(0.2)
+    set_param(master, "SIM_BATT_CAP_AH", capacity_ah)
+    master.mav.command_long_send(
+        master.target_system,
+        master.target_component,
+        mavutil.mavlink.MAV_CMD_BATTERY_RESET,
+        0,
+        65535,  # alla batterier
+        100,    # procent
+        0, 0, 0, 0, 0,
+    )
+    ack = master.recv_match(type="COMMAND_ACK", blocking=True, timeout=3)
+    if ack is None:
+        print("  (ingen ACK för MAV_CMD_BATTERY_RESET)")
+    elif ack.result != mavutil.mavlink.MAV_RESULT_ACCEPTED:
+        print(f"  MAV_CMD_BATTERY_RESET result={ack.result}")
+    # Vänta tills rapporterad nivå är nära 100 %.
+    deadline = time.time() + 8
+    state: dict = {}
+    while time.time() < deadline:
+        poll(master, state, 0.3, hold_rc=False)
+        pct = state.get("battery_pct")
+        if isinstance(pct, (int, float)) and pct >= 98:
+            print(f"  Batteri nollställt: {pct:.1f} %, {state.get('voltage_v', float('nan')):.2f} V")
+            return
+    print(
+        f"  Varning: batteriet visade {state.get('battery_pct')} % efter nollställning, fortsätter."
+    )
+
+
 def send_rc(master, roll=1500, pitch=1500, throttle=1500, yaw=1500) -> None:
     """Håll pinnarna i mittläge så CIRCLE inte sjunker p.g.a. tom gas."""
     master.mav.rc_channels_override_send(
@@ -281,7 +379,18 @@ def gps_ok(state: dict) -> bool:
     return (state.get("fix_type") or 0) >= 3
 
 
-def run(conn: str, csv_path: Path) -> int:
+def _phase_mean(rows: list[dict], phase: str, field: str) -> float | None:
+    vals = [
+        r[field]
+        for r in rows
+        if r["phase"] == phase and field in r and not math.isnan(r[field])
+    ]
+    if not vals:
+        return None
+    return sum(vals) / len(vals)
+
+
+def run(conn: str, csv_path: Path, reset_battery: bool = True) -> int:
     t0 = time.time()
     log = FlightLog(csv_path)
     state: dict = {
@@ -290,6 +399,9 @@ def run(conn: str, csv_path: Path) -> int:
         "alt_m": float("nan"),
         "battery_pct": float("nan"),
         "voltage_v": float("nan"),
+        "current_a": float("nan"),
+        "throttle_pct": float("nan"),
+        "consumed_mah": float("nan"),
         "lat": float("nan"),
         "lon": float("nan"),
         "fix_type": None,
@@ -302,6 +414,11 @@ def run(conn: str, csv_path: Path) -> int:
         master = connect(conn)
         poll(master, state, 1.0)
         log.write(t0, "connect", state)
+
+        if reset_battery:
+            reset_sitl_battery(master)
+            poll(master, state, 1.0)
+            log.write(t0, "battery_reset", state)
 
         wait_until(
             master,
@@ -362,6 +479,9 @@ def run(conn: str, csv_path: Path) -> int:
         summary["t_to_50m_s"] = time.time() - t_takeoff
         summary["alt_after_takeoff"] = state.get("alt_m")
         summary["batt_after_takeoff"] = state.get("battery_pct")
+        summary["volt_after_takeoff"] = state.get("voltage_v")
+        summary["current_after_takeoff"] = state.get("current_a")
+        summary["throttle_after_takeoff"] = state.get("throttle_pct")
 
         print("Byter till CIRCLE (radie 20 m)")
         set_mode(master, "CIRCLE")
@@ -462,6 +582,30 @@ def run(conn: str, csv_path: Path) -> int:
         batt("cirkel", "batt_after_takeoff", "batt_after_circle")
         batt("RTL/landning", "batt_after_circle", "batt_end")
         batt("hela flygningen", "batt_start", "batt_end")
+        # Medelvärden i slutet av takeoff / under cirkeln (närmaste hovring).
+        for phase, label in (("takeoff", "slutet av stigning / 50 m"), ("circle", "cirkel")):
+            thr = _phase_mean(log.rows, phase, "throttle_pct")
+            cur = _phase_mean(log.rows, phase, "current_a")
+            volt = _phase_mean(log.rows, phase, "voltage_v")
+            parts = []
+            if thr is not None:
+                parts.append(f"gas {thr:.1f} %")
+                summary[f"throttle_mean_{phase}"] = thr
+            if cur is not None:
+                parts.append(f"ström {cur:.2f} A")
+                summary[f"current_mean_{phase}"] = cur
+            if volt is not None:
+                parts.append(f"spänning {volt:.2f} V")
+                summary[f"voltage_mean_{phase}"] = volt
+            if parts:
+                print(f"  {label}: " + ", ".join(parts))
+        try:
+            hover = get_param(master, "MOT_THST_HOVER")
+            if hover is not None:
+                summary["mot_thst_hover"] = hover
+                print(f"  MOT_THST_HOVER (inlärd/start): {hover:.3f} ({hover*100:.1f} %)")
+        except Exception as exc:
+            print(f"  (kunde inte läsa MOT_THST_HOVER: {exc})")
         if summary.get("home_lat") is not None:
             print(f"  Hem (SITL): {summary.get('home_lat'):.6f}, {summary.get('home_lon'):.6f}")
         if "circle_heading_deg" in summary:
@@ -486,8 +630,15 @@ def main() -> int:
     p = argparse.ArgumentParser(description="Smoke test för SO1V6 ArduCopter SITL")
     p.add_argument("--conn", default=DEFAULT_CONN, help=f"MAVLink-anslutning (standard {DEFAULT_CONN})")
     p.add_argument("--csv", default=str(DEFAULT_CSV), help="Sökväg till CSV-logg")
+    p.add_argument(
+        "--no-reset-battery",
+        dest="reset_battery",
+        action="store_false",
+        help="Behåll aktuellt batteri (standard är att nollställa till 100 %)",
+    )
+    p.set_defaults(reset_battery=True)
     args = p.parse_args()
-    return run(args.conn, Path(args.csv))
+    return run(args.conn, Path(args.csv), reset_battery=args.reset_battery)
 
 
 if __name__ == "__main__":
