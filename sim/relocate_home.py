@@ -107,37 +107,95 @@ def _stop_sitl_only(pid: int, timeout: float = 6.0) -> None:
     time.sleep(0.2)
 
 
+def sitl_detach_command(
+    *,
+    bin_path: str,
+    model: str,
+    speedup: float,
+    home: str,
+    defaults: str,
+    log_path: str,
+) -> tuple[list[str], str]:
+    """Bash-rad som startar arducopter helt fristående (setsid + nohup).
+
+    Returnerar (argv till subprocess.run, skalsträngen). Argumenten skickas
+    som "$1".."$6" så sökvägar inte interpoleras i skalet. echo $! ger PID.
+    """
+    shell = (
+        'setsid nohup "$1" --model "$2" --speedup "$3" --home "$4" '
+        '--serial0 tcp:0 -I0 --defaults "$5" >>"$6" 2>&1 < /dev/null & '
+        'echo $!'
+    )
+    argv = ["bash", "-c", shell, "--", str(bin_path), str(model), str(speedup), str(home), str(defaults), str(log_path)]
+    return argv, shell
+
+
+def _pid_from_port(port: int) -> int | None:
+    try:
+        out = subprocess.check_output(["ss", "-ltnp"], text=True, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    for line in out.splitlines():
+        if f":{port}" in line and "pid=" in line:
+            try:
+                return int(line.split("pid=")[1].split(",")[0])
+            except (IndexError, ValueError):
+                return None
+    return None
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
+
+
 def _start_sitl(lat: float, lon: float, alt: float, hdg: float, speedup: float = 1.0) -> int:
+    """Startar arducopter fristående så den överlever att ruttplaneraren startas om."""
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     if not SITL_BIN.is_file():
         raise RuntimeError(f"Hittar inte SITL-binären: {SITL_BIN}")
-    args = [
-        str(SITL_BIN),
-        "--model", f"bfx:{FRAME_REL}",
-        "--speedup", str(speedup),
-        "--home", f"{lat:.8f},{lon:.8f},{alt:.1f},{hdg:.1f}",
-        "--serial0", "tcp:0",
-        "-I0",
-        "--defaults", DEFAULTS,
-    ]
-    log.info("Startar SITL med hem %s", args[args.index("--home") + 1])
-    logf = (LOG_DIR / "sitl.log").open("ab")
-    proc = subprocess.Popen(
-        args,
-        cwd=str(LOG_DIR),
-        stdout=logf,
-        stderr=subprocess.STDOUT,
-        stdin=subprocess.DEVNULL,
-        start_new_session=True,
+    home = f"{lat:.8f},{lon:.8f},{alt:.1f},{hdg:.1f}"
+    log_path = LOG_DIR / "sitl.log"
+    argv, _shell = sitl_detach_command(
+        bin_path=str(SITL_BIN),
+        model=f"bfx:{FRAME_REL}",
+        speedup=speedup,
+        home=home,
+        defaults=DEFAULTS,
+        log_path=str(log_path),
     )
-    PID_FILE.write_text(str(proc.pid) + "\n", encoding="utf-8")
+    log.info("Startar SITL fristående (setsid nohup) med hem %s", home)
+    result = subprocess.run(
+        argv,
+        cwd=str(LOG_DIR),
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    lines = [ln.strip() for ln in result.stdout.splitlines() if ln.strip()]
+    if not lines:
+        raise RuntimeError(f"SITL-start gav ingen PID. stderr={result.stderr!r}. Se logs/sim/sitl.log")
+    try:
+        pid = int(lines[-1])
+    except ValueError as exc:
+        raise RuntimeError(f"Kunde inte tolka SITL-PID ur {result.stdout!r}") from exc
+    PID_FILE.write_text(str(pid) + "\n", encoding="utf-8")
     t0 = time.time()
     while time.time() - t0 < 15:
-        if proc.poll() is not None:
-            raise RuntimeError(f"SITL dog under omstart (kod {proc.returncode}). Se logs/sim/sitl.log")
         if _listening(SITL_TCP) and _listening(SITL_TCP2):
-            log.info("SITL lyssnar på %s och %s (PID %s)", SITL_TCP, SITL_TCP2, proc.pid)
-            return proc.pid
+            real = _pid_from_port(SITL_TCP) or pid
+            if real != pid:
+                log.info("setsid-PID %s, faktisk arducopter-PID %s", pid, real)
+                PID_FILE.write_text(str(real) + "\n", encoding="utf-8")
+                pid = real
+            log.info("SITL lyssnar på %s och %s (PID %s)", SITL_TCP, SITL_TCP2, pid)
+            return pid
+        # setsid kan ha forkat; ursprungs-PID kan vara död medan barnet lever.
+        if not _pid_alive(pid) and not _pid_from_port(SITL_TCP):
+            raise RuntimeError("SITL dog under omstart. Se logs/sim/sitl.log")
         time.sleep(0.2)
     raise RuntimeError("SITL lyssnade inte på 5760/5762 efter omstart. Se logs/sim/sitl.log")
 

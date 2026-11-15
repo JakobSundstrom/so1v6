@@ -1,5 +1,21 @@
 # Ändringslogg
 
+## 2026-11-15 (spara och pusha simuleringar)
+- Varje **Simulera** i ruttplaneraren skapar en mapp
+  `simuleringar/<ÅÅÅÅ-MM-DD_HHMM>_<namn>/` med `plan.json` (hem och
+  parametrar), exporterad `.plan`, `track.csv` (ca 1 Hz), `summary.json`
+  (start/slut i Europe/Stockholm, sträcka, maxhöjd, batteri och mAh mot
+  kalkyl, utfall) och en kort `README.md`. När flygningen tar slut
+  (landad, RTL, avbruten eller fel) committas mappen och pushas till
+  GitHub i en bakgrundstråd. Ett git-fel loggas och fäller inte appen.
+- Äldre körningar utan inspelare kan återskapas från SITL-dataflash:
+  `python3 -m app.backfill --since 2026-11-15T16:30:00`. Sådana mappar
+  markeras `kalla: "återskapad från SITL-BIN"`.
+- `relocate_home.py` startar arducopter med `setsid nohup` via ett kort
+  skal, så SITL överlever att ruttplaneraren startas om. MAVProxy och
+  port 5770 lämnas orörda som tidigare.
+
+
 ## 2026-11-15 (startpunkten först, hela flygvägen)
 - Första klicket i en tom karta sätter startpunkten. Därefter läggs
   stolpar eller vägpunkter. Ingen automatisk hem-gissning 40 m bakom

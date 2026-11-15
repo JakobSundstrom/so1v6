@@ -14,6 +14,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "sim"))
 
+from app.recorder import TrackSampler, record_and_push
 from core.geo import distance_m
 from core.mission import build_mission_items, set_sim_geofence, upload_mission
 from core.plan import Plan
@@ -71,6 +72,8 @@ class SimRunner:
             "battery_pct": None,
             "voltage_v": None,
             "current_a": None,
+            "consumed_mah": None,
+            "groundspeed": None,
             "t_boot_ms": None,
             "updated_s": time.time(),
         }
@@ -96,17 +99,25 @@ class SimRunner:
         tel["job"] = job
         return tel
 
-    def request_simulate(self, plan: Plan, wait_qgc: float = 5.0, reset_battery: bool = True) -> None:
+    def request_simulate(
+        self,
+        plan: Plan,
+        wait_qgc: float = 5.0,
+        reset_battery: bool = True,
+        name: str = "rutt",
+        preflight=None,
+        route: dict | None = None,
+    ) -> None:
         with self._lock:
             state = self.job.get("state")
             armed = self.telemetry.get("armed")
-        if state in ("uploading", "flying", "rtl"):
+        if state in ("uploading", "flying", "rtl", "starting", "wait_gps", "arming", "move_home"):
             raise RuntimeError(f"En simulering pågår redan ({state}). Avbryt först.")
         if armed:
             raise RuntimeError("Farkosten är redan armad i SITL. Avbryt/RTL och vänta på landning.")
         self._abort.clear()
-        self._cmd.put(("simulate", plan, wait_qgc, reset_battery))
-        log.info("Simulering köad (%s, %d punkter)", plan.mode, len(plan.points))
+        self._cmd.put(("simulate", plan, wait_qgc, reset_battery, name, preflight, route))
+        log.info("Simulering köad (%s, %d punkter, namn=%s)", plan.mode, len(plan.points), name)
 
     def request_rtl(self) -> None:
         self._abort.set()
@@ -157,6 +168,8 @@ class SimRunner:
             "battery_pct": float("nan"),
             "voltage_v": float("nan"),
             "current_a": float("nan"),
+            "consumed_mah": float("nan"),
+            "groundspeed": float("nan"),
         }
         # Återanvänd senaste kända värden så fält inte blinkar tomma.
         with self._lock:
@@ -185,6 +198,8 @@ class SimRunner:
             "battery_pct": _fin(state.get("battery_pct")),
             "voltage_v": _fin(state.get("voltage_v")),
             "current_a": _fin(state.get("current_a")),
+            "consumed_mah": _fin(state.get("consumed_mah")),
+            "groundspeed": _fin(state.get("groundspeed")),
             "updated_s": time.time(),
         }
         with self._lock:
@@ -208,7 +223,7 @@ class SimRunner:
             kind = cmd[0]
             try:
                 if kind == "simulate":
-                    self._fly(cmd[1], cmd[2], cmd[3])
+                    self._fly(*cmd[1:])
                 elif kind == "rtl":
                     self._do_rtl()
             except Exception as exc:
@@ -258,9 +273,42 @@ class SimRunner:
         else:
             raise RuntimeError("Kunde inte återansluta till SITL efter flytt av hem.")
 
-    def _fly(self, plan: Plan, wait_qgc: float, reset_battery: bool) -> None:
+    def _sample(self, sampler: TrackSampler) -> None:
+        with self._lock:
+            tel = dict(self.telemetry)
+        sampler.maybe_add(tel)
+
+    def _save_run(self, sampler: TrackSampler, *, name: str, plan: Plan, preflight, route, outcome: str, error: str | None) -> None:
+        try:
+            with self._lock:
+                tel = dict(self.telemetry)
+            rows = sampler.finish(tel)
+            mah_estimate = None
+            if preflight is not None and getattr(preflight, "battery", None) is not None:
+                mah_estimate = preflight.battery.total_mah
+            record_and_push(
+                name=name or "rutt",
+                rows=rows,
+                outcome=outcome,
+                plan=plan,
+                preflight=preflight,
+                route=route,
+                error=error,
+                mah_estimate=mah_estimate,
+                kalla="ruttplanerare",
+                push=True,
+                background=True,
+            )
+        except Exception:
+            log.exception("Kunde inte spara simulering (appen kör vidare)")
+
+    def _fly(self, plan: Plan, wait_qgc: float, reset_battery: bool, name: str = "rutt", preflight=None, route=None) -> None:
         _assert_sitl_conn(SITL_CONN)
         t0 = time.time()
+        sampler = TrackSampler()
+        outcome = "error"
+        error_text = None
+        user_rtl = False
         self._set_job(
             state="starting",
             stage="startar",
@@ -269,6 +317,7 @@ class SimRunner:
             mode_plan=plan.mode,
             points=len(plan.points),
             photos=0,
+            name=name,
         )
         yaw_prev = speed_prev = None
         try:
@@ -276,7 +325,9 @@ class SimRunner:
                 self._maybe_relocate(plan)
             except RuntimeError as exc:
                 if "Avbruten" in str(exc):
-                    self._set_job(state="idle", stage=None, error="Avbruten före start")
+                    outcome = "aborted"
+                    error_text = "Avbruten före start"
+                    self._set_job(state="idle", stage=None, error=error_text)
                     return
                 raise
 
@@ -285,7 +336,9 @@ class SimRunner:
                 self._wait_fix(60)
             except RuntimeError as exc:
                 if "Avbruten" in str(exc):
-                    self._set_job(state="idle", stage=None, error="Avbruten före start")
+                    outcome = "aborted"
+                    error_text = "Avbruten före start"
+                    self._set_job(state="idle", stage=None, error=error_text)
                     return
                 raise
 
@@ -307,19 +360,24 @@ class SimRunner:
             wait_end = time.time() + max(0.0, wait_qgc)
             while time.time() < wait_end:
                 self._poll(hold_rc=False)
+                self._sample(sampler)
                 if self._abort.is_set():
-                    self._set_job(state="idle", error="Avbruten före start")
+                    outcome = "aborted"
+                    error_text = "Avbruten före start"
+                    self._set_job(state="idle", error=error_text)
                     return
 
             if reset_battery:
                 reset_sitl_battery(master)
                 self._poll(hold_rc=False)
+                self._sample(sampler)
 
             self._set_job(state="arming", stage="armar")
             set_mode(master, "GUIDED")
             deadline = time.time() + 15
             while time.time() < deadline:
                 st = self._poll(hold_rc=False, throttle=1000)
+                self._sample(sampler)
                 if st.get("mode") == "GUIDED":
                     break
             else:
@@ -334,12 +392,19 @@ class SimRunner:
             deadline = time.time() + 20
             while time.time() < deadline:
                 st = self._poll(hold_rc=False, throttle=1000)
+                self._sample(sampler)
                 if st.get("armed"):
                     break
                 if self._abort.is_set():
                     break
             else:
                 raise RuntimeError("Arming misslyckades (kolla SITL-loggar / prearm)")
+
+            if self._abort.is_set() and not st.get("armed"):
+                outcome = "aborted"
+                error_text = "Avbruten före start"
+                self._set_job(state="idle", error=error_text)
+                return
 
             set_mode(master, "AUTO")
             self._set_job(state="flying", stage="flyger", air_s=time.time())
@@ -349,26 +414,36 @@ class SimRunner:
                 if self._abort.is_set() and (st.get("mode") not in ("RTL", "LAND")):
                     try:
                         set_mode(master, "RTL")
+                        user_rtl = True
                         self._set_job(state="rtl", stage="RTL")
                     except Exception as exc:
                         log.warning("Kunde inte sätta RTL: %s", exc)
                     self._abort.clear()
                 st = self._poll(hold_rc=True, throttle=1500)
+                self._sample(sampler)
                 landed = (not st.get("armed")) and (
                     (st.get("alt_m") or 99) < 1.0
                     or st.get("landed_state") == mavutil.mavlink.MAV_LANDED_STATE_ON_GROUND
                 )
                 if landed and time.time() - t_air > 10:
+                    outcome = "RTL" if user_rtl else "landed"
                     self._set_job(
                         state="landed",
                         stage="landad",
                         finished_s=time.time(),
                         t_air_s=time.time() - t_air,
                         error=None,
+                        outcome=outcome,
                     )
-                    log.info("Simulering landad efter %.1f s", time.time() - t_air)
+                    log.info("Simulering landad efter %.1f s (utfall %s)", time.time() - t_air, outcome)
                     return
             raise RuntimeError("Timeout: simuleringen landade inte inom 15 min")
+        except Exception as exc:
+            if outcome == "error" and error_text is None:
+                if "Avbruten" in str(exc):
+                    outcome = "aborted"
+                error_text = str(exc)
+            raise
         finally:
             try:
                 if self._master is not None:
@@ -379,6 +454,15 @@ class SimRunner:
                         set_param(self._master, "WP_SPD", float(speed_prev))
             except Exception as exc:
                 log.warning("Kunde inte återställa WP-parametrar: %s", exc)
+            self._save_run(
+                sampler,
+                name=name,
+                plan=plan,
+                preflight=preflight,
+                route=route,
+                outcome=outcome,
+                error=error_text,
+            )
 
 
 def _fin(v):

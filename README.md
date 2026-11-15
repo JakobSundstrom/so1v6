@@ -9,6 +9,7 @@ Raspberry Pi Zero 2 W + IMX477-kamera ombord, ArduPilot-flygkontroller, styrs vi
 | `docs/` | Status och beslut ([docs/STATUS.md](docs/STATUS.md)). Kommandolista och checklistor byggs ut här senare. |
 | `app/` | Ruttplanerare (webb, v1). Se [app/README.md](app/README.md). |
 | `missions/` | Sparade rutter och exporterade QGC-planer. |
+| `simuleringar/` | Varje SITL-körning från ruttplaneraren (plan, spår, batteri). Se [simuleringar/README.md](simuleringar/README.md). |
 | `cad/` | Alla versioner av STL/STEP/FCStd m.m. Aktiv fil överst i `cad/<del>/`, äldre i `cad/<del>/arkiv/`. |
 | `cad/AKTIVT_PA_DRONAREN.md` | Tabell över vilken del och version som är gällande / monterad. |
 | `commands/` | Ett kommando per fil (led, photo, takeoff …) – ännu inte ifyllt. |

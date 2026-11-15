@@ -206,7 +206,15 @@ class Handler(BaseHTTPRequestHandler):
                     payload["error"] = "Preflight underkänd: " + "; ".join(pf.reasons)
                     return self._json(400, payload)
                 wait = float(body.get("wait_qgc", 5))
-                RUNNER.request_simulate(plan, wait_qgc=wait, reset_battery=True)
+                name = str(body.get("name") or route.get("name") or "rutt")
+                RUNNER.request_simulate(
+                    plan,
+                    wait_qgc=wait,
+                    reset_battery=True,
+                    name=name,
+                    preflight=pf,
+                    route=route if isinstance(route, dict) else None,
+                )
                 return self._json(
                     200,
                     {"ok": True, "message": "Simulering startad mot lokal SITL.", "preflight": payload["preflight"]},

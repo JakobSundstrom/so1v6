@@ -163,6 +163,8 @@ def poll(master: mavutil.mavfile, state: dict, timeout: float = 0.2, hold_rc: bo
             state["climb"] = msg.climb
             # 0–100, ungefär CTUN.ThO * 100.
             state["throttle_pct"] = float(msg.throttle)
+            if getattr(msg, "groundspeed", None) is not None:
+                state["groundspeed"] = float(msg.groundspeed)
         elif t == "GPS_RAW_INT":
             state["fix_type"] = msg.fix_type
             state["satellites"] = msg.satellites_visible

@@ -28,6 +28,10 @@ Version 1 skickar aldrig något till en riktig farkost.
    `missions/`. Inför en riktig flygning: öppna `.plan` i QGC, håll VLOS,
    max 120 m, kolla Dronechart.
 
+5. Varje simulering sparas automatiskt i `simuleringar/` (plan, spår,
+   batteri, utfall) och pushas till GitHub när flygningen är klar.
+   Se [simuleringar/README.md](../simuleringar/README.md).
+
 ## Start på boxen
 
 ```bash
@@ -62,10 +66,16 @@ Loggar: `logs/app/planner.log` och `logs/app/planner.stdout.log`.
 ## Tester
 
 ```bash
-python3 app/tests/test_planner_v1.py          # mot 127.0.0.1:8080
+python3 app/tests/test_recorder.py            # enhetstester, rör inte SITL
+python3 app/tests/test_planner_v1.py          # mot 127.0.0.1:8080 (flyger i SITL)
 python3 app/tests/test_planner_v1.py http://127.0.0.1:8080
 ```
 
-Testet bygger en kort ledning via API, validerar en exporterad `.plan`
-(`fileType=Plan`, `version=1`, mission items + geofence), läser telemetri
-och flyger rutten i SITL tills landning.
+`test_recorder.py` kollar mappformat, spår, sammanfattning, git-commit
+och återskapning från fejkade BIN-meddelanden, utan att röra en körande
+simulator.
+
+`test_planner_v1.py` bygger en kort ledning via API, validerar en
+exporterad `.plan` (`fileType=Plan`, `version=1`, mission items +
+geofence), läser telemetri och flyger rutten i SITL tills landning.
+Kör det inte medan en annan simulering pågår.
