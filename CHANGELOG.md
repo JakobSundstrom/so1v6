@@ -1,5 +1,14 @@
 # Ändringslogg
 
+## 2026-11-15 (startpunkten först, hela flygvägen)
+- Första klicket i en tom karta sätter startpunkten. Därefter läggs
+  stolpar eller vägpunkter. Ingen automatisk hem-gissning 40 m bakom
+  spåret. Knappen «Flytta startpunkt» finns kvar.
+- Kartan ritar hela uppdraget: streckad utresa hem → rutt, rutten,
+  streckad återresa hem. Panelen visar avstånd, tid och mAh per
+  delsträcka; totalt räknar in ut och hem. Exporterad färdplan startar
+  med start/stigning vid hem och avslutas med RTL hem.
+
 ## 2026-11-15 (rörlig startpunkt i ruttplaneraren)
 - Startpunkten (hem) är inte längre låst till SITL-Skellefteå. Knapp
   «Sätt startpunkt» plus dra-bart hus på kartan; om ingen sätts används

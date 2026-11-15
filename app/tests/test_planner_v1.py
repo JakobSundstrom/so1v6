@@ -97,20 +97,16 @@ def main() -> int:
             fail("startsidan saknar startpunktsverktyg eller sim-only-varning")
         print("OK: sidan laddas, med 'Sätt startpunkt' och sim-only-varning")
 
-    # Automatiskt hem nära rutten ska gå igenom preflight.
+    # Utan satt startpunkt ska planen avvisas (ingen 40 m-autohem).
     auto = json.loads(json.dumps(FAR_LINE))
     auto["home"] = {"source": "auto"}
     code, plan = http("POST", "/api/plan", {"route": auto})
-    if code != 200:
-        fail(f"auto-home /api/plan {code}: {plan}")
-    if not plan.get("preflight_ok"):
-        fail(f"automatiskt hem borde klara preflight: {plan.get('preflight')}")
-    if plan.get("home", {}).get("source") != "auto":
-        fail(f"förväntade source=auto, fick {plan.get('home')}")
-    d_auto = distance_m(plan["home"]["lat"], plan["home"]["lon"], FAR_LINE["poles"][0]["lat"], FAR_LINE["poles"][0]["lon"])
-    if d_auto > 150:
-        fail(f"auto-hem {d_auto:.0f} m från första stolpen, för långt")
-    print(f"OK: automatiskt hem {plan['home']['lat']:.6f},{plan['home']['lon']:.6f} ({d_auto:.0f} m från stolpe 1), preflight OK")
+    if code == 200 and plan.get("preflight_ok"):
+        fail("plan utan startpunkt borde avvisas")
+    err = str(plan.get("error") or "")
+    if "Startpunkt saknas" not in err:
+        fail(f"förväntade 'Startpunkt saknas', fick {code} {plan}")
+    print("OK: saknad startpunkt avvisas")
 
     # Samma stolpar men hem kvar på gamla SITL-positionen ska falla, med kort text.
     bad = json.loads(json.dumps(FAR_LINE))

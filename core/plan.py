@@ -9,6 +9,8 @@ from core.battery import (
     SITL_INSPECT_CORRECTION,
     BatteryEstimate,
     estimate_battery,
+    CLIMB_RATE_MS,
+    DESCENT_RATE_MS,
 )
 from core.geo import (
     bearing_deg,
@@ -144,16 +146,7 @@ def resolve_home(cfg: dict, *, poles: list[Pole] | None = None, waypoints: list 
     alt = float(home.get("alt_m", cfg.get("home_alt_m", DEFAULT_HOME_ALT_M)))
     if user_home_specified(cfg):
         return float(home["lat"]), float(home["lon"]), alt, "user"
-    p = load_defaults(cfg)
-    if poles and len(poles) >= 2:
-        lat, lon = auto_home_ledning(poles, p["offset_m"], p["offset_side"], p["line_heading_deg"])
-        return lat, lon, alt, "auto"
-    if waypoints:
-        w0 = waypoints[0]
-        lat = float(w0.lat if hasattr(w0, "lat") else w0["lat"])
-        lon = float(w0.lon if hasattr(w0, "lon") else w0["lon"])
-        return lat, lon, alt, "auto"
-    raise ValueError("Ange en startpunkt (hem) eller lägg punkter på kartan först.")
+    raise ValueError("Startpunkt saknas. Klicka på kartan för att sätta hem först.")
 
 
 def load_defaults(cfg: dict) -> dict:
@@ -560,6 +553,28 @@ def preflight(
     )
 
 
+
+def flight_legs(plan: Plan, batt: BatteryEstimate) -> list[dict]:
+    """Delsträckor hem → rutt → hem, med avstånd, tid och mAh."""
+    speed = max(float(plan.speed_m_s), 0.1)
+    hover = sum(pt.hold_s for pt in plan.points)
+    climb_s = max(float(plan.survey_alt_m), 0.0) / CLIMB_RATE_MS
+    descent_s = max(float(plan.survey_alt_m), 0.0) / DESCENT_RATE_MS
+    return [
+        {"id": "takeoff", "label": "Stigning vid hem", "distance_m": 0.0,
+         "time_s": climb_s, "mah": batt.takeoff_mah},
+        {"id": "outbound", "label": "Ut till rutten", "distance_m": plan.dist_home_to_start_m,
+         "time_s": plan.dist_home_to_start_m / speed, "mah": batt.to_start_mah},
+        {"id": "route", "label": "Rutt", "distance_m": plan.track_length_m,
+         "time_s": plan.track_length_m / speed + hover,
+         "mah": batt.survey_cruise_mah + batt.hover_mah},
+        {"id": "return", "label": "Tillbaka till hem", "distance_m": plan.dist_end_to_home_m,
+         "time_s": plan.dist_end_to_home_m / speed, "mah": batt.rtl_mah},
+        {"id": "land", "label": "Landning vid hem", "distance_m": 0.0,
+         "time_s": descent_s, "mah": batt.descent_mah},
+    ]
+
+
 def plan_for_api(plan: Plan, pf: Preflight) -> dict:
     """JSON som frontenden och testerna använder."""
     batt = pf.battery
@@ -600,6 +615,7 @@ def plan_for_api(plan: Plan, pf: Preflight) -> dict:
             "max_home_dist_m": pf.max_home_dist_m,
         },
         "battery": asdict(batt),
+        "legs": flight_legs(plan, batt),
         "preflight": {
             "ok": pf.ok,
             "time_s": pf.time_s,

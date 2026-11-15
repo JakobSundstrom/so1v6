@@ -9,15 +9,17 @@ Version 1 skickar aldrig något till en riktig farkost.
 1. Öppna [http://<app-tailscale-ip>:8080](http://<app-tailscale-ip>:8080) i webbläsaren
    på Macen (samma Tailscale-nät som boxen). Alternativt
    `http://dronarbotten-box.taila3e945.ts.net:8080`.
-2. Välj **Ledning** och klicka ut stolpar (eller **Fria punkter**).
-   Startpunkten (hem) är *inte* låst till Skellefteå: klicka
-   **Sätt startpunkt** och placera hus-markören, eller låt appen lägga
-   den automatiskt (40 m bakom början av offset-spåret, eller första
-   vägpunkten). Geofencen ritas runt det hemmet.
-3. Titta på preflight: batteri (kvar − kostnad − RTL hem − 25 % reserv),
-   max 120 m och avstånd från *din* startpunkt (standard 400 m). Om något
-   faller blir spåret rött, Simulera/Exportera spärras, och en röd lista
-   över felen syns högst upp i panelen (en kort rad per kontroll).
+2. Första klicket i kartan sätter **startpunkten (hem)** (huset, går att
+   dra). Därefter klickar du ut stolpar (**Ledning**) eller vägpunkter
+   (**Fria punkter**). **Flytta startpunkt** om du vill klicka ut ett
+   nytt hem. Kartan visar hela flygningen: streckad utresa hem → rutt,
+   själva rutten, och streckad återresa rutt → hem. Geofencen ritas
+   runt hemmet.
+3. Preflight och summeringen visar varje delsträcka (avstånd, tid, mAh)
+   plus totalt, inklusive ut och hem. Batteri: kvar − kostnad − 25 %
+   reserv, max 120 m, avstånd från startpunkten (standard 400 m). Om
+   något faller blir spåret rött, Simulera/Exportera spärras, och en
+   röd lista över felen syns högst upp i panelen.
 4. **Simulera** flyttar först SITL till startpunkten (startar om bara
    arducopter, MAVProxy/QGC på 5770 lämnas), nollställer batteriet och
    flyger. Statusen visas i panelen (flyttar hem, väntar på GPS, armar,
