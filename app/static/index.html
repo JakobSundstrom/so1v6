@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SO1V6 ruttplanerare</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="banner" class="banner" role="status">
+    <strong>Version 1 skickar aldrig något till en riktig farkost.</strong>
+    Simulera pratar bara med SITL på den här boxen.
+    Inför utomhusflygning: exportera planen till QGroundControl, håll VLOS,
+    max 120&nbsp;m höjd, och kolla Dronechart.
+  </div>
+  <div class="layout">
+    <aside class="panel">
+      <header class="panel-head">
+        <h1>SO1V6 ruttplanerare</h1>
+        <p class="sub">Skellefteå · SITL-hem 64.7507, 20.9528</p>
+      </header>
+
+      <div class="mode-switch" role="tablist">
+        <button type="button" id="mode-fria" class="mode" data-mode="fria">Fria punkter</button>
+        <button type="button" id="mode-ledning" class="mode active" data-mode="ledning">Ledning</button>
+      </div>
+      <p class="hint" id="mode-hint">Klicka i kartan för att lägga stolpar. Dra för att flytta, klicka på en markör och välj Ta bort.</p>
+
+      <section>
+        <h2>Parametrar</h2>
+        <label>Höjd AGL (m) <input type="number" id="p-alt" value="30" min="1" max="120" step="1"></label>
+        <label>Offset (m) <input type="number" id="p-offset" value="25" min="0" max="200" step="1"></label>
+        <label>Sida
+          <select id="p-side">
+            <option value="right" selected>Höger (ledning till vänster om nosen)</option>
+            <option value="left">Vänster (ledning till höger om nosen)</option>
+          </select>
+        </label>
+        <label>Fart (m/s) <input type="number" id="p-speed" value="5" min="1" max="15" step="0.5"></label>
+        <label>Fotointervall (m) <input type="number" id="p-photo" value="20" min="5" max="100" step="1"></label>
+        <label>Hovring vid stolpe (s) <input type="number" id="p-hover" value="3" min="0" max="30" step="0.5"></label>
+        <label>Kameravinkel (°, negativ = vänster) <input type="number" id="p-cam" value="-30" min="-90" max="90" step="1"></label>
+        <label>Geofence-radie (m) <input type="number" id="p-fence" value="400" min="50" max="2000" step="10"></label>
+        <label class="locked">RTL i slutet <input type="checkbox" id="p-rtl" checked disabled> alltid på i v1</label>
+      </section>
+
+      <section>
+        <h2>Preflight</h2>
+        <ul id="checks" class="checks"></ul>
+        <p id="summary" class="summary">Lägg punkter på kartan för att se kalkylen.</p>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="btn-sim" class="primary" disabled>Simulera</button>
+        <button type="button" id="btn-rtl">Avbryt / RTL</button>
+        <button type="button" id="btn-export" disabled>Exportera</button>
+        <button type="button" id="btn-save">Spara</button>
+        <button type="button" id="btn-open">Öppna</button>
+        <button type="button" id="btn-clear" class="ghost">Rensa punkter</button>
+      </div>
+      <p id="status-msg" class="status-msg" hidden></p>
+
+      <div id="open-dialog" class="open-dialog" hidden>
+        <p>Sparade rutter</p>
+        <ul id="route-list"></ul>
+        <button type="button" id="btn-open-cancel" class="ghost">Stäng</button>
+      </div>
+    </aside>
+    <main class="map-wrap">
+      <div id="map"></div>
+      <div id="telem" class="telem">
+        <span id="t-conn">SITL: …</span>
+        <span id="t-mode">läge —</span>
+        <span id="t-alt">höjd —</span>
+        <span id="t-batt">batteri —</span>
+        <span id="t-job"></span>
+      </div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

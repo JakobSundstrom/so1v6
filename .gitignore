@@ -28,3 +28,8 @@ logs/sim/dumpcore.sh_*
 
 # SITL kan lämna parameterdumpar i repots rot om den startas därifrån
 /mav.parm
+
+# Ruttplaneraren
+app/*.pid
+logs/app/*.log
+logs/app/*.stdout.log

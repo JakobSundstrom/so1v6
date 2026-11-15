@@ -1,5 +1,15 @@
 # Ändringslogg
 
+## 2026-11-15 (ruttplanerare v1)
+- Ny webbapp i `app/`: rita ledning eller fria vägpunkter på en karta
+  (OSM + Esri-satellit), live preflight (batteri med 594/539-korrektion,
+  max 120 m, geofence), simulera i SITL eller exportera QGC `.plan` /
+  `.waypoints` till `missions/`. Version 1 pratar aldrig med en riktig
+  farkost. Start: `./app/start_app.sh`. UI på svenska.
+- Gemensam rutt- och batterilogik flyttad till `core/` och återanvänd
+  av både appen och `sim/missions/inspect_line.py` (samma dry-run-siffror
+  som tidigare när korrektionen är 1,0).
+
 ## 2026-11-15 (repo-backfill)
 - Importerat alla unika CAD-versioner från boxen till `cad/<del>/` (aktiv
   fil överst, äldre i `arkiv/`). 1388 filer, cirka 1,3 GB. Exakta

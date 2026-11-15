@@ -89,3 +89,7 @@ QGroundControl på Macen når SITL via Tailscale
 (`tailscale serve --tcp 5770` på boxen, relä i `sim/qgc_relay/`).
 Rör inte `tailscaled` eller den serve-regeln i onödan. Rör inte den riktiga
 flygkontrollen eller Pi-nätet från de här verktygen.
+
+## Ruttplanerare
+
+Webbappen i `app/` (v1) ritar rutter och simulerar dem i SITL eller exporterar till QGC. Den skickar aldrig något till en riktig farkost.
