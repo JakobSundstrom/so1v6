@@ -1,20 +1,32 @@
 /* SO1V6 ruttplanerare, v1. */
-const HOME = { lat: 64.7507, lon: 20.9528 };
+const MAP_START = { lat: 64.7507, lon: 20.9528 };
 let mode = "ledning";
 let poles = [];
 let waypoints = [];
+let userHome = null; // {lat, lon} när användaren satt startpunkt, annars null
 let compiled = null;
 let preflightOk = false;
 let markers = [];
+let homeMarker = null;
 let trackLayer = null;
 let poleLine = null;
 let fenceLayer = null;
 let vehicleMarker = null;
 let planTimer = null;
+let placingHome = false;
 
 const $ = (id) => document.getElementById(id);
 
-const map = L.map("map", { zoomControl: true }).setView([HOME.lat, HOME.lon], 16);
+const houseIcon = (auto) =>
+  L.divIcon({
+    className: "home-icon",
+    html: `<div class="home-pin${auto ? " auto" : ""}" title="Startpunkt (hem)"><span>⌂</span></div>`,
+    iconSize: [32, 32],
+    iconAnchor: [16, 28],
+    popupAnchor: [0, -24],
+  });
+
+const map = L.map("map", { zoomControl: true }).setView([MAP_START.lat, MAP_START.lon], 16);
 const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   attribution: "&copy; OpenStreetMap",
@@ -25,11 +37,12 @@ const esri = L.tileLayer(
 );
 L.control.layers({ "Karta (OSM)": osm, "Satellit (Esri)": esri }).addTo(map);
 
-L.marker([HOME.lat, HOME.lon], { title: "Hem (SITL)", riseOnHover: true })
-  .addTo(map)
-  .bindPopup("SITL-hem, Skellefteå");
-
 map.on("click", (ev) => {
+  if (placingHome) {
+    setUserHome(ev.latlng.lat, ev.latlng.lng);
+    setPlacingHome(false);
+    return;
+  }
   addPoint(ev.latlng.lat, ev.latlng.lng);
 });
 
@@ -53,16 +66,92 @@ function num(id, fallback) {
   return Number.isFinite(v) ? v : fallback;
 }
 
+function effectiveHome() {
+  if (userHome) return { lat: userHome.lat, lon: userHome.lon, alt_m: 20, source: "user", set: true };
+  if (compiled && compiled.home) {
+    return {
+      lat: compiled.home.lat,
+      lon: compiled.home.lon,
+      alt_m: compiled.home.alt_m || 20,
+      source: compiled.home.source || "auto",
+      set: false,
+    };
+  }
+  return null;
+}
+
 function routePayload() {
   const r = {
     name: mode === "ledning" ? "ledning" : "fria-punkter",
     mode,
-    home: { lat: HOME.lat, lon: HOME.lon, alt_m: 20 },
     params: params(),
   };
+  if (userHome) {
+    r.home = { lat: userHome.lat, lon: userHome.lon, alt_m: 20, source: "user", set: true };
+  } else {
+    r.home = { source: "auto", set: false };
+  }
   if (mode === "ledning") r.poles = poles.map((p, i) => ({ id: i + 1, lat: p.lat, lon: p.lon, height_m: 12 }));
   else r.waypoints = waypoints.map((p, i) => ({ id: i + 1, lat: p.lat, lon: p.lon, alt_m: params().survey_alt_m, hold_s: 0 }));
   return r;
+}
+
+function setPlacingHome(on) {
+  placingHome = on;
+  $("btn-set-home").classList.toggle("active", on);
+  document.querySelector(".map-wrap").classList.toggle("placing-home", on);
+  $("mode-hint").textContent = on
+    ? "Klicka på kartan för att sätta startpunkten (hem). Dra huset för att flytta det."
+    : modeHint();
+}
+
+function setUserHome(lat, lon) {
+  userHome = { lat, lon };
+  updateHomeSubtitle();
+  refreshHomeMarker();
+  schedulePlan();
+}
+
+function clearUserHome() {
+  userHome = null;
+  updateHomeSubtitle();
+  refreshHomeMarker();
+  schedulePlan();
+}
+
+function updateHomeSubtitle() {
+  const h = effectiveHome();
+  const el = $("home-sub");
+  if (!h) {
+    el.textContent = "Startpunkt: inte satt (sätts automatiskt vid första ruttpunkten)";
+    return;
+  }
+  const tag = h.source === "user" ? "vald" : "automatisk";
+  el.textContent = `Startpunkt (${tag}): ${h.lat.toFixed(5)}, ${h.lon.toFixed(5)}`;
+}
+
+function refreshHomeMarker() {
+  const h = effectiveHome();
+  if (homeMarker) {
+    map.removeLayer(homeMarker);
+    homeMarker = null;
+  }
+  if (!h) return;
+  const auto = h.source !== "user";
+  homeMarker = L.marker([h.lat, h.lon], {
+    draggable: true,
+    icon: houseIcon(auto),
+    title: auto ? "Automatisk startpunkt (hem)" : "Startpunkt (hem)",
+    zIndexOffset: 600,
+  })
+    .addTo(map)
+    .bindPopup(auto
+      ? "Automatisk startpunkt (början av spåret).<br>Dra eller välj «Sätt startpunkt» för att flytta."
+      : "Startpunkt (hem).<br>Dra för att flytta.");
+  homeMarker.on("dragend", () => {
+    const ll = homeMarker.getLatLng();
+    setUserHome(ll.lat, ll.lng);
+  });
 }
 
 function addPoint(lat, lon) {
@@ -101,13 +190,16 @@ function refreshMarkers() {
   });
 }
 
+function modeHint() {
+  return mode === "ledning"
+    ? "Klicka i kartan för att lägga stolpar. Dra för att flytta, öppna en markör och välj Ta bort."
+    : "Klicka i kartan för att lägga vägpunkter i ordning. Dra för att flytta, öppna en markör och välj Ta bort.";
+}
+
 function setMode(next) {
   mode = next;
   document.querySelectorAll(".mode").forEach((b) => b.classList.toggle("active", b.dataset.mode === next));
-  $("mode-hint").textContent =
-    next === "ledning"
-      ? "Klicka i kartan för att lägga stolpar. Dra för att flytta, öppna en markör och välj Ta bort."
-      : "Klicka i kartan för att lägga vägpunkter i ordning. Dra för att flytta, öppna en markör och välj Ta bort.";
+  $("mode-hint").textContent = modeHint();
   const lineOnly = next === "ledning";
   ["p-offset", "p-side", "p-photo", "p-hover", "p-cam"].forEach((id) => {
     $(id).disabled = !lineOnly;
@@ -122,6 +214,11 @@ document.querySelectorAll(".mode").forEach((b) => b.addEventListener("click", ()
   $(id).addEventListener("input", schedulePlan);
   $(id).addEventListener("change", schedulePlan);
 });
+$("btn-set-home").onclick = () => setPlacingHome(!placingHome);
+$("btn-auto-home").onclick = () => {
+  setPlacingHome(false);
+  clearUserHome();
+};
 
 function schedulePlan() {
   clearTimeout(planTimer);
@@ -134,8 +231,11 @@ async function refreshPlan() {
     compiled = null;
     preflightOk = false;
     drawTrack(null);
+    refreshHomeMarker();
+    updateHomeSubtitle();
     $("checks").innerHTML = "";
     $("summary").textContent = mode === "ledning" ? "Lägg minst två stolpar." : "Lägg minst en vägpunkt.";
+    renderFailBanner(null);
     updateButtons();
     return;
   }
@@ -150,11 +250,15 @@ async function refreshPlan() {
     compiled = data;
     preflightOk = Boolean(data.preflight && data.preflight.ok);
     renderChecks(data);
+    renderFailBanner(data);
     drawTrack(data, preflightOk);
+    refreshHomeMarker();
+    updateHomeSubtitle();
     updateButtons();
   } catch (err) {
     showMsg(String(err.message || err), true);
     preflightOk = false;
+    renderFailBanner({ preflight: { ok: false, checks: [{ ok: false, short: String(err.message || err) }] } });
     updateButtons();
   }
 }
@@ -165,7 +269,8 @@ function renderChecks(data) {
   for (const c of (data.preflight && data.preflight.checks) || []) {
     const li = document.createElement("li");
     li.className = c.ok ? "ok" : "bad";
-    li.innerHTML = `<span class="lbl">${c.ok ? "✓" : "✗"} ${escapeHtml(c.label)}</span><span class="det">${escapeHtml(c.detail)}</span>`;
+    const text = c.ok ? c.detail : (c.short || c.detail);
+    li.innerHTML = `<span class="lbl">${c.ok ? "✓" : "✗"} ${escapeHtml(c.label)}</span><span class="det">${escapeHtml(text)}</span>`;
     ul.appendChild(li);
   }
   const d = data.distances || {};
@@ -174,6 +279,19 @@ function renderChecks(data) {
   $("summary").textContent =
     `Sträcka ${fmt(d.total_m, 0)} m · ca ${fmt(tmin, 1)} min · batteri ${fmt(b.total_mah, 0)} mAh` +
     (preflightOk ? "." : " · rutten är underkänd.");
+}
+
+function renderFailBanner(data) {
+  const box = $("fail-banner");
+  const fails = ((data && data.preflight && data.preflight.checks) || []).filter((c) => !c.ok);
+  if (!fails.length || preflightOk) {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  const items = fails.map((c) => `<li>${escapeHtml(c.short || c.detail)}</li>`).join("");
+  box.innerHTML = `<p>Simulera och exportera är spärrade:</p><ul>${items}</ul>`;
+  box.hidden = false;
 }
 
 function drawTrack(data, ok) {
@@ -186,8 +304,10 @@ function drawTrack(data, ok) {
       color: "#f0c14a", weight: 3, dashArray: "6 6",
     }).addTo(map);
   }
+  const boundsPts = [];
   if (data && data.points && data.points.length) {
     const latlngs = data.points.map((p) => [p.lat, p.lon]);
+    latlngs.forEach((ll) => boundsPts.push(ll));
     trackLayer = L.layerGroup();
     trackLayer.addLayer(L.polyline(latlngs, { color, weight: 4 }));
     data.points.forEach((p) => {
@@ -203,10 +323,18 @@ function drawTrack(data, ok) {
     });
     trackLayer.addTo(map);
   }
+  const h = (data && data.home) || effectiveHome();
   const r = params().geofence_radius_m;
-  fenceLayer = L.circle([HOME.lat, HOME.lon], {
-    radius: r, color: "#9aa8b6", weight: 1, dashArray: "4 6", fill: false,
-  }).addTo(map);
+  if (h) {
+    fenceLayer = L.circle([h.lat, h.lon], {
+      radius: r, color: ok ? "#f0c14a" : "#e25c5c", weight: 2, dashArray: "4 6", fill: false,
+    }).addTo(map);
+    boundsPts.push([h.lat, h.lon]);
+  }
+  if (boundsPts.length) {
+    const b = L.latLngBounds(boundsPts);
+    if (!map.getBounds().contains(b)) map.fitBounds(b.pad(0.35));
+  }
 }
 
 function updateButtons() {
@@ -232,6 +360,7 @@ function showMsg(text, bad) {
 $("btn-clear").onclick = () => {
   poles = [];
   waypoints = [];
+  compiled = null;
   refreshMarkers();
   schedulePlan();
 };
@@ -343,6 +472,10 @@ async function openRoute(name) {
   if (p.geofence_radius_m != null) $("p-fence").value = p.geofence_radius_m;
   poles = (r.poles || []).map((x) => ({ lat: x.lat, lon: x.lon }));
   waypoints = (r.waypoints || []).map((x) => ({ lat: x.lat, lon: x.lon }));
+  const h = r.home || {};
+  if (h.source === "auto" || h.set === false) userHome = null;
+  else if (h.lat != null && h.lon != null) userHome = { lat: h.lat, lon: h.lon };
+  else userHome = null;
   $("open-dialog").hidden = true;
   refreshMarkers();
   schedulePlan();
@@ -361,6 +494,34 @@ function safeFile(name) {
   return String(name || "rutt").replace(/[^\wÅÄÖåäö-]+/g, "_").slice(0, 60);
 }
 
+const STAGE_LABEL = {
+  startar: "Startar…",
+  flyttar_hem: "Flyttar hem…",
+  väntar_på_GPS: "Väntar på GPS…",
+  laddar_upp: "Laddar upp färdplan…",
+  väntar_på_QGC: "Väntar så QGC hinner synka…",
+  armar: "Armar…",
+  flyger: "Flyger",
+  RTL: "RTL",
+  landad: "Landad",
+  fel: "Fel",
+};
+
+function updateStage(job) {
+  const el = $("sim-stage");
+  const stage = job && job.stage;
+  const state = job && job.state;
+  if (!stage || state === "idle") {
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  const label = STAGE_LABEL[stage] || stage;
+  el.hidden = false;
+  el.classList.toggle("busy", state !== "landed" && state !== "error");
+  el.textContent = "Simulering: " + label + (job.error ? " — " + job.error : "");
+}
+
 async function pollTelemetry() {
   try {
     const res = await fetch("/api/telemetry");
@@ -373,7 +534,8 @@ async function pollTelemetry() {
     const volt = t.voltage_v != null ? " · " + fmt(t.voltage_v, 2) + " V" : "";
     $("t-batt").textContent = "batteri " + batt + volt;
     const job = t.job || {};
-    $("t-job").textContent = job.state && job.state !== "idle" ? "sim: " + job.state : "";
+    $("t-job").textContent = job.stage ? "sim: " + (STAGE_LABEL[job.stage] || job.stage) : "";
+    updateStage(job);
     if (t.lat != null && t.lon != null) {
       const ll = [t.lat, t.lon];
       if (!vehicleMarker) {

@@ -9,16 +9,22 @@ Version 1 skickar aldrig något till en riktig farkost.
 1. Öppna [http://<app-tailscale-ip>:8080](http://<app-tailscale-ip>:8080) i webbläsaren
    på Macen (samma Tailscale-nät som boxen). Alternativt
    `http://dronarbotten-box.taila3e945.ts.net:8080`.
-2. Välj **Ledning** och klicka ut stolpar på kartan (eller **Fria punkter**
-   för vanliga vägpunkter). Justera höjd, sidled, fart och kamera i panelen.
-3. Titta på preflight: batteri (kvar − kostnad − RTL − 25 % reserv), max
-   120 m höjd och avstånd från hemmet (geofence, standard 400 m). Om något
-   faller blir spåret rött och Simulera/Exportera spärras.
-4. **Simulera** flyger rutten i SITL (syns också i QGroundControl som redan
-   är kopplad). **Avbryt/RTL** avbryter. **Exportera** laddar ner en
-   `.plan` och en `.waypoints` och sparar kopior i `missions/`. Inför en
-   riktig flygning: öppna `.plan` i QGC, håll VLOS, max 120 m, kolla
-   Dronechart.
+2. Välj **Ledning** och klicka ut stolpar (eller **Fria punkter**).
+   Startpunkten (hem) är *inte* låst till Skellefteå: klicka
+   **Sätt startpunkt** och placera hus-markören, eller låt appen lägga
+   den automatiskt (40 m bakom början av offset-spåret, eller första
+   vägpunkten). Geofencen ritas runt det hemmet.
+3. Titta på preflight: batteri (kvar − kostnad − RTL hem − 25 % reserv),
+   max 120 m och avstånd från *din* startpunkt (standard 400 m). Om något
+   faller blir spåret rött, Simulera/Exportera spärras, och en röd lista
+   över felen syns högst upp i panelen (en kort rad per kontroll).
+4. **Simulera** flyttar först SITL till startpunkten (startar om bara
+   arducopter, MAVProxy/QGC på 5770 lämnas), nollställer batteriet och
+   flyger. Statusen visas i panelen (flyttar hem, väntar på GPS, armar,
+   flyger, RTL, landad). **Avbryt/RTL** avbryter. **Exportera** laddar
+   ner `.plan` / `.waypoints` med hem och geofence och sparar kopior i
+   `missions/`. Inför en riktig flygning: öppna `.plan` i QGC, håll VLOS,
+   max 120 m, kolla Dronechart.
 
 ## Start på boxen
 
@@ -45,8 +51,11 @@ Loggar: `logs/app/planner.log` och `logs/app/planner.stdout.log`.
   utbruten till `core/`.
 - Batterikalkyl med 10 A hovring / 12 A cruising / 2200 mAh, plus
   korrektionen 594/539 från den första SITL-inspektionen.
-- Simulera ansluter bara till `tcp:127.0.0.1:5762` och rör inte
-  MAVProxy-portarna 5770/14550 som QGC använder.
+- Simulera ansluter bara till `tcp:127.0.0.1:5762`. Om startpunkten inte
+  är där SITL redan står startas arducopter om med nytt `--home`
+  (speedup 1). MAVProxy-portarna 5770/14550 lämnas så QGC återansluter.
+  SIM_OPOS + reboot används inte: den här SITL-processen har `--home`
+  på kommandoraden, och en MAVLink-reboot gör `execv` med samma argv.
 
 ## Tester
 

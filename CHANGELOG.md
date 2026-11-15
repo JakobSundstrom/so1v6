@@ -1,5 +1,19 @@
 # Ändringslogg
 
+## 2026-11-15 (rörlig startpunkt i ruttplaneraren)
+- Startpunkten (hem) är inte längre låst till SITL-Skellefteå. Knapp
+  «Sätt startpunkt» plus dra-bart hus på kartan; om ingen sätts används
+  automatiskt början av offset-spåret (ledning) eller första vägpunkten.
+  Preflight, geofence, batteri-RTL, export (`.plan` plannedHomePosition
+  och geofence, `.waypoints` punkt 0) utgår från det hemmet.
+- Simulera flyttar SITL till valt hem genom att starta om bara
+  arducopter med nytt `--home`. MAVProxy och TCP 5770 lämnas så QGC
+  kan återansluta. Telemetrin återansluter efter omstarten.
+- Tydligare fel: röd banner högst upp i panelen med en kort rad per
+  underkänd kontroll (t.ex. «Avstånd från hem: längst 4 559 m, max
+  400 m») och en statusrad under simulering (flyttar hem / väntar på
+  GPS / armar / flyger / RTL / landad).
+
 ## 2026-11-15 (ruttplanerare v1)
 - Ny webbapp i `app/`: rita ledning eller fria vägpunkter på en karta
   (OSM + Esri-satellit), live preflight (batteri med 594/539-korrektion,

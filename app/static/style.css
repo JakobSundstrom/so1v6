@@ -112,3 +112,52 @@ button.ghost { background: transparent; }
   .panel { width: 100%; max-height: 50vh; }
   .map-wrap { height: 50vh; }
 }
+
+.fail-banner {
+  background: #4a1418;
+  color: #ffd6d6;
+  border: 1px solid var(--bad);
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  margin: 0 0 0.7rem;
+  font-size: 13px;
+}
+.fail-banner p { margin: 0 0 0.25rem; font-weight: 650; }
+.fail-banner li { margin: 0.15rem 0 0; }
+.fail-banner ul { margin: 0; padding-left: 1.1rem; }
+.sim-stage {
+  background: #14301f;
+  color: #c8f0d8;
+  border: 1px solid var(--ok);
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  margin: 0 0 0.7rem;
+  font-weight: 650;
+  font-size: 13px;
+}
+.sim-stage.busy { background: #1a2a40; border-color: var(--accent); color: #d6e8fb; }
+.home-tools { display: flex; gap: 0.4rem; margin: 0 0 0.8rem; }
+.home-tools button { flex: 1; }
+.home-tools button.active {
+  background: #c9a227;
+  color: #1a1404;
+  border-color: #c9a227;
+  font-weight: 650;
+}
+.home-icon { background: none !important; border: none !important; }
+.home-pin {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px 16px 16px 4px;
+  background: #f0c14a;
+  color: #1a1404;
+  font-size: 20px;
+  line-height: 32px;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px #0f1419, 0 2px 6px rgba(0,0,0,0.45);
+  transform: rotate(-45deg);
+}
+.home-pin span { display: inline-block; transform: rotate(45deg); }
+.home-pin.auto { background: #d8d0a8; }
+.map-wrap.placing-home { cursor: crosshair; }

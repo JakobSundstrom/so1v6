@@ -14,8 +14,10 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "sim"))
 
+from core.geo import distance_m
 from core.mission import build_mission_items, set_sim_geofence, upload_mission
 from core.plan import Plan
+from sim.relocate_home import relocate_sitl_home
 from smoke_test import (  # noqa: E402
     command_long,
     connect,
@@ -211,23 +213,57 @@ class SimRunner:
                     self._do_rtl()
             except Exception as exc:
                 log.exception("SITL-kommando misslyckades")
-                self._set_job(state="error", error=str(exc), finished_s=time.time())
+                self._set_job(state="error", stage="fel", error=str(exc), finished_s=time.time())
 
     def _do_rtl(self) -> None:
         if self._master is None:
             raise RuntimeError("Inte ansluten till SITL.")
         log.info("Sätter RTL")
         set_mode(self._master, "RTL")
-        self._set_job(state="rtl", event="rtl_requested")
+        self._set_job(state="rtl", stage="RTL", event="rtl_requested")
+
+    def _wait_fix(self, timeout: float = 60.0) -> dict:
+        deadline = time.time() + timeout
+        st: dict = {}
+        while time.time() < deadline:
+            st = self._poll(hold_rc=False)
+            if gps_ok(st) and ekf_ok(st):
+                return st
+            if self._abort.is_set():
+                raise RuntimeError("Avbruten före start")
+        raise RuntimeError("GPS-fix eller EKF blev inte redo inom 60 s")
+
+    def _maybe_relocate(self, plan: Plan) -> None:
+        """Starta om SITL med planens hem om farkosten inte redan är där."""
+        with self._lock:
+            cur_lat = self.telemetry.get("lat")
+            cur_lon = self.telemetry.get("lon")
+        need = True
+        if isinstance(cur_lat, (int, float)) and isinstance(cur_lon, (int, float)):
+            d = distance_m(cur_lat, cur_lon, plan.home_lat, plan.home_lon)
+            need = d > 15.0
+            log.info("SITL är %.0f m från valt hem (tröskel 15 m)", d)
+        if not need:
+            return
+        self._set_job(state="move_home", stage="flyttar_hem")
+        log.info("Flyttar SITL-hem till %.6f, %.6f (lämnar MAVProxy/5770)", plan.home_lat, plan.home_lon)
+        self._close()
+        relocate_sitl_home(plan.home_lat, plan.home_lon, plan.home_alt_m, 0.0, speedup=1.0)
+        # Vänta in att 5762 tar emot en ny anslutning.
+        deadline = time.time() + 20
+        while time.time() < deadline:
+            if self._ensure_connected():
+                break
+            time.sleep(0.5)
+        else:
+            raise RuntimeError("Kunde inte återansluta till SITL efter flytt av hem.")
 
     def _fly(self, plan: Plan, wait_qgc: float, reset_battery: bool) -> None:
         _assert_sitl_conn(SITL_CONN)
-        master = self._master
-        if master is None:
-            raise RuntimeError("Inte ansluten till SITL.")
         t0 = time.time()
         self._set_job(
-            state="uploading",
+            state="starting",
+            stage="startar",
             error=None,
             started_s=t0,
             mode_plan=plan.mode,
@@ -236,16 +272,26 @@ class SimRunner:
         )
         yaw_prev = speed_prev = None
         try:
-            deadline = time.time() + 60
-            while time.time() < deadline:
-                st = self._poll(hold_rc=False)
-                if gps_ok(st) and ekf_ok(st):
-                    break
-                if self._abort.is_set():
-                    self._set_job(state="idle", error="Avbruten före start")
+            try:
+                self._maybe_relocate(plan)
+            except RuntimeError as exc:
+                if "Avbruten" in str(exc):
+                    self._set_job(state="idle", stage=None, error="Avbruten före start")
                     return
-            else:
-                raise RuntimeError("GPS-fix eller EKF blev inte redo inom 60 s")
+                raise
+
+            self._set_job(state="wait_gps", stage="väntar_på_GPS")
+            try:
+                self._wait_fix(60)
+            except RuntimeError as exc:
+                if "Avbruten" in str(exc):
+                    self._set_job(state="idle", stage=None, error="Avbruten före start")
+                    return
+                raise
+
+            master = self._master
+            if master is None:
+                raise RuntimeError("Inte ansluten till SITL.")
 
             if plan.mode == "ledning":
                 yaw_prev = get_param(master, "WP_YAW_BEHAVIOR")
@@ -254,9 +300,10 @@ class SimRunner:
             set_param(master, "WP_SPD", float(plan.speed_m_s))
             set_sim_geofence(master, plan, get_param, set_param, command_long, log=log.info)
 
+            self._set_job(state="uploading", stage="laddar_upp")
             items = build_mission_items(master, plan)
             upload_mission(master, items, log=log.info)
-            self._set_job(state="waiting_qgc")
+            self._set_job(state="waiting_qgc", stage="väntar_på_QGC")
             wait_end = time.time() + max(0.0, wait_qgc)
             while time.time() < wait_end:
                 self._poll(hold_rc=False)
@@ -268,6 +315,7 @@ class SimRunner:
                 reset_sitl_battery(master)
                 self._poll(hold_rc=False)
 
+            self._set_job(state="arming", stage="armar")
             set_mode(master, "GUIDED")
             deadline = time.time() + 15
             while time.time() < deadline:
@@ -294,14 +342,14 @@ class SimRunner:
                 raise RuntimeError("Arming misslyckades (kolla SITL-loggar / prearm)")
 
             set_mode(master, "AUTO")
-            self._set_job(state="flying", air_s=time.time())
+            self._set_job(state="flying", stage="flyger", air_s=time.time())
             t_air = time.time()
             deadline = time.time() + 15 * 60
             while time.time() < deadline:
                 if self._abort.is_set() and (st.get("mode") not in ("RTL", "LAND")):
                     try:
                         set_mode(master, "RTL")
-                        self._set_job(state="rtl")
+                        self._set_job(state="rtl", stage="RTL")
                     except Exception as exc:
                         log.warning("Kunde inte sätta RTL: %s", exc)
                     self._abort.clear()
@@ -313,6 +361,7 @@ class SimRunner:
                 if landed and time.time() - t_air > 10:
                     self._set_job(
                         state="landed",
+                        stage="landad",
                         finished_s=time.time(),
                         t_air_s=time.time() - t_air,
                         error=None,

@@ -57,6 +57,7 @@ class Plan:
     home_lat: float
     home_lon: float
     home_alt_m: float
+    home_source: str  # "user" eller "auto"
     line_heading_deg: float
     offset_m: float
     offset_side: str
@@ -88,6 +89,7 @@ class Check:
     ok: bool
     label: str
     detail: str
+    short: str = ""
 
 
 @dataclass
@@ -101,13 +103,62 @@ class Preflight:
     reasons: list[str] = field(default_factory=list)
 
 
-def load_defaults(cfg: dict) -> dict:
+def fmt_m(meters: float) -> str:
+    """Heltal med mellanslag som tusentalsavgränsare (4 559)."""
+    return f"{int(round(meters)):,}".replace(",", " ")
+
+
+def user_home_specified(cfg: dict) -> bool:
+    """True om anroparen uttryckligen valt hem. source=auto betyder nej.
+
+    Äldre JSON (t.ex. line_demo) skickar lat/lon utan source och räknas som valt.
+    """
     home = cfg.get("home") or {}
+    source = str(home.get("source") or cfg.get("home_source") or "").lower()
+    if source == "auto":
+        return False
+    if source == "user" or home.get("set") is True:
+        return True
+    if "lat" in home and "lon" in home:
+        return True
+    return False
+
+
+def auto_home_ledning(poles: list[Pole], offset_m: float, side: str, heading_override) -> tuple[float, float]:
+    """Startpunkt = 40 m bakom början av offset-spåret, längs ledningen bakåt."""
+    if len(poles) < 2:
+        raise ValueError("Ledningen måste ha minst två stolpar.")
+    heading = (
+        float(heading_override)
+        if heading_override is not None
+        else bearing_deg(poles[0].lat, poles[0].lon, poles[1].lat, poles[1].lon)
+    )
+    sign = 1.0 if side == "right" else -1.0
+    olat, olon = offset_latlon(poles[0].lat, poles[0].lon, wrap_deg(heading + 90.0 * sign), offset_m)
+    return offset_latlon(olat, olon, wrap_deg(heading + 180.0), 40.0)
+
+
+def resolve_home(cfg: dict, *, poles: list[Pole] | None = None, waypoints: list | None = None) -> tuple[float, float, float, str]:
+    """Returnerar (lat, lon, alt_m, source). Kastar om hem inte kan härledas."""
+    home = cfg.get("home") or {}
+    alt = float(home.get("alt_m", cfg.get("home_alt_m", DEFAULT_HOME_ALT_M)))
+    if user_home_specified(cfg):
+        return float(home["lat"]), float(home["lon"]), alt, "user"
+    p = load_defaults(cfg)
+    if poles and len(poles) >= 2:
+        lat, lon = auto_home_ledning(poles, p["offset_m"], p["offset_side"], p["line_heading_deg"])
+        return lat, lon, alt, "auto"
+    if waypoints:
+        w0 = waypoints[0]
+        lat = float(w0.lat if hasattr(w0, "lat") else w0["lat"])
+        lon = float(w0.lon if hasattr(w0, "lon") else w0["lon"])
+        return lat, lon, alt, "auto"
+    raise ValueError("Ange en startpunkt (hem) eller lägg punkter på kartan först.")
+
+
+def load_defaults(cfg: dict) -> dict:
     params = cfg.get("params") or cfg
     return {
-        "home_lat": float(home.get("lat", cfg.get("home_lat", DEFAULT_HOME_LAT))),
-        "home_lon": float(home.get("lon", cfg.get("home_lon", DEFAULT_HOME_LON))),
-        "home_alt_m": float(home.get("alt_m", cfg.get("home_alt_m", DEFAULT_HOME_ALT_M))),
         "offset_m": float(params.get("offset_m", cfg.get("offset_m", 25))),
         "offset_side": str(params.get("offset_side", cfg.get("offset_side", "right"))).lower(),
         "survey_alt_m": float(params.get("survey_alt_m", cfg.get("survey_alt_m", 30))),
@@ -187,7 +238,7 @@ def build_plan(cfg: dict) -> Plan:
         raise ValueError("Fotointervallet måste vara större än 0 m.")
     hover_s = p["pole_hover_s"]
     offset_m = p["offset_m"]
-    home_lat, home_lon = p["home_lat"], p["home_lon"]
+    home_lat, home_lon, home_alt_m, home_source = resolve_home(cfg, poles=poles)
 
     default_yaw, default_bearing = _yaw_for_heading(overall_heading, side, cam_yaw)
 
@@ -265,7 +316,8 @@ def build_plan(cfg: dict) -> Plan:
         mode="ledning",
         home_lat=home_lat,
         home_lon=home_lon,
-        home_alt_m=p["home_alt_m"],
+        home_alt_m=home_alt_m,
+        home_source=home_source,
         line_heading_deg=overall_heading,
         offset_m=offset_m,
         offset_side=side,
@@ -295,7 +347,7 @@ def build_free_plan(cfg: dict) -> Plan:
     if len(raw) < 1:
         raise ValueError("Lägg minst en vägpunkt.")
     alt = p["survey_alt_m"]
-    home_lat, home_lon = p["home_lat"], p["home_lon"]
+    home_lat, home_lon, home_alt_m, home_source = resolve_home(cfg, waypoints=raw)
     points: list[PhotoPoint] = []
     prev = None
     station = 0.0
@@ -326,7 +378,8 @@ def build_free_plan(cfg: dict) -> Plan:
         mode="fria",
         home_lat=home_lat,
         home_lon=home_lon,
-        home_alt_m=p["home_alt_m"],
+        home_alt_m=home_alt_m,
+        home_source=home_source,
         line_heading_deg=start.heading_deg,
         offset_m=0.0,
         offset_side="right",
@@ -434,9 +487,14 @@ def preflight(
             fence_ok,
             f"Avstånd från hem (geofence {plan.geofence_radius_m:.0f} m)",
             (
-                f"Längst bort är {farthest_name} på {farthest:.0f} m, inom {plan.geofence_radius_m:.0f} m."
+                f"Längst bort är {farthest_name} på {fmt_m(farthest)} m, inom {fmt_m(plan.geofence_radius_m)} m."
                 if fence_ok
-                else f"Utanför geofencen {plan.geofence_radius_m:.0f} m: {', '.join(offenders)}."
+                else f"Avstånd från hem: längst {fmt_m(farthest)} m, max {fmt_m(plan.geofence_radius_m)} m"
+            ),
+            short=(
+                f"Längst {fmt_m(farthest)} m från hem, inom {fmt_m(plan.geofence_radius_m)} m"
+                if fence_ok
+                else f"Avstånd från hem: längst {fmt_m(farthest)} m, max {fmt_m(plan.geofence_radius_m)} m"
             ),
         )
     )
@@ -460,8 +518,36 @@ def preflight(
         )
     )
 
+    # Korta rader till fel-bannern (inte en punktlista).
+    for i, c in enumerate(checks):
+        if c.short:
+            continue
+        if c.id == "alt":
+            short = (
+                f"Höjd {fmt_m(plan.survey_alt_m)} m, max 120 m"
+                if not c.ok
+                else c.detail
+            )
+        elif c.id == "fence_alt":
+            short = (
+                f"Höjd {fmt_m(plan.survey_alt_m)} m, geofence-tak {fmt_m(plan.geofence_alt_max_m)} m"
+                if not c.ok
+                else c.detail
+            )
+        elif c.id == "battery":
+            if c.ok:
+                short = f"Batteri OK, {fmt_m(batt.total_mah)} mAh av {fmt_m(batt.remaining_mah)} mAh"
+            else:
+                short = (
+                    f"Batteri: kvar {fmt_m(batt.remaining_mah)} − kostnad {fmt_m(batt.total_mah)} − "
+                    f"reserv {fmt_m(batt.reserve_mah)} = {fmt_m(batt.remaining_after_mah)} mAh"
+                )
+        else:
+            short = c.detail
+        checks[i] = Check(c.id, c.ok, c.label, c.detail, short)
+
     ok = all(c.ok for c in checks)
-    reasons = [c.detail for c in checks if not c.ok]
+    reasons = [c.short or c.detail for c in checks if not c.ok]
     total_dist = plan.dist_home_to_start_m + plan.track_length_m + plan.dist_end_to_home_m
     return Preflight(
         ok=ok,
@@ -481,7 +567,13 @@ def plan_for_api(plan: Plan, pf: Preflight) -> dict:
         "ok": pf.ok,
         "mode": plan.mode,
         "reasons": pf.reasons,
-        "home": {"lat": plan.home_lat, "lon": plan.home_lon, "alt_m": plan.home_alt_m},
+        "home": {
+            "lat": plan.home_lat,
+            "lon": plan.home_lon,
+            "alt_m": plan.home_alt_m,
+            "source": plan.home_source,
+            "set": plan.home_source == "user",
+        },
         "params": {
             "survey_alt_m": plan.survey_alt_m,
             "offset_m": plan.offset_m,

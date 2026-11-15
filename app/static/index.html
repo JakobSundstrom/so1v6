@@ -18,14 +18,21 @@
     <aside class="panel">
       <header class="panel-head">
         <h1>SO1V6 ruttplanerare</h1>
-        <p class="sub">Skellefteå · SITL-hem 64.7507, 20.9528</p>
+        <p class="sub" id="home-sub">Startpunkt: inte satt (används automatiskt från rutten)</p>
       </header>
+
+      <div id="fail-banner" class="fail-banner" hidden role="alert"></div>
+      <div id="sim-stage" class="sim-stage" hidden role="status"></div>
 
       <div class="mode-switch" role="tablist">
         <button type="button" id="mode-fria" class="mode" data-mode="fria">Fria punkter</button>
         <button type="button" id="mode-ledning" class="mode active" data-mode="ledning">Ledning</button>
       </div>
-      <p class="hint" id="mode-hint">Klicka i kartan för att lägga stolpar. Dra för att flytta, klicka på en markör och välj Ta bort.</p>
+      <p class="hint" id="mode-hint">Klicka i kartan för att lägga stolpar. Dra för att flytta, öppna en markör och välj Ta bort.</p>
+      <div class="home-tools">
+        <button type="button" id="btn-set-home">Sätt startpunkt</button>
+        <button type="button" id="btn-auto-home" class="ghost">Automatisk startpunkt</button>
+      </div>
 
       <section>
         <h2>Parametrar</h2>
