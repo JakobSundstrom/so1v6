@@ -1,5 +1,22 @@
 # Ändringslogg
 
+## 2026-11-15 (repo-backfill)
+- Importerat alla unika CAD-versioner från boxen till `cad/<del>/` (aktiv
+  fil överst, äldre i `arkiv/`). 1388 filer, cirka 1,3 GB. Exakta
+  dubbletter och `.pkl`/internfiler hoppades över; elva mesh-cache över
+  50 MB togs inte in (git LFS behövs inte). Manifest i `cad/_manifest/`.
+- Ny tabell [cad/AKTIVT_PA_DRONAREN.md](cad/AKTIVT_PA_DRONAREN.md) över
+  gällande del och monteringsstatus. Pi-låda v11 och lock v12 är klara;
+  batterihållare v11 är provpassning (Tattu 2200 väntas 2026-11-16).
+  Övrig montering är markerad «okänt – bekräfta med Jakob» där vi inte vet.
+- `pi/`: `drone_cam.py`, `drone_cam_thermal.py` och `drone-cam.service`
+  kopierade från boxen (inga hemligheter). `config.txt` och
+  installationsskript saknades på boxen – noterat som TODO.
+- `sim/qgc_relay/`: relä från boxens Tailscale-TCP 5770 till QGC på
+  UDP 14550, med automatisk återanslutning.
+- `docs/STATUS.md`: kort lägesbild (säkerhetsklasser, batteriregel, RTL,
+  öppen kategori, USB-backfeed, GPIO, hårdvara). Inte kommandospecen.
+
 ## 2026-11-15 (inspektion)
 - Nytt simulerat ledningsuppdrag: `sim/missions/inspect_line.py` med
   `line_demo.json` (fem fiktiva stolpar, 240 m, nordost om Skellefteå-hemmet).

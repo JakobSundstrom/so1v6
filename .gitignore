@@ -25,3 +25,6 @@ logs/sim/logs/
 # SITL-kraschdumpar från misslyckade starter
 logs/sim/dumpstack.sh_*
 logs/sim/dumpcore.sh_*
+
+# SITL kan lämna parameterdumpar i repots rot om den startas därifrån
+/mav.parm

@@ -6,20 +6,24 @@ Raspberry Pi Zero 2 W + IMX477-kamera ombord, ArduPilot-flygkontroller, styrs vi
 ## Struktur
 | Mapp | Innehåll |
 |---|---|
-| `docs/` | Säkerhetsklasser, kommandolista, batterimodell, checklistor |
-| `commands/` | Ett kommando per fil (led, photo, takeoff …) |
-| `commands/recipes/` | Sammansatta kommandon (t.ex. inspect_pole) |
-| `core/` | Säkerhetskontroller, batterivakt, MAVLink-anslutning, loggning |
-| `pi/` | systemd-tjänster, installationsskript, Pi-konfiguration |
-| `sim/` | ArduCopter SITL: startskript, smoke test, anvisningar för QGroundControl |
-| `cad/` | STL/STEP/FCStd för låda, lock, hållare m.m. |
-| `logs/` | Utvalda flygloggar för analys (bl.a. `logs/sim/` för simulatorn) |
+| `docs/` | Status och beslut ([docs/STATUS.md](docs/STATUS.md)). Kommandolista och checklistor byggs ut här senare. |
+| `cad/` | Alla versioner av STL/STEP/FCStd m.m. Aktiv fil överst i `cad/<del>/`, äldre i `cad/<del>/arkiv/`. |
+| `cad/AKTIVT_PA_DRONAREN.md` | Tabell över vilken del och version som är gällande / monterad. |
+| `commands/` | Ett kommando per fil (led, photo, takeoff …) – ännu inte ifyllt. |
+| `commands/recipes/` | Sammansatta kommandon (t.ex. inspect_pole) – ännu inte ifyllt. |
+| `core/` | Säkerhetskontroller, batterivakt, MAVLink-anslutning, loggning – ännu inte ifyllt. |
+| `pi/` | Kameraskript och systemd-enhet kopierade från boxen. Se `pi/README.md` för luckor. |
+| `sim/` | ArduCopter SITL: SO1V6-ram, Tattu 2200, startskript, smoke test, ledningsinspektion. |
+| `sim/qgc_relay/` | Relä så att QGroundControl på Macen når SITL över Tailscale. |
+| `logs/` | Utvalda flygloggar för analys (bl.a. `logs/sim/` för simulatorn). |
 
 ## Principer
 1. Ett kommando per fil, inga dolda beroenden.
 2. Säkerhetsklass på varje kommando (0–3).
-3. Batterikostnad på varje flygkommando.
+3. Batterikostnad på varje flygkommando (kvar − kostnad − RTL − 25 % reserv ≥ 0).
 4. Debugging först: strukturerad logg, `--dry-run`, simulator (SITL), `drone doctor`.
 5. RTL ska alltid vara ett knapptryck bort (switch på Radiomaster).
 
+Läget mer i detalj: [docs/STATUS.md](docs/STATUS.md).
+Vad som sitter på drönaren: [cad/AKTIVT_PA_DRONAREN.md](cad/AKTIVT_PA_DRONAREN.md).
 Se `CHANGELOG.md` för vad som ändrats och varför.
