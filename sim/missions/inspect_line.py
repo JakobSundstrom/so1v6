@@ -23,15 +23,27 @@ import json
 import math
 import sys
 import time
-from dataclasses import dataclass, field
 from pathlib import Path
 
 from pymavlink import mavutil
 
 REPO_DIR = Path(__file__).resolve().parent.parent.parent
 SIM_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_DIR))
 sys.path.insert(0, str(SIM_DIR))
 
+from core.battery import CAPACITY_MAH  # noqa: E402
+from core.geo import distance_m, wrap_deg  # noqa: E402
+from core.mission import build_mission_items, set_sim_geofence, upload_mission  # noqa: E402
+from core.plan import (  # noqa: E402
+    Plan,
+    PhotoPoint,
+    Pole,
+    build_plan,
+    estimate_plan_battery,
+    nearest_pole,
+    signed_distance_to_line,
+)
 from smoke_test import (  # noqa: E402
     DEFAULT_CONN,
     command_long,
@@ -50,126 +62,8 @@ from smoke_test import (  # noqa: E402
 DEFAULT_LINE = Path(__file__).resolve().parent / "line_demo.json"
 DEFAULT_CSV = REPO_DIR / "logs" / "sim" / "inspect_line.csv"
 
-# Batterimodell från SO1V6-ramen (sim/frames/so1v6.json), samma som uthållighetstestet.
-HOVER_CURRENT_A = 10.0
-CRUISE_CURRENT_A = 12.0  # 5 m/s, lite mer än hovring
-CLIMB_CURRENT_A = 15.0
-CAPACITY_MAH = 2200.0
-RESERVE_FRAC = 0.25
-CLIMB_RATE_MS = 2.5
-DESCENT_RATE_MS = 1.5
-
-# Öppen kategori i Sverige: max 120 m, VLOS. Vi håller oss till 30 m AGL.
-GEOFENCE_RADIUS_M = 400.0
-GEOFENCE_ALT_MAX_M = 120.0
-# FENCE_TYPE: bit0 = max alt, bit1 = cirkel runt hem. Ingen polygon.
-FENCE_TYPE_ALT_AND_CIRCLE = 3
-FENCE_ACTION_RTL = 1
-
-PHOTO_ARRIVAL_M = 4.0  # hur nära ett planerat fotopunkt vi räknar "framme"
+PHOTO_ARRIVAL_M = 4.0
 ALT_SURVEY_TOL_M = 3.0
-
-
-# ---------------------------------------------------------------------------
-# Geometri
-# ---------------------------------------------------------------------------
-
-def _m_per_deg(lat: float) -> tuple[float, float]:
-    m_lat = 111320.0
-    m_lon = 111320.0 * math.cos(math.radians(lat))
-    return m_lat, m_lon
-
-
-def wrap_deg(deg: float) -> float:
-    return (deg + 360.0) % 360.0
-
-
-def offset_latlon(lat: float, lon: float, heading_deg: float, dist_m: float) -> tuple[float, float]:
-    m_lat, m_lon = _m_per_deg(lat)
-    east = dist_m * math.sin(math.radians(heading_deg))
-    north = dist_m * math.cos(math.radians(heading_deg))
-    return lat + north / m_lat, lon + east / m_lon
-
-
-def ned_from(lat0: float, lon0: float, lat: float, lon: float) -> tuple[float, float]:
-    """Öst, norr i meter från (lat0, lon0)."""
-    m_lat, m_lon = _m_per_deg(lat0)
-    return (lon - lon0) * m_lon, (lat - lat0) * m_lat
-
-
-def distance_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    east, north = ned_from(lat1, lon1, lat2, lon2)
-    return math.hypot(east, north)
-
-
-def bearing_deg(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    east, north = ned_from(lat1, lon1, lat2, lon2)
-    return wrap_deg(math.degrees(math.atan2(east, north)))
-
-
-# ---------------------------------------------------------------------------
-# Plan
-# ---------------------------------------------------------------------------
-
-@dataclass
-class Pole:
-    id: int
-    lat: float
-    lon: float
-    height_m: float
-
-
-@dataclass
-class PhotoPoint:
-    seq: int  # 1-baserat längs spåret
-    lat: float
-    lon: float
-    alt_m: float
-    is_pole: bool
-    pole_id: int | None
-    station_m: float  # avstånd längs ledningen från första stolpen
-    hold_s: float
-    dist_to_line_m: float
-    dist_to_nearest_pole_m: float
-
-
-@dataclass
-class Plan:
-    home_lat: float
-    home_lon: float
-    line_heading_deg: float
-    offset_m: float
-    offset_side: str
-    survey_alt_m: float
-    speed_m_s: float
-    camera_yaw_deg: float
-    aircraft_yaw_deg: float
-    bearing_to_line_deg: float
-    pole_hover_s: float
-    photo_spacing_m: float
-    geofence_radius_m: float
-    geofence_alt_max_m: float
-    poles: list[Pole]
-    points: list[PhotoPoint]
-    dist_home_to_start_m: float
-    dist_end_to_home_m: float
-    survey_length_m: float
-
-
-@dataclass
-class BatteryEstimate:
-    takeoff_mah: float
-    to_start_mah: float
-    survey_cruise_mah: float
-    hover_mah: float
-    rtl_mah: float
-    descent_mah: float
-    total_mah: float
-    reserve_mah: float
-    remaining_after_mah: float
-    ok: bool
-    reason: str
-    time_s: float
 
 
 def load_line(path: Path) -> dict:
@@ -177,209 +71,9 @@ def load_line(path: Path) -> dict:
         return json.load(fh)
 
 
-def build_plan(cfg: dict) -> Plan:
-    home = cfg["home"]
-    home_lat, home_lon = float(home["lat"]), float(home["lon"])
-    heading = float(cfg["line_heading_deg"])
-    offset_m = float(cfg.get("offset_m", 25))
-    side = str(cfg.get("offset_side", "right")).lower()
-    alt = float(cfg.get("survey_alt_m", 30))
-    speed = float(cfg.get("speed_m_s", 5))
-    cam_yaw = float(cfg.get("camera_yaw_deg", -30))
-    hover_s = float(cfg.get("pole_hover_s", 3))
-    spacing = float(cfg.get("photo_spacing_m", 20))
-    fence_r = float(cfg.get("geofence_radius_m", GEOFENCE_RADIUS_M))
-    fence_alt = float(cfg.get("geofence_alt_max_m", GEOFENCE_ALT_MAX_M))
-
-    poles = [
-        Pole(int(p["id"]), float(p["lat"]), float(p["lon"]), float(p.get("height_m", 12)))
-        for p in cfg["poles"]
-    ]
-    if len(poles) < 2:
-        raise ValueError("Linjen måste ha minst två stolpar")
-
-    # Offset åt höger (sett i ledningens riktning) ger ledningen till vänster,
-    # vilket passar en kamera med negativ yaw (åt vänster / babord).
-    sign = 1.0 if side == "right" else -1.0
-    offset_heading = wrap_deg(heading + 90.0 * sign)
-    bearing_to_line = wrap_deg(heading - 90.0 * sign)
-    # Kamerans axel = farkostens nos + fast kamerayaw. Välj nos så att axeln
-    # pekar vinkelrätt mot ledningen (närmaste punkt / stolpe vid sidostopp).
-    aircraft_yaw = wrap_deg(bearing_to_line - cam_yaw)
-
-    def offset_of(lat: float, lon: float) -> tuple[float, float]:
-        return offset_latlon(lat, lon, offset_heading, offset_m)
-
-    # Stationer var ~20 m längs ledningen, inklusive stolparna.
-    length = 0.0
-    segs: list[tuple[Pole, Pole, float]] = []
-    for a, b in zip(poles, poles[1:]):
-        d = distance_m(a.lat, a.lon, b.lat, b.lon)
-        segs.append((a, b, d))
-        length += d
-
-    stations: list[float] = []
-    s = 0.0
-    while s < length - 0.01:
-        stations.append(round(s, 3))
-        s += spacing
-    if not stations or abs(stations[-1] - length) > 0.05:
-        stations.append(round(length, 3))
-
-    def point_on_line(station: float) -> tuple[float, float, int | None]:
-        acc = 0.0
-        for a, b, d in segs:
-            if station <= acc + d + 1e-6:
-                t = 0.0 if d <= 0 else (station - acc) / d
-                t = min(1.0, max(0.0, t))
-                # Interpolera i NED, inte lat/lon, så stegen blir jämna.
-                e0, n0 = ned_from(home_lat, home_lon, a.lat, a.lon)
-                e1, n1 = ned_from(home_lat, home_lon, b.lat, b.lon)
-                e = e0 + t * (e1 - e0)
-                n = n0 + t * (n1 - n0)
-                m_lat, m_lon = _m_per_deg(home_lat)
-                lat = home_lat + n / m_lat
-                lon = home_lon + e / m_lon
-                near = a.id if t < 0.5 else b.id
-                # Stolpe om vi är inom en halvmeter från en stolpes station.
-                pole_id = None
-                if abs(station - acc) < 0.5:
-                    pole_id = a.id
-                elif abs(station - (acc + d)) < 0.5:
-                    pole_id = b.id
-                return lat, lon, pole_id
-            acc += d
-        last = poles[-1]
-        return last.lat, last.lon, last.id
-
-    points: list[PhotoPoint] = []
-    for i, station in enumerate(stations, 1):
-        lat, lon, pole_id = point_on_line(station)
-        olat, olon = offset_of(lat, lon)
-        is_pole = pole_id is not None
-        # Avstånd till ledning och närmaste stolpe från den offset-punkten.
-        d_line = signed_distance_to_line(olat, olon, poles, home_lat, home_lon)
-        nearest, d_pole = nearest_pole(olat, olon, poles)
-        points.append(
-            PhotoPoint(
-                seq=i,
-                lat=olat,
-                lon=olon,
-                alt_m=alt,
-                is_pole=is_pole,
-                pole_id=pole_id if is_pole else None,
-                station_m=station,
-                hold_s=hover_s if is_pole else 0.0,
-                dist_to_line_m=abs(d_line),
-                dist_to_nearest_pole_m=d_pole,
-            )
-        )
-
-    start = points[0]
-    end = points[-1]
-    return Plan(
-        home_lat=home_lat,
-        home_lon=home_lon,
-        line_heading_deg=heading,
-        offset_m=offset_m,
-        offset_side=side,
-        survey_alt_m=alt,
-        speed_m_s=speed,
-        camera_yaw_deg=cam_yaw,
-        aircraft_yaw_deg=aircraft_yaw,
-        bearing_to_line_deg=bearing_to_line,
-        pole_hover_s=hover_s,
-        photo_spacing_m=spacing,
-        geofence_radius_m=fence_r,
-        geofence_alt_max_m=fence_alt,
-        poles=poles,
-        points=points,
-        dist_home_to_start_m=distance_m(home_lat, home_lon, start.lat, start.lon),
-        dist_end_to_home_m=distance_m(end.lat, end.lon, home_lat, home_lon),
-        survey_length_m=length,
-    )
-
-
-def signed_distance_to_line(
-    lat: float, lon: float, poles: list[Pole], home_lat: float, home_lon: float
-) -> float:
-    """Tecken: positivt på samma sida som (line_heading + 90°), dvs. 'höger'."""
-    e, n = ned_from(home_lat, home_lon, lat, lon)
-    e0, n0 = ned_from(home_lat, home_lon, poles[0].lat, poles[0].lon)
-    e1, n1 = ned_from(home_lat, home_lon, poles[-1].lat, poles[-1].lon)
-    dx, dy = e1 - e0, n1 - n0
-    seg = math.hypot(dx, dy)
-    if seg <= 0:
-        return math.hypot(e - e0, n - n0)
-    # 2D-tväravstånd: höger är positivt (east,north) x (dx,dy) / |seg| med
-    # tecken (e-e0, n-n0) × (dx,dy) = (e-e0)*dy - (n-n0)*dx? 
-    # I EN-plan: cross = east_vec * north_dir - north_vec * east_dir, hmm.
-    # Vektor längs linjen: (dx, dy) = (east, north). Normal åt höger:
-    # heading+90 ⇒ (dy, -dx) om (east, north)... heading 45, +90 = 135:
-    # unit line (sin45, cos45)=(0.707, 0.707); right (sin135, cos135)=(0.707, -0.707)
-    # = (dy, -dx)? dy=0.707*seg, -dx=-0.707*seg. Yes (dy, -dx).
-    # Signed distance along right-normal:
-    rx, ry = dy / seg, -dx / seg
-    return (e - e0) * rx + (n - n0) * ry
-
-
-def nearest_pole(lat: float, lon: float, poles: list[Pole]) -> tuple[Pole, float]:
-    best = poles[0]
-    best_d = distance_m(lat, lon, best.lat, best.lon)
-    for p in poles[1:]:
-        d = distance_m(lat, lon, p.lat, p.lon)
-        if d < best_d:
-            best, best_d = p, d
-    return best, best_d
-
-
-def estimate_battery(plan: Plan, remaining_mah: float = CAPACITY_MAH) -> BatteryEstimate:
-    alt = plan.survey_alt_m
-    climb_s = alt / CLIMB_RATE_MS
-    descent_s = alt / DESCENT_RATE_MS
-    to_start_s = plan.dist_home_to_start_m / max(plan.speed_m_s, 0.1)
-    survey_s = plan.survey_length_m / max(plan.speed_m_s, 0.1)
-    hover_s = sum(p.hold_s for p in plan.points)
-    rtl_s = plan.dist_end_to_home_m / max(plan.speed_m_s, 0.1)
-
-    def mah(current_a: float, seconds: float) -> float:
-        return current_a * seconds / 3600.0 * 1000.0
-
-    takeoff = mah(CLIMB_CURRENT_A, climb_s)
-    to_start = mah(CRUISE_CURRENT_A, to_start_s)
-    survey = mah(CRUISE_CURRENT_A, survey_s)
-    hover = mah(HOVER_CURRENT_A, hover_s)
-    rtl = mah(CRUISE_CURRENT_A, rtl_s)
-    descent = mah(HOVER_CURRENT_A, descent_s)
-    total = takeoff + to_start + survey + hover + rtl + descent
-    reserve = CAPACITY_MAH * RESERVE_FRAC
-    leftover = remaining_mah - total - reserve
-    ok = leftover >= 0
-    time_s = climb_s + to_start_s + survey_s + hover_s + rtl_s + descent_s
-    if ok:
-        reason = (
-            f"OK: beräknad förbrukning {total:.0f} mAh, 25 % reserv {reserve:.0f} mAh, "
-            f"kvar efter uppdrag {leftover:.0f} mAh av {remaining_mah:.0f} mAh."
-        )
-    else:
-        reason = (
-            f"NEJ: remaining ({remaining_mah:.0f}) − kostnad ({total:.0f}) − "
-            f"reserv ({reserve:.0f}) = {leftover:.0f} mAh < 0. Uppdraget flygs inte."
-        )
-    return BatteryEstimate(
-        takeoff_mah=takeoff,
-        to_start_mah=to_start,
-        survey_cruise_mah=survey,
-        hover_mah=hover,
-        rtl_mah=rtl,
-        descent_mah=descent,
-        total_mah=total,
-        reserve_mah=reserve,
-        remaining_after_mah=leftover,
-        ok=ok,
-        reason=reason,
-        time_s=time_s,
-    )
+def estimate_battery(plan: Plan, remaining_mah: float = CAPACITY_MAH):
+    """CLI-kalkyl utan SITL-korrektion (jämförbar med tidigare körningar)."""
+    return estimate_plan_battery(plan, remaining_mah=remaining_mah, correction=1.0)
 
 
 def print_plan(plan: Plan, batt: BatteryEstimate) -> None:
@@ -418,159 +112,6 @@ def print_plan(plan: Plan, batt: BatteryEstimate) -> None:
     print(f"  Nedstigning:          {batt.descent_mah:6.0f} mAh")
     print(f"  Summa:                {batt.total_mah:6.0f} mAh  (~{batt.time_s/60:.1f} min flygtid)")
     print(f"  {batt.reason}")
-
-
-# ---------------------------------------------------------------------------
-# MAVLink: färdplan och geofence
-# ---------------------------------------------------------------------------
-
-def _item(
-    master,
-    seq: int,
-    command: int,
-    p1=0, p2=0, p3=0, p4=0,
-    lat=0.0, lon=0.0, alt=0.0,
-    frame=None,
-):
-    if frame is None:
-        frame = mavutil.mavlink.MAV_FRAME_GLOBAL_RELATIVE_ALT
-    return master.mav.mission_item_int_encode(
-        master.target_system,
-        master.target_component,
-        seq,
-        frame,
-        command,
-        0,
-        1,
-        float(p1), float(p2), float(p3), float(p4),
-        int(round(lat * 1e7)),
-        int(round(lon * 1e7)),
-        float(alt),
-        mavutil.mavlink.MAV_MISSION_TYPE_MISSION,
-    )
-
-
-def build_mission_items(master, plan: Plan) -> list:
-    """Index 0 är hem (ignoreras av ArduPilot vid uppladdning, krävs av protokollet)."""
-    M = mavutil.mavlink
-    frame_do = M.MAV_FRAME_MISSION
-    items = []
-    items.append(_item(master, 0, M.MAV_CMD_NAV_WAYPOINT, lat=plan.home_lat, lon=plan.home_lon, alt=0))
-    items.append(_item(
-        master, 1, M.MAV_CMD_NAV_TAKEOFF,
-        lat=plan.home_lat, lon=plan.home_lon, alt=plan.survey_alt_m,
-    ))
-    # typ 1 = groundspeed, värde i m/s (Copter 4.7).
-    items.append(_item(master, 2, M.MAV_CMD_DO_CHANGE_SPEED, p1=1, p2=plan.speed_m_s, frame=frame_do))
-    # Absolut yaw, kortaste vägen, 30 °/s.
-    items.append(_item(
-        master, 3, M.MAV_CMD_CONDITION_YAW,
-        p1=plan.aircraft_yaw_deg, p2=30, p3=0, p4=0, frame=frame_do,
-    ))
-    seq = 4
-    for pt in plan.points:
-        items.append(_item(
-            master, seq, M.MAV_CMD_NAV_WAYPOINT,
-            p1=pt.hold_s, p2=2.0, p3=0, p4=plan.aircraft_yaw_deg,
-            lat=pt.lat, lon=pt.lon, alt=pt.alt_m,
-        ))
-        seq += 1
-        # param5 (index 4) = 1 tar ett kort. Syns som kamera-händelse i QGC om den lyssnar.
-        items.append(_item(
-            master, seq, M.MAV_CMD_DO_DIGICAM_CONTROL,
-            p1=0, p2=0, p3=0, p4=0, frame=frame_do,
-        ))
-        # mission_item_int har bara 4 float-params innan x/y/z. DO_DIGICAM_CONTROL
-        # använder param5 för avtryckare. Packa den i x? Nej – använd command_int
-        # fel. I mission_item är param5/6/7 lat/lon/alt. ArduPilot mappar
-        # DO_DIGICAM_CONTROL param5 från ... we need to put shoot=1 in the right place.
-        seq += 1
-    items.append(_item(master, seq, M.MAV_CMD_NAV_RETURN_TO_LAUNCH))
-    # Rätta seq efter omstuvning
-    for i, it in enumerate(items):
-        it.seq = i
-    return items
-
-
-# DIGICAM: I MAVLink är param5 "shoot command". I mission_item_int ligger
-# param5/6/7 i x/y/z-fälten för kommandon utan position. Sätt x=1 för avtryckare.
-def _patch_digicam_items(items) -> None:
-    for it in items:
-        if it.command == mavutil.mavlink.MAV_CMD_DO_DIGICAM_CONTROL:
-            it.x = 1  # param5 = shoot
-            it.y = 0
-            it.z = 0
-
-
-def upload_mission(master, items, timeout: float = 30.0) -> None:
-    typ = mavutil.mavlink.MAV_MISSION_TYPE_MISSION
-    print(f"Rensar gammal färdplan och laddar upp {len(items)} punkter (inkl. hem på index 0) ...")
-    master.mav.mission_clear_all_send(master.target_system, master.target_component, typ)
-    ack = master.recv_match(type="MISSION_ACK", blocking=True, timeout=3)
-    if ack is not None:
-        print(f"  clear ACK type={ack.type}")
-    time.sleep(0.3)
-    master.mav.mission_count_send(master.target_system, master.target_component, len(items), typ)
-    pending = set(range(len(items)))
-    t0 = time.time()
-    while pending:
-        if time.time() - t0 > timeout:
-            raise RuntimeError(f"Timeout vid uppladdning, kvar: {sorted(pending)}")
-        msg = master.recv_match(
-            type=["MISSION_REQUEST", "MISSION_REQUEST_INT", "MISSION_ACK"],
-            blocking=True,
-            timeout=1.0,
-        )
-        if msg is None:
-            continue
-        kind = msg.get_type()
-        if kind == "MISSION_ACK":
-            # Kan vara en överbliven ACK; hoppa över om vi inte är klara.
-            if not pending and msg.type == mavutil.mavlink.MAV_MISSION_ACCEPTED:
-                print("  Uppladdning accepterad.")
-                return
-            if msg.type != mavutil.mavlink.MAV_MISSION_ACCEPTED and getattr(msg, "mission_type", typ) == typ:
-                raise RuntimeError(f"Färdplanen avvisades: MISSION_ACK type={msg.type}")
-            continue
-        seq = int(msg.seq)
-        if seq < 0 or seq >= len(items):
-            print(f"  (oväntad förfrågan om seq {seq}, hoppar över)")
-            continue
-        items[seq].pack(master.mav)
-        master.mav.send(items[seq])
-        pending.discard(seq)
-        print(f"  skickade {seq}/{len(items)-1}  cmd={items[seq].command}")
-        t0 = time.time()  # förläng timeout vid livstecken
-    # Vänta på slut-ACK.
-    ack = master.recv_match(type="MISSION_ACK", blocking=True, timeout=5)
-    if ack is None:
-        print("  (ingen slut-ACK, fortsätter ändå)")
-    elif ack.type != mavutil.mavlink.MAV_MISSION_ACCEPTED:
-        raise RuntimeError(f"Färdplanen avvisades: type={ack.type}")
-    else:
-        print("  Uppladdning accepterad.")
-    # Börja från början (index 0 ⇒ ArduPilot startar på 1).
-    master.mav.mission_set_current_send(master.target_system, master.target_component, 0)
-
-
-def set_sim_geofence(master, plan: Plan) -> dict:
-    """Sätter cirkel + maxhöjd i SITL. Rör inte den riktiga FC:n."""
-    previous = {}
-    updates = {
-        "FENCE_TYPE": float(FENCE_TYPE_ALT_AND_CIRCLE),
-        "FENCE_RADIUS": float(plan.geofence_radius_m),
-        "FENCE_ALT_MAX": float(plan.geofence_alt_max_m),
-        "FENCE_ACTION": float(FENCE_ACTION_RTL),
-        "FENCE_ENABLE": 1.0,
-    }
-    print("Sätter geofence i SITL "
-          f"(cirkel {plan.geofence_radius_m:.0f} m, max {plan.geofence_alt_max_m:.0f} m) ...")
-    for name, value in updates.items():
-        old = get_param(master, name, timeout=2.0)
-        previous[name] = old
-        set_param(master, name, value)
-    command_long(master, mavutil.mavlink.MAV_CMD_DO_FENCE_ENABLE, 1)
-    return previous
 
 
 # ---------------------------------------------------------------------------
@@ -755,11 +296,10 @@ def run_flight(conn: str, plan: Plan, batt: BatteryEstimate, csv_path: Path, wai
         set_param(master, "WP_YAW_BEHAVIOR", 0)
         set_param(master, "WP_SPD", float(plan.speed_m_s))
 
-        previous_params = set_sim_geofence(master, plan)
+        previous_params = set_sim_geofence(master, plan, get_param, set_param, command_long, log=print)
 
         items = build_mission_items(master, plan)
-        _patch_digicam_items(items)
-        upload_mission(master, items)
+        upload_mission(master, items, log=print)
 
         print(f"Väntar {wait_qgc:.0f} s så att QGroundControl hinner synka färdplanen ...")
         wait_end = time.time() + max(0.0, wait_qgc)
@@ -776,7 +316,7 @@ def run_flight(conn: str, plan: Plan, batt: BatteryEstimate, csv_path: Path, wai
         # All-or-nothing på nytt med rapporterad nivå om den inte är 100.
         pct = state.get("battery_pct")
         remaining = CAPACITY_MAH if not isinstance(pct, float) else CAPACITY_MAH * pct / 100.0
-        batt_now = estimate_battery(plan, remaining_mah=remaining)
+        batt_now = estimate_plan_battery(plan, remaining_mah=remaining, correction=1.0)
         summary["preflight_estimate_mah"] = batt_now.total_mah
         if not batt_now.ok:
             print(batt_now.reason)
