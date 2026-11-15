@@ -1,5 +1,19 @@
 # Ändringslogg
 
+## 2026-11-15 (inspektion)
+- Nytt simulerat ledningsuppdrag: `sim/missions/inspect_line.py` med
+  `line_demo.json` (fem fiktiva stolpar, 240 m, nordost om Skellefteå-hemmet).
+  AUTO-färdplan 25 m vid sidan, 30 m höjd, 5 m/s, yaw så att kameran (30° åt
+  sidan) pekar mot linjen, foto vid stolpar (3 s hovring) och var 20 m,
+  RTL hem. `--dry-run` visar plan och all-or-nothing-batterikalkyl
+  (kvar − kostnad − 25 % reserv). Cirkel-geofence 400 m / 120 m sätts bara
+  i SITL. Efter uppladdning väntar skriptet 20 s så QGC hinner visa spåret.
+- Första körningen, speedup 1: 13/13 foton, 227 s (3,8 min), 589 m,
+  linjeavstånd 23,3–25,0 m (aldrig över linjen), höjd 29,9–30,0 m under
+  inspektionen, batteri 100 % → 73 % (594 mAh mot kalkyl 539 mAh). Ingen
+  oväntad failsafe.
+
+
 ## 2026-11-15
 - SITL använder nu en SO1V6-ram (`sim/frames/so1v6.json`) i stället för den
   generiska quaden: 0,855 kg, 5-tums BetaFlightX, Tattu R-Line V5 2200 mAh 6S.

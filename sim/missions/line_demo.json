@@ -1,0 +1,59 @@
+{
+  "name": "line_demo",
+  "description": "Fiktiv rak ledning för SO1V6-simulatorn, nordost om hemmet i Skellefteå. Fem stolpar med 12 m höjd, 60 m mellanrum (240 m ledning). Första stolpen ligger 50 m från hemmet. Inspektionen flygs 25 m till höger om ledningen (sett i ledningens riktning) på 30 m höjd, 5 m/s. Kameran sitter 30° åt vänster så att den pekar mot ledningen. Inte en riktig ledning.",
+  "home": {
+    "lat": 64.7507,
+    "lon": 20.9528,
+    "alt_m": 20,
+    "name": "Skellefteå SITL-hem"
+  },
+  "line_heading_deg": 45.0,
+  "pole_spacing_m": 60,
+  "first_pole_distance_m": 50,
+  "offset_m": 25,
+  "offset_side": "right",
+  "survey_alt_m": 30,
+  "speed_m_s": 5,
+  "camera_yaw_deg": -30,
+  "pole_hover_s": 3,
+  "photo_spacing_m": 20,
+  "geofence_radius_m": 400,
+  "geofence_alt_max_m": 120,
+  "poles": [
+    {
+      "id": 1,
+      "lat": 64.7510176,
+      "lon": 20.95354457,
+      "height_m": 12,
+      "distance_from_home_m": 50
+    },
+    {
+      "id": 2,
+      "lat": 64.75139872,
+      "lon": 20.95443805,
+      "height_m": 12,
+      "distance_from_home_m": 110
+    },
+    {
+      "id": 3,
+      "lat": 64.75177984,
+      "lon": 20.95533153,
+      "height_m": 12,
+      "distance_from_home_m": 170
+    },
+    {
+      "id": 4,
+      "lat": 64.75216096,
+      "lon": 20.95622501,
+      "height_m": 12,
+      "distance_from_home_m": 230
+    },
+    {
+      "id": 5,
+      "lat": 64.75254209,
+      "lon": 20.95711849,
+      "height_m": 12,
+      "distance_from_home_m": 290
+    }
+  ]
+}

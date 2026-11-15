@@ -100,6 +100,23 @@ skriver tid, medelgas, ström och spänning till
 `logs/sim/hover_endurance.csv`. Återställer `SIM_SPEEDUP` till 1 när testet
 är klart, så att QGroundControl inte lämnas i snabbspolning.
 
+## Ledningsinspektion
+
+```bash
+python3 sim/missions/inspect_line.py --dry-run
+python3 sim/missions/inspect_line.py          # väntar 20 s efter uppladdning så QGC hinner visa spåret
+```
+
+Fiktiv ledning med fem stolpar nordost om hemmet, inspektion 25 m vid
+sidan på 30 m höjd, 5 m/s, foto vid stolparna och var 20 m, sedan RTL.
+Geometri, batterikalkyl och geofence förklaras i `sim/missions/README.md`.
+Första körningen (2026-11-15, speedup 1, Copter 4.7.2): 13/13 foton,
+flygtid 227 s (3,8 min), 589 m, linjeavstånd vid foto 23,3–25,0 m
+(aldrig över linjen; första kortet togs ett par meter före exakt hoverpunkt),
+höjd under inspektion 29,9–30,0 m, batteri 100 % → 73 % (594 mAh mot
+kalkyl 539 mAh). Ingen oväntad failsafe. Färdplanen visades i QGC efter
+"Flight plan received".
+
 ## Första valideringen med SO1V6-ramen (2026-11-15)
 
 Körd mot Copter 4.7.2, hem i Skellefteå, Tattu 2200-parametrar, speedup 1
