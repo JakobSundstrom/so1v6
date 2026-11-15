@@ -166,6 +166,8 @@ och en reläprocess på Macen som återansluter automatiskt. Direkt TCP till
 userspace-läge. Rör inte en redan igångvarande serve-regel när du startar
 om bara SITL/MAVProxy.
 
+Reläet som körs på Macen ligger i `sim/qgc_relay/sim_relay.py` (README i samma mapp). Det ansluter till `<app-tailscale-ip>:5770` och skickar vidare till QGC på UDP `127.0.0.1:14550`, och återansluter om TCP-länken ramlar.
+
 Efter omstart av den här datorn måste userspace-tailscaled startas igen
 (det finns ingen systemd här):
 
