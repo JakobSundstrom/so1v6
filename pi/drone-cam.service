@@ -1,0 +1,16 @@
+[Unit]
+Description=SO1V6 inspection camera (MAVLink geotag)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/jakobpi/bin/drone_cam.py --auto-photo
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=append:/home/jakobpi/logs/drone_cam.log
+StandardError=append:/home/jakobpi/logs/drone_cam.log
+
+[Install]
+WantedBy=default.target
