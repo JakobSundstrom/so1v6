@@ -1,0 +1,39 @@
+Kamerafäste 22° v5 – SO1V6 – under MELLANPLATTANS bakre del (bakom Pi-brickan), hål 20×20 – STÖDFRI (PETG)
+==========================================================================================================
+Placering: mellanplattans undersida (z=74 i ramen), hålen (±10, 43.5) och (±10, 63.5) – mönstercentrum (0, 53.5).
+Standoffs (±14.6, 27.9) och (±11, 80.75) sitter OVANPÅ mellanplattan och påverkas inte.
+
+Koordinater (STL): toppytan z=0 mot kolfibern, fästet hänger ned i −Z. Hålmönster centrerat i origo.
+Kameraplanet lutar 22° runt Y (högt vid −X, tunt vid +X) → kameran tittar snett nedåt mot +X.
+
+Varför 38×38 och inte 30×30
+- Drönarhålen (20×20) ryms på en liten kloss, men IMX477-kortets hål är 30×30 på kameraytan. Med Ø3,7-fickor
+  och ≥2 mm gods behövs ≥37,7 mm i Y och ≥~36 mm längs lutningen → kroppen dimensioneras av kameraytan: 38×38.
+- Kroppen är massiv kil med lodräta lättningsceller i stället för trappsteg/fläns (en fläns utåt vore ett överhäng).
+- Mellanplattan är bara ±14,5 mm bred här – fästet sticker ut ~4,5 mm på var sida i X (fritt, inga armar där).
+
+UTSKRIFT – inga supports
+- TOPPYTAN (plana sidan med de fyra små hålen) NED mot byggplattan. Supports AV.
+- Inga nedåtvända ytor under 45° (uppmätt min 45,0° = borrspetsarna i drönarfickorna). Väggar/celler lodräta.
+- 0,2 mm lager, 3–4 perimetrar, 25–40 % infill.
+
+Mått (uppmätta på STL)
+- Bbox 38.0 × 38.0 × 20.35 mm. Tunn ände (+X) 5.0 mm, hög ände (−X) 20.35 mm.
+- Drönarhål: 4 st 20.000 × 20.000 mm C–C (±10, ±10)
+- Kamerahål: 30.0 × 30.0 mm C–C, förskjutna 1 mm mot +X (s = −14 / +16 längs lutningen)
+- Lättning: 8 lodräta celler, ribbor 2 mm (x=0, y=0, x=±10), slutar 1,2 mm under toppytan
+- Minsta gods ≈2,0 mm runt alla fickor (kamera–drönarficka ≈2,3 mm)
+- Volym 10.50 cm³ → ca 13 g vid 100 % (PETG 1,27); i praktiken ~11–13 g
+
+Värmgängade insatser (båda M2.5×4×3.5, höjd 4, OD 3.5)
+- Drönarsidan: 4 st ficka Ø3.70 × 4.0 från TOPPYTAN + 90° spets (totalt 5.85 mm). Pressas in från toppsidan, plan med ytan.
+- Kamerasidan: 4 st ficka Ø3.70 × 4.0 från KAMERAYTAN, vinkelrät, plan botten.
+
+Skruv
+- Drönare: M2.5×6 ovanifrån genom mellanplattan (2,0 mm) → 4 mm i insatsen (spetsen slutar i insatsens botten,
+  borrspetsen ger extra marginal). M2.5×5 ger 3 mm ingrepp om du vill ha marginal.
+- OBS: hålen i STL:en mäter Ø2,19 mm (M2-hål?). Kontrollera den riktiga plattan: är hålen ~Ø2,2 måste de borras
+  upp till Ø2,7 för M2.5 – annars byt till M2-insatser (fickan behöver då ändras).
+- Kamera (IMX477, kort ~1,6 mm): M2.5×5 (max ×6 med distans).
+
+Filer: camera_mount_22deg_v5.stl, _iso.png, _build.py; web-viewer/camera_mount_22deg_v5.glb + _viewer.html

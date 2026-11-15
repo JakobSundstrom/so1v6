@@ -1,0 +1,68 @@
+{
+  "version": "v12",
+  "change": "Lid only: v11 blind Ø2.1 pilots opened through the 1.2 mm cap. Box v11 unchanged.",
+  "through_hole_d_mm": 2.1,
+  "through_z_tool": [
+    12.7,
+    19.35
+  ],
+  "through_in_part_z": [
+    13.0,
+    19.0
+  ],
+  "through_length_in_plastic_mm": 6.0,
+  "boss_od_mm": 7.0,
+  "boss_height_and_pi_plane": "unchanged from v11 (tips at z=13, cap 17–19)",
+  "no_inserts": true,
+  "no_usb_cut_in_lid": true,
+  "volume_mm3": {
+    "lid_v11": 7356.535,
+    "lid_v12": 7339.91,
+    "delta": -16.625,
+    "expected_four_cap_plugs": -16.625
+  },
+  "sanity_checks": {
+    "through_continuous_0_29.0_-11.5": true,
+    "open_tip_0": true,
+    "open_cap_0": true,
+    "boss_od_0": true,
+    "through_continuous_1_29.0_11.5": true,
+    "open_tip_1": true,
+    "open_cap_1": true,
+    "boss_od_1": true,
+    "through_continuous_2_-29.0_-11.5": true,
+    "open_tip_2": true,
+    "open_cap_2": true,
+    "boss_od_2": true,
+    "through_continuous_3_-29.0_11.5": true,
+    "open_tip_3": true,
+    "open_cap_3": true,
+    "boss_od_3": true,
+    "bbox_unchanged": true,
+    "lip_untouched": true,
+    "no_usb_cut_in_lid": true,
+    "hex_cap_still_solid_away_from_holes": true,
+    "cap_solid_beside_boss": true,
+    "volume_drop_is_only_cap_plugs": true
+  },
+  "box_v11_byte_identical": true,
+  "box_v11_sha256": {
+    "SO1V6_ny_pi_lada_v11_PWR_IN_PRINT.stl": "bc70c9bf182db618d8dff7828bc07863f838dc53a3a963f09007c1fbfd2ef62b",
+    "SO1V6_ny_pi_lada_v11.step": "b0f7eb806fee172d662716afc44de468379ab6cbd912f70a4f405293aad9a8fc",
+    "SO1V6_ny_pi_lada_v11.FCStd": "ddae891e8c6de75d770b3efd9ce75eb0ff16b1a671cbc34048f0ae91b35fb93c",
+    "SO1V6_ny_pi_lada_v11.brp": "c70cc538cd5726183e516ea97039c8b61e80c6c9fa68c85b2f9b4a1b2788f66a",
+    "SO1V6_ny_pi_box_och_lock_v11.FCStd": "4c8fdfe6c890f64102c69090de762a5d2a4b87e872208beaf952061a80fa9822",
+    "SO1V6_ny_pi_box_och_lock_v11.step": "763c3729b5079a71d97d44c1635489835c97a6d302f68d60f0b3705b13a3407a"
+  },
+  "v11_lid_preserved": true,
+  "artifacts": {
+    "lid_fcstd": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12.FCStd",
+    "lid_seated_step": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_seated.step",
+    "lid_print_stl": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_PRINT.stl",
+    "zip3": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_FCStd_STEP_PRINTSTL.zip",
+    "lid_print_step": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_PRINT.step",
+    "lid_seated_stl": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_seated.stl",
+    "assembly_step_box_v11_lid_v12": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lada_v11_och_lock_v12.step",
+    "assembly_fcstd_box_v11_lid_v12": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lada_v11_och_lock_v12.FCStd"
+  }
+}

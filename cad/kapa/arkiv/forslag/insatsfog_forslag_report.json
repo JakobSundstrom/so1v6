@@ -1,0 +1,71 @@
+{
+  "title": "kåpa insert joint proposal — not a v10 model, v9 untouched",
+  "html": "/workspace/SO1V6_kapa_insatsfog_forslag.html",
+  "sketches": {
+    "fram": "/workspace/so1v6-assembly/kapa/insats-forslag/SO1V6_kapa_insatsfog_fram.png",
+    "bak": "/workspace/so1v6-assembly/kapa/insats-forslag/SO1V6_kapa_insatsfog_bak.png",
+    "plan": "/workspace/so1v6-assembly/kapa/insats-forslag/SO1V6_kapa_insatsfog_plan.png"
+  },
+  "v9_untouched": "/workspace/SO1V6_3D_kapa_batterihallare_v9.html",
+  "not_print": true,
+  "source_facts": {
+    "front": {
+      "xy": [
+        [
+          -14.6,
+          -52.88
+        ],
+        [
+          14.6,
+          -52.88
+        ]
+      ],
+      "standoffs": "2 and 5, 30 mm metal, z=68–98, already internally threaded M3",
+      "canopy": "clearance Ø3.3 (v6 also counterbore Ø6.4), M3×8 from above through canopy and 2 mm carbon",
+      "thread_only_in": "metal standoff",
+      "inserts_in_canopy": false,
+      "joint_valid": true
+    },
+    "rear_gps": {
+      "xy": [
+        [
+          -11.0,
+          80.75
+        ],
+        [
+          11.0,
+          80.75
+        ]
+      ],
+      "standoffs": "7 and 8, 22 mm metal, z=76–98, already internally threaded M3",
+      "gps_v4_pocket": "Ø4.0 × 4.0 from top, 0.4 mm chamfer, Ø3.3 through 1 mm floor and carbon",
+      "gps_v4_report_screw": "M3×12 through down into the standoffs",
+      "insert_article": "unknown — not claimed valid",
+      "pocket_does_not_match_project_M3x4x5": true,
+      "v9_ear": "3 mm, clearance Ø3.3 only, no insert in the canopy, conceptual shared screw M3×16*",
+      "joint_valid": false
+    },
+    "known_project_M3_heatset": {
+      "designation": "M3×4×5",
+      "OD_mm": 5.0,
+      "length_mm": 4.0,
+      "pocket": "Ø5.2 × 4.0 (ELRS front, camera mount, legs)",
+      "inventory_counted": false,
+      "do_not_reuse": "M2 pocket Ø3.2 / M2.5 OD 3.5 is a different joint"
+    }
+  },
+  "proposal": {
+    "built_as_v10": false,
+    "reason": "needs an explicit choice — this is a new attachment architecture, not a pocket in the existing through-hole",
+    "architecture": "adapter at each canopy mount; screw 1 clearance through adapter (and GPS pocket as clearance at the rear) into metal standoff only; screw 2 clearance through canopy into a heat-set insert in the adapter only",
+    "proposed_insert": "M3×4×5, OD 5, pocket Ø5.2×4, same type as ELRS/cam/legs, not counted stock, pocket not locked as manufacturing fact",
+    "no_new_carbon_holes": true,
+    "gps_unmoved": true,
+    "v9_geometry_kept": "beams 8×2 at z=105.5, centre X=Y=0, walls inner 36 / outer 40",
+    "options_to_choose": [
+      "build_v10_adapter_inserts",
+      "keep_v9_clearance_only",
+      "new_carbon_holes_requires_explicit_ok"
+    ]
+  }
+}

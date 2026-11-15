@@ -1,0 +1,33 @@
+{
+ "v11_offset": [
+  -0.0,
+  -40.384,
+  65.5
+ ],
+ "global_stl_diff": 0.0,
+ "bounds": [
+  [
+   -18.1,
+   -88.28,
+   46.75
+  ],
+  [
+   25.0,
+   -24.08,
+   66.75
+  ]
+ ],
+ "intersections_mm3": {
+  "bottom-plate": 0.0,
+  "cam-plate-1(+X)": 0.0,
+  "cam-plate-2(-X)": 0.0
+ },
+ "min_clearance_mm": {
+  "bottom-plate": 0.0,
+  "cam-plate-1(+X)": 0.5,
+  "cam-plate-2(-X)": 0.5,
+  "armB@225": 2.5,
+  "armC@315": 2.5,
+  "standoff1_30mm": 2.5
+ }
+}

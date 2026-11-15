@@ -1,0 +1,98 @@
+{
+ "plate_holes": [
+  [
+   -10.0,
+   63.5
+  ],
+  [
+   -10.0,
+   43.5
+  ],
+  [
+   10.0,
+   43.5
+  ],
+  [
+   10.0,
+   63.5
+  ]
+ ],
+ "plate_cc": [
+  20.0,
+  20.0
+ ],
+ "transform": "Rz=0, translate (0.000, 53.500, 74.000)",
+ "mount_hole_centres": [
+  [
+   -10.0,
+   63.5
+  ],
+  [
+   -10.0,
+   43.5
+  ],
+  [
+   10.0,
+   63.5
+  ],
+  [
+   10.0,
+   43.5
+  ]
+ ],
+ "resid_mm": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "intersections_mm3": {
+  "middle-plate": 0.0,
+  "armA@45": 0.0,
+  "armD@135": 0.0
+ },
+ "min_clearance_mm": {
+  "armA@45": 5.81,
+  "armD@135": 5.82,
+  "armB@225": 39.65,
+  "armC@315": 39.65,
+  "standoff1_30mm": 59.88,
+  "standoff2_30mm": 84.88,
+  "standoff3_22mm": 4.68,
+  "standoff4_30mm": 59.88,
+  "standoff5_30mm": 84.88,
+  "standoff6_22mm": 4.65,
+  "standoff7_22mm": 6.11,
+  "standoff8_22mm": 6.13,
+  "DroneLeg_v3_armA": 57.79,
+  "DroneLeg_v3_armD": 57.79,
+  "DroneLeg_v3_armB": 120.26,
+  "DroneLeg_v3_armC": 120.26,
+  "tray_75x35": 16.98
+ },
+ "mount_bounds": [
+  [
+   -19.0,
+   34.5,
+   53.647
+  ],
+  [
+   19.0,
+   72.5,
+   74.0
+  ]
+ ],
+ "assembly_bounds": [
+  [
+   -128.145,
+   -108.681,
+   0.0
+  ],
+  [
+   128.146,
+   108.695,
+   100.0
+  ]
+ ],
+ "faces": 151424
+}

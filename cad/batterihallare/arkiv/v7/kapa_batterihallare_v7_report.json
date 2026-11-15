@@ -1,0 +1,210 @@
+{
+  "version": "v7_koncept",
+  "label": "KONCEPT 3D — inte utskriftsfil, inte flygklar, fog och kabelväg ej färdigvaliderade",
+  "html": "/workspace/SO1V6_3D_kapa_batterihallare_v7.html",
+  "glb": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_kapa_batterihallare_v7.glb",
+  "concept_stl": "/workspace/so1v6-assembly/kapa/v7/SO1V6_kapa_batterihallare_v7_concept.stl",
+  "renders": {
+    "iso": "/workspace/so1v6-assembly/kapa/v7/SO1V6_kapa_batterihallare_v7_iso.png",
+    "sida": "/workspace/so1v6-assembly/kapa/v7/SO1V6_kapa_batterihallare_v7_sida.png",
+    "bak": "/workspace/so1v6-assembly/kapa/v7/SO1V6_kapa_batterihallare_v7_bak.png"
+  },
+  "holder": {
+    "bounds": [
+      [
+        -21.25,
+        -75.0,
+        100.0
+      ],
+      [
+        21.25,
+        86.7,
+        128.0
+      ]
+    ],
+    "volume_mm3": 22745.2,
+    "watertight": true,
+    "n_bodies": 2,
+    "bodies_note": "två kroppar som i kåpa v6: skal+hållare plus ärvd barlastkloss 1344 mm³",
+    "zmax": 128.0,
+    "nose_zmax": 128.0,
+    "front_M3_holes_open_through_new_roof": true,
+    "rear_ear_holes_open": true,
+    "beam_solid_at_design_centre": true,
+    "pack_centre_empty": true
+  },
+  "clearances": {
+    "battery": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 1.517,
+      "note": "sidospel 2,0 mm (inner ±19 mot pack ±17); bakom packen 1,5 mm till balken (Y=70,5)"
+    },
+    "GPS_mast_rear_v4": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 0.015,
+      "note": "öronen ska ligga på bottenplattan (z=105); litet spel är anliggning, inte krock"
+    },
+    "top-plate": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 0.01
+    },
+    "ELRS_front_clip_v10": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 2.0
+    },
+    "cam-plate-1(+X)": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 0.619
+    },
+    "cam-plate-2(-X)": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 0.619
+    },
+    "standoff2_30mm": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 2.0
+    },
+    "standoff5_30mm": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 2.001
+    },
+    "standoff7_22mm": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 3.554
+    },
+    "standoff8_22mm": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 3.538
+    }
+  },
+  "prop": {
+    "method": "full swept disks r=63.5 at all 4 motors (not a one-blade mesh); also XY infinite-Z like kåpa v6",
+    "xy_clearance_mm": {
+      "(-91.92,-77.14)": 11.527,
+      "(-91.92,+77.14)": 7.489,
+      "(+91.92,-77.14)": 11.527,
+      "(+91.92,+77.14)": 7.489
+    },
+    "xy_min_mm": 7.489,
+    "disks_3d": {
+      "z74-100_arm_to_plate": [
+        {
+          "motor": [
+            -91.92,
+            -77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 11.545
+        },
+        {
+          "motor": [
+            -91.92,
+            77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 8.084
+        },
+        {
+          "motor": [
+            91.92,
+            -77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 11.545
+        },
+        {
+          "motor": [
+            91.92,
+            77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 8.116
+        }
+      ],
+      "z95-105_around_plate": [
+        {
+          "motor": [
+            -91.92,
+            -77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 11.555
+        },
+        {
+          "motor": [
+            -91.92,
+            77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 8.114
+        },
+        {
+          "motor": [
+            91.92,
+            -77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 11.553
+        },
+        {
+          "motor": [
+            91.92,
+            77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 8.089
+        }
+      ],
+      "z100-128_holder_height": [
+        {
+          "motor": [
+            -91.92,
+            -77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 11.545
+        },
+        {
+          "motor": [
+            -91.92,
+            77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 7.82
+        },
+        {
+          "motor": [
+            91.92,
+            -77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 11.545
+        },
+        {
+          "motor": [
+            91.92,
+            77.14
+          ],
+          "intersection_mm3": 0.0,
+          "gap_mm": 7.741
+        }
+      ]
+    },
+    "prop_plane_z": "not in the assembly model; bands z=74–100 (arm to plate), 95–105 and 100–128 reported. No intersection in any band.",
+    "note": "bakre XY-spel ~7,5 mm (v6 hade 11,5 mm, kåpan slutade då vid Y=−41). Mild bakre yttertrim till ±20,4. Inget skärning mot svepta skivor. Inte flygvaliderat."
+  },
+  "constraints": [
+    "GPS-insertens typ (genomgående eller sluten) är inte känd; bakre fog är koncept.",
+    "Kabelväg under/över/runt balken beror på okänt XT60-läge på packen.",
+    "Öronen anligger konceptuellt mot GPS-plattan (spel 0,02 mm, skärning 0).",
+    "Hållaren vilar på toppplattan (spel 0,01 mm, skärning 0).",
+    "Bakre propellmarginal ~7,5 mm i XY; typiskt propellplan i Z är inte modellerat."
+  ],
+  "sources_untouched": {
+    "kapa_v6_PRINT": "e2c9230149be89369aa284c835d249c523c2dcf81cb37dbb71b42e332aaef8fe",
+    "v12_html": "26f81d520a8c436c87b905db943ba9872f44bb434de57d37ee549f267fa8269e",
+    "v12_lid_PRINT": "614548a08ed072f8ce8a52ab161661cc389af559be636d3af78b1a0caddcffb6",
+    "v12_glb": "b4f92e6acfcf966a838a6109427fd311411108cbc81bf87801dc861198934c7e"
+  },
+  "not_print": true
+}

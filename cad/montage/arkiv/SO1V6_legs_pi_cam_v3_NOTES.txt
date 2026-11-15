@@ -1,0 +1,9 @@
+SO1V6_legs_pi_cam_v3 – ram + 4x DroneLeg_v3 + Pi-bricka (tray_75x35) + kamerafäste 22° v3
+Bas: parts_with_tray.pkl (= SO1V6_with_tray.stl). Ben och Pi-bricka oförändrade.
+Koordinater: sulor z=0, FRAM=−Y, bottenplatta z 65.5–68.
+Kamerafäste: camera_mount_22deg_v3.stl, Rz=0°, translation (0, −40.384, 65.500)
+  -> toppytan mot bottenplattans undersida (z=65.5), M3-hål på plattans (±14.6, −27.884) / (±14.6, −52.884)
+  Hålrest: 0.000 mm (alla 4, uppmätt på monterad mesh). Ingen genomträngning (plattan: 0 mm³; endast ytkontakt).
+  22°-ytan lutar så att kameran tittar snett nedåt mot +X (höger sett bakifrån, fram = −Y).
+  Fästets bbox: X −20..20, Y −60.38..−20.38, Z 41.34..65.5. Avstånd till Pi-brickan 2.9 mm, till benen >59 mm.
+Separat del: parts_out/camera_mount_22deg_v3_mounted.stl. Skript: cam_mount_v3_build.py.

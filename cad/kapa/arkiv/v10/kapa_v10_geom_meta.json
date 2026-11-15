@@ -1,0 +1,43 @@
+{
+  "bounds": [
+    [
+      -20.0,
+      -75.0,
+      100.0
+    ],
+    [
+      20.0,
+      86.5,
+      128.0
+    ]
+  ],
+  "volume_mm3": 22316.7,
+  "watertight": true,
+  "faces": 24692,
+  "n_bodies": 1,
+  "zmax": 128.0,
+  "front_outer_at_cut": 20.0,
+  "front_inner_at_cut": 18.4,
+  "y_cut": -56.0,
+  "bed_z": 105.5,
+  "beam_ys": [
+    -40.0,
+    0.0,
+    40.0
+  ],
+  "beam_w": 8.0,
+  "beam_t": 2.0,
+  "beam_z0": 103.5,
+  "beam_z1": 105.5,
+  "head_assumption": {
+    "d": 6.4,
+    "h": 3.0,
+    "gap": 0.5,
+    "modeled_in_assembly": false
+  },
+  "pack_y": [
+    -54.0,
+    54.0
+  ],
+  "note": "v10 concept, local hole reinforcement, no inserts, ballast excluded, not PRINT"
+}

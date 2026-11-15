@@ -1,0 +1,45 @@
+DRÖNARBEN v3 – DroneLeg_v3  (PETG, 4 st likadana, SO1V6 ~750 g)
+================================================================
+FÄSTE (samma hålbild som v1/v2 – passar alla 4 armar)
+- Block 24 x 32 x 8 mm, "stadium"-form: rak bakkant med R3-hörn, halvrund framkant (R12)
+  mot armspetsen, 0.8 mm fas runt undersidan
+- 4x Ø3.4 M3-hål i ±6.18 mm (12.36 kvadrat) – max 0.11 mm från armens Ø4.06-hål
+- 4x Ø6.2 försänkning underifrån, 4 mm djup (M3 insexhuvud Ø5.5 sjunker in), 4 mm klämtjocklek
+- Ø9 mitthål för motoraxel/låsbricka
+- Rak fri väg nerifrån till alla 4 skruvar (strålkontroll: 0 träffar)
+- Skruv: huvud i försänkning -> 4 mm block -> 6 mm arm -> motor.
+  Längd = nuvarande motorskruv + 4 mm (t.ex. M3x8 -> M3x12). Inte djupare in i motorn än originalet.
+
+BENET
+- Lutning 20° från lodrätt, utåt längs armen
+- Benaxel ~70 mm (70.3 mm) från armens undersida till sulan
+- Avsmalnande rör: Ø12 vid blocket -> Ø9 före foten (diskret, jämn taper)
+- Mjuk utvidgning de sista 11 mm: Ø9 -> Ø13
+- Sula (ingen kula): horisontell platt "puck" Ø16 -> Ø13.6, 2.5 mm hög, R1.2 rundad undre kant,
+  R0.6 övre kant. Plan kontaktyta ca 13 x 13 mm, ligger plant mot marken trots lutande ben.
+- Armens undersida -> mark: 68.0 mm. Sulans centrum 37.75 mm utanför motorns centrum.
+- Volym 10.1 cm3 ≈ 12.8 g vid 100 %; ≈ 9–11 g med rekommenderade inställningar
+
+HÅLLFASTHET (balanserad – håller, men inte överbyggd)
+- Statiskt: 7.4 N totalt ≈ 1.8 N/ben
+- Normal landning (~2 g fördelat på 4 ben): ≈ 3.7 N/ben -> ≈ 0.5 MPa  (~30x marginal)
+- Värsta fall (hård ~5 g-landning, allt på ETT ben): ≈ 37 N
+  - vid blockets underkant: hävarm 21.8 mm, Ø11.6 -> ≈ 5.3 MPa
+  - mitt på benet: hävarm 12 mm, Ø10.2 -> ≈ 4.3 MPa
+  - PETG mellan lager ≈ 15–25 MPa -> ca 3–4.5x marginal i värsta fall
+- Vid en riktig krasch böjer/knäcks benet hellre än att armen eller motorn tar skada
+  (PETG är segt; billig del att printa om).
+
+PRINT (Bambu Studio, PETG Basic)
+- DroneLeg_v3_print.stl: blockets armsida mot plattan, benet växer 20° snett uppåt.
+- Ingen support. Enda lilla avsatsen är <1 mm under sulan (sista mm av printen) – går fint.
+- 0.2 mm lager, 3 väggar (4 om du vill ha extra), 25 % gyroid, 4–5 topp/botten-lager
+- Brätte 5 mm (smalt, 68 mm högt ben)
+- Fläkt 30–50 % för bra lagervidhäftning. Printa alla 4 på samma platta.
+
+FILER
+- DroneLeg_v3_print.stl          – printorientering
+- DroneLeg_v3_useorient.stl      – bruksorientering (armens undersida z=0, utåt = +Y)
+- DroneLeg_v3.FCStd              – FreeCAD-modell
+- fitcheck_v3_arm_plus_leg.stl   – arm + ben ihop för visuell kontroll
+- make_leg_v3.py                 – parametriskt skript (ANG, GROUND, R0, R1, RF, SOLE_R ... överst)

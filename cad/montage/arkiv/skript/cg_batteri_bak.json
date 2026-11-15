@@ -1,0 +1,16 @@
+{
+ "f\u00f6re": {
+  "mass": 750.0,
+  "cg_y": 4.27,
+  "cg_z": 92.8,
+  "rear_share": 52.8,
+  "front_share": 47.2
+ },
+ "efter": {
+  "mass": 750.0,
+  "cg_y": 9.21,
+  "cg_z": 92.8,
+  "rear_share": 56.0,
+  "front_share": 44.0
+ }
+}

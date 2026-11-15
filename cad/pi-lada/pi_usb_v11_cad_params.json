@@ -1,0 +1,135 @@
+{
+  "version": "v11",
+  "cad": "OpenCASCADE B-rep via CadQuery 2.8 / OCP. Sources: original Nov 7 FCStd solids. Not a mesh-only model; STEP and FCStd contain the same solids as the PRINT STLs are tessellated from.",
+  "box_fcstd_alignment": "Original 'ny pi låda.FCStd' is 180° about Z relative to the Nov 7 box STL and the seated lid. v11 box solid is stored in the STL / assembly local frame.",
+  "orientation": {
+    "component_face": "toward box roof (local z=0 / lower z)",
+    "underside": "on lid boss tips at z=13",
+    "CSI": "local +X, toward the existing large short-side opening",
+    "ports": "local +Y ear wall; PWR at bottom-right nearest CSI (x=+21.5)",
+    "sketch": "SO1V6_pi_usb_orientering_skiss_v3.png (approved)"
+  },
+  "z_stack": {
+    "boss_tips_z": 13.0,
+    "pcb_thickness_mm": 1.2,
+    "pcb_thickness_source": "prior enclosure notes; not on the official 2D drawing",
+    "underside_z": 13.0,
+    "component_face_z": 11.8,
+    "official_max_board_z_mm": 5.2,
+    "tallest_if_5p2_measured_from_underside_z": 7.8,
+    "housing_height_assumed_mm": 3.2,
+    "housing_z": [
+      8.600000000000001,
+      11.8
+    ],
+    "housing_mid_z": 10.200000000000001
+  },
+  "cut": {
+    "x0": 14.5,
+    "x1": 27.8,
+    "z0": 5.3,
+    "z1": 15.1,
+    "y0": 18.2,
+    "y1": 24.5,
+    "r": 1.2
+  },
+  "plug_assumptions": {
+    "official_usb_height": "not specified; official brief only gives 5.2 mm max for the whole board",
+    "housing_w_mm": 7.7,
+    "housing_h_mm": 3.2,
+    "plug_overmold_w_h_mm": [
+      11.0,
+      8.0
+    ],
+    "plug_centered_on_housing_mid": true,
+    "tolerance_x_z_mm": [
+      0.8,
+      0.6
+    ]
+  },
+  "pilots": {
+    "old_insert_pocket_d_mm": 3.3,
+    "boss_od_mm": 7.0,
+    "pilot_d_mm": 2.1,
+    "pilot_z": [
+      12.85,
+      17.8
+    ],
+    "engagement_from_boss_tip_mm": 4.800000000000001,
+    "cap_remaining_mm": 1.1999999999999993,
+    "material_assumption": "PETG",
+    "screw_recommended": "M2.5 × 6 mm pan-head thread-forming (plastic / PT / similar), optional 0.3 mm washer",
+    "do_not_use": [
+      "M2.5 machine screw into a brass insert (inserts removed)",
+      "M2.5 × 8 mm (risk of piercing or bulging the 1.2 mm cap remainder)"
+    ],
+    "reasoning": "M2.5 major Ø2.50, pitch 0.45. Thread-forming (not cutting) hole in PETG typically 2.0–2.2 mm; 2.1 mm is a mid value (~84% of major diameter). Engagement 4.8 mm is about 1.9× diameter. Pi mounting holes are typically ~Ø2.75 clearance, so M2.5 clearance is the right class. Shank path: head on the component face (z=11.8), through 1.2 mm PCB, into the boss toward the cap. M2.5×6 uses the full 4.8 mm pilot after 1.2 mm PCB (exactly, or 4.5 mm with a 0.3 mm washer). Do not over-drive once the screw bottoms. Assembly: lid cap-down, Pi underside on bosses, screws from the component side, then the lid+Pi goes onto the box."
+  },
+  "ports": {
+    "local_mm": {
+      "PWR_IN": [
+        21.5,
+        15.0,
+        "housing z 8.600000000000001–11.8 (assumed)"
+      ],
+      "USB_OTG": [
+        8.899999999999999,
+        15.0,
+        "same face, no new hole"
+      ],
+      "mini_HDMI": [
+        -20.1,
+        15.0,
+        "same face, no new hole"
+      ],
+      "CSI": [
+        32.5,
+        0.0,
+        "toward +X opening"
+      ],
+      "microSD": [
+        -32.5,
+        0.0,
+        "same component face as USB"
+      ]
+    }
+  },
+  "volumes_mm3": {
+    "box_original": 14616.745,
+    "box_v11": 14358.556,
+    "box_delta": -258.189,
+    "lid_original": 7164.986,
+    "lid_v11": 7356.535,
+    "lid_delta": 191.549
+  },
+  "sanity_checks": {
+    "box_window_open_at_PWR": true,
+    "box_window_open_z0_plus": true,
+    "box_window_open_z1_minus": true,
+    "box_wall_below_window_solid": true,
+    "box_wall_above_window_solid": true,
+    "box_floor_untouched": true,
+    "box_plusX_opening_preserved": true,
+    "box_ears_preserved": true,
+    "lid_cap_solid_at_old_hole_xy": true,
+    "lid_pilot_open_in_boss": true,
+    "lid_pilot_open_at_tip": true,
+    "lid_pilot_blind_not_through_cap": true,
+    "lid_boss_od_retained": true,
+    "lid_lip_untouched": true,
+    "lid_no_usb_cut": true,
+    "old_insert_closed_in_cap_ring": true
+  },
+  "artifacts": {
+    "box_step": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lada_v11.step",
+    "lid_seated_step": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lock_v11_seated.step",
+    "lid_print_step": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lock_v11_PRINT.step",
+    "combined_step": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_box_och_lock_v11.step",
+    "box_fcstd": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lada_v11.FCStd",
+    "lid_fcstd": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lock_v11.FCStd",
+    "combined_fcstd": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_box_och_lock_v11.FCStd",
+    "box_print_stl": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lada_v11_PWR_IN_PRINT.stl",
+    "lid_seated_stl": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lock_v11_seated.stl",
+    "lid_print_stl": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lock_v11_PRINT.stl"
+  }
+}

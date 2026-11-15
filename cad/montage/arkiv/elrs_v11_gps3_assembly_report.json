@@ -1,0 +1,72 @@
+{
+ "elrs_offset": [
+  -0.0,
+  -40.384,
+  65.5
+ ],
+ "ELRS_pocket_v11": {
+  "bounds": [
+   [
+    -18.1,
+    -95.28,
+    46.75
+   ],
+   [
+    25.0,
+    -24.08,
+    66.75
+   ]
+  ],
+  "intersections_mm3": {
+   "bottom-plate": 0.0,
+   "cam-plate-1(+X)": 0.0,
+   "cam-plate-2(-X)": 0.0
+  },
+  "min_clearance_mm": {
+   "bottom-plate": 0.0,
+   "cam-plate-1(+X)": 0.5,
+   "cam-plate-2(-X)": 0.5,
+   "armB@225": 2.5,
+   "armC@315": 2.5,
+   "standoff1_30mm": 2.5
+  }
+ },
+ "GPS_mast_rear_v3": {
+  "bounds": [
+   [
+    -17.0,
+    73.75,
+    100.0
+   ],
+   [
+    17.0,
+    132.14,
+    165.39
+   ]
+  ],
+  "intersections_mm3": {
+   "top-plate": 0.0
+  },
+  "min_clearance_mm": {
+   "top-plate": 0.01,
+   "standoff7_22mm": 2.0,
+   "standoff8_22mm": 2.0,
+   "middle-plate": 24.0,
+   "camera_mount_22deg_v6": 26.05,
+   "Battery_CNHL_6S_1500": 35.25
+  },
+  "min_xy_dist_to_rear_motor_axis_mm": 75.9
+ },
+ "assembly_bounds": [
+  [
+   -128.14,
+   -108.68,
+   0.0
+  ],
+  [
+   128.15,
+   132.14,
+   165.39
+  ]
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "bounds": [
+  [
+   -17.0,
+   73.75,
+   100.0
+  ],
+  [
+   17.0,
+   130.98,
+   165.41
+  ]
+ ],
+ "intersections_mm3": {
+  "top-plate": 0.0
+ },
+ "plate_to_battery_mm": 60.4,
+ "min_xy_to_rear_motor_axis_mm": 75.9
+}

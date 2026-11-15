@@ -1,0 +1,25 @@
+SO1V6 Pi Zero 2 W case — inner 20x20 M3, hangs under the bottom plate
+stack center in bottom_plate.stl: X=431.469 Y=1509.473
+part +X = plate +X; part +Y = plate -Y (long bay, 29.2x25 holes);
+part +Z = away from the carbon (down when mounted underneath).
+place: Xw = 431.469 + Xp; Yw = 1509.473 - Yp; Zw = -Zp
+  (Zw assumes the STL Z=0 face is the underside of the plate).
+hole C-C 20.0 mm  clearance Ø3.30  nut pocket 5.70 AF x 2.55 deep (M3 nut 5.5 AF x 2.4)
+screws: 4x M3x6 button head, from the TOP of the bottom plate down into the nuts.
+  M3x8 reaches Z=5.5, only 0.7 mm clear of the PCB — do not use it. Do not use the outer 30.5 mm holes for this case.
+PCB: 65 x 30 x 1.2  solder side toward the plate, component side toward the lid
+PCB Y from -50.80 (SD end) to 14.20 (CSI end)
+CSI ribbon exits +Y through the front window. Case front Y=16.60.
+29.2x25 hole group center Y=40.35, nearest hole edge Y=26.4.
+gap case-to-holes 9.8 mm. Keep a future IMX477 pod at Y>=22, ideally Y>=28 for ribbon slack.
+ports on +X (right, looking forward along +Y with the plate above):
+  mini-HDMI Y=1.80 (open middle bay)
+  micro-USB data Y=-27.20
+  micro-USB power Y=-39.80
+GPIO edge is -X; middle bay and a rear gate are open for 5V/GND wires.
+microSD exits -Y (rear), in the overhang behind the short end of the plate.
+lid: 4x M2x6 self-tap into Ø1.8 pilots, clearance Ø2.30
+outer height below the plate 13.10 mm
+print: base as exported (plate face on the bed, nuts inserted from the bed side).
+  lid as exported (outer face on the bed). PETG for the base; PETG or TPU for the lid.
+walls 1.5 mm, roof 1.6 mm. Strap slots at |X|>15.05, |Y|<8.2 are kept clear.

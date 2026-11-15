@@ -1,0 +1,98 @@
+{
+  "version": "v8",
+  "orientation": "A confirmed by user (USB toward hatch / rear). Not rotated 180°.",
+  "sd_face": "microSD socket is on the opposite PCB face from the USB/HDMI/SoC (physical Pi Zero). Component/USB face is toward the lid (boss plane z=13). SD face toward the cavity.",
+  "official": {
+    "drawing": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf",
+    "board_mm": [
+      65.0,
+      30.0
+    ],
+    "holes_cc_mm": [
+      58.0,
+      23.0
+    ],
+    "port_centres_from_SD_mm": {
+      "mini_HDMI": 12.4,
+      "USB_OTG": 41.4,
+      "PWR_IN": 54.0
+    },
+    "max_z_height_mm": 5.2,
+    "note": "Official 2D drawing gives X/Y port centres and 65×30 / 58×23. Official brief gives 5.2 mm max z-height but does not split USB vs SD vs PCB thickness."
+  },
+  "derived_vs_unverified": {
+    "PWR_IN_center_local_mm": [
+      21.5,
+      -15.0,
+      15.8
+    ],
+    "PWR_IN_center_assembly_mm": [
+      21.5,
+      15.0,
+      49.7
+    ],
+    "derived_from": "official 54.0 mm from SD edge, 65 mm board centered on lid 58×23 bosses at (±29, ±11.5), orientation A (ports at local −Y).",
+    "unverified": "Exact USB shell height on this board, exact PCB thickness, and the physical cable/plug the user will use were not measured this turn. Cut uses conservative typical 7.7×5.6 mm shell + plug body, with ±0.3 mm print/assembly tolerance called out.",
+    "pcb_thickness_mm": 1.2,
+    "pcb_thickness_source": "best-known from earlier enclosure notes; not on the official 2D drawing"
+  },
+  "cut": {
+    "x0": 14.2,
+    "x1": 25.8,
+    "z0": 12.0,
+    "z1": 19.3,
+    "y0": -24.0,
+    "y1": -14.8,
+    "r": 1.4,
+    "boss_keepout_r": 3.8
+  },
+  "mechanical_issue": {
+    "nearest_boss": "(29.0, −11.5), Ø7 boss / Ø3.3 insert. Distance from official PWR centre 21.5 to boss centre ≈ 8.3 mm. A 7.7 mm receptacle extends to x=25.35; boss body starts at x=25.5 (0.15 mm nominal gap).",
+    "mitigation": "Opening is asymmetric (x=14.2–25.8) and a Ø3.8 keep-out protects the insert. Outer boss plastic may be slightly nicked; the insert hole is not cut. A 12 mm-wide straight overmold would want more space toward the boss — use a low-profile or right-angle plug."
+  },
+  "camera_clearance": {
+    "previous_18mm_straight_plug_3D_gap_mm": 0.16,
+    "v8_right_angle_lowprofile_surrogate_gaps_mm": {
+      "kamera_skydd_v1": 3.01,
+      "camera_mount_22deg_v6": 13.35,
+      "Y_antennfaste": 44.5,
+      "bottom-plate": 11.81
+    },
+    "note": "Opening is sized so a right-angle or low-profile micro-USB can approach from the lid/ground side. Camera cover was not modified. Straight 18 mm overmold is still too long toward the camera."
+  },
+  "parts_changed": [
+    "ny pi låda (box) + ny pi lock (lid lip/cap slot only at PWR). Mounts, clips/+Y ears, floor holes, and the existing −Y lucka at x≈−33 are preserved. No OTG hole."
+  ],
+  "source_files_untouched": [
+    "/workspace/ny pi låda.stl",
+    "/workspace/ny pi låda.FCStd",
+    "/workspace/ny pi lock.FCStd",
+    "/workspace/ny pi lock.stl",
+    "/workspace/SO1V6_3D_tattu_2200_kapa_v6.html"
+  ],
+  "artifacts": {
+    "box_print": "/workspace/so1v6-assembly/pi-usb-access/v8/SO1V6_ny_pi_lada_v8_PWR_IN_PRINT.stl",
+    "lid_print": "/workspace/so1v6-assembly/pi-usb-access/v8/SO1V6_ny_pi_lock_v8_PWR_IN_PRINT.stl",
+    "lid_seated": "/workspace/so1v6-assembly/pi-usb-access/v8/SO1V6_ny_pi_lock_v8_PWR_IN_seated.stl",
+    "assembled": "/workspace/so1v6-assembly/pi-usb-access/v8/SO1V6_ny_pi_lada_lock_v8_PWR_IN_monterad.stl",
+    "html": "/workspace/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v8.html",
+    "glb": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v8.glb",
+    "closeup": "/workspace/so1v6-assembly/pi-usb-access/v8/SO1V6_pi_usb_v8_narbild_PWR_IN.png",
+    "closeup_dims": "/workspace/so1v6-assembly/pi-usb-access/v8/SO1V6_pi_usb_v8_narbild_matt.png",
+    "top": "/workspace/so1v6-assembly/pi-usb-access/v8/SO1V6_pi_usb_v8_top.png",
+    "script": "/workspace/so1v6-assembly/pi-usb-access/v8/build_pi_usb_v8.py",
+    "report": "/workspace/so1v6-assembly/pi-usb-access/v8/pi_usb_v8_report.json"
+  },
+  "validation": {
+    "box_watertight": true,
+    "lid_watertight": true,
+    "box_volume_mm3": 14594.1,
+    "lid_volume_mm3": 7040.1,
+    "box_volume_delta_mm3": -114.3,
+    "lid_volume_delta_mm3": -177.3,
+    "box_bodies": 1,
+    "lid_bodies": 1,
+    "ear_vertex_count_orig": 2614,
+    "ear_vertex_count_v8": 2614
+  }
+}

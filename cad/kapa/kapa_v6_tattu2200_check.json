@@ -1,0 +1,51 @@
+{
+ "watertight": true,
+ "is_volume": true,
+ "volume_mm3": 8967.2,
+ "bounds": [
+  [
+   -19.5,
+   -75.0,
+   100.0
+  ],
+  [
+   19.5,
+   -41.0,
+   139.646
+  ]
+ ],
+ "collisions_mm3": {
+  "top-plate": 0.0,
+  "cam-plate-1(+X)": 0.0,
+  "cam-plate-2(-X)": 0.0,
+  "standoff2_30mm": 0.0,
+  "standoff5_30mm": 0.0,
+  "ELRS_front_clip_v10": 0.0,
+  "Battery_Tattu_RLine_V5_2200_6S": 0.0,
+  "M3x8 fram, på boss (-14.6,-52.88)": 0.0,
+  "M3x8 fram, på boss (+14.6,-52.88)": 0.0
+ },
+ "min_gap_mm": {
+  "top-plate": 0.005,
+  "cam-plate-1(+X)": 0.619,
+  "cam-plate-2(-X)": 0.619,
+  "standoff2_30mm": 2.0,
+  "standoff5_30mm": 2.0,
+  "ELRS_front_clip_v10": 2.0,
+  "Battery_Tattu_RLine_V5_2200_6S": 2.0,
+  "M3x8 fram, på boss (-14.6,-52.88)": 0.001,
+  "M3x8 fram, på boss (+14.6,-52.88)": 0.002
+ },
+ "prop_tip_clearance_mm": 11.5,
+ "battery_y_gap_to_bounds_mm": 2.0,
+ "rear_face_ymax": -41.0,
+ "front_hole_material_in_clearance_mm3": {
+  "bore_-1": 0.0,
+  "counterbore_-1": 0.0,
+  "bore_1": 0.0,
+  "counterbore_1": 0.0
+ },
+ "euler_number": 0,
+ "n_faces": 23994,
+ "n_verts": 11997
+}

@@ -1,0 +1,60 @@
+{
+  "version": "v12",
+  "user_instruction": "lådan stämmer nu, men locket ska ha skruvhål igenom, sen bara bossarna så pi micro usb blir placerad rätt mot hålet",
+  "box": "Accepted v11 box kept byte-identical. No new box STL.",
+  "lid_change": "v11 blind Ø2.1 pilots (stopped at z=17.8, 1.2 mm cap remaining) opened through the cap. Same Ø2.1 self-tapping diameter, no Ø3.3 insert bores, no USB cut in the lid. Boss outer Ø7 and height, and the Pi seating plane at z=13, are unchanged, so USB alignment is identical to v11.",
+  "through_hole_d_mm": 2.1,
+  "through_length_in_lid_mm": 6.0,
+  "height_unchanged": true,
+  "box_v11_byte_identical": true,
+  "box_v11_sha256": {
+    "SO1V6_ny_pi_lada_v11_PWR_IN_PRINT.stl": "bc70c9bf182db618d8dff7828bc07863f838dc53a3a963f09007c1fbfd2ef62b",
+    "SO1V6_ny_pi_lada_v11.step": "b0f7eb806fee172d662716afc44de468379ab6cbd912f70a4f405293aad9a8fc",
+    "SO1V6_ny_pi_lada_v11.FCStd": "ddae891e8c6de75d770b3efd9ce75eb0ff16b1a671cbc34048f0ae91b35fb93c",
+    "SO1V6_ny_pi_lada_v11.brp": "c70cc538cd5726183e516ea97039c8b61e80c6c9fa68c85b2f9b4a1b2788f66a",
+    "SO1V6_ny_pi_box_och_lock_v11.FCStd": "4c8fdfe6c890f64102c69090de762a5d2a4b87e872208beaf952061a80fa9822",
+    "SO1V6_ny_pi_box_och_lock_v11.step": "763c3729b5079a71d97d44c1635489835c97a6d302f68d60f0b3705b13a3407a"
+  },
+  "volume_mm3": {
+    "lid_v11": 7356.535,
+    "lid_v12": 7339.91,
+    "delta": -16.625,
+    "expected_four_cap_plugs": -16.625
+  },
+  "lid_seating_vs_v11_box": {
+    "intersection_mm3": -0.0,
+    "gap_mm": 0.016
+  },
+  "usb_and_pcb_unchanged": {
+    "housing_vs_lid_intersection_mm3": 0.0,
+    "plug_vs_lid_intersection_mm3": 0.0,
+    "pcb_vs_lid_intersection_mm3": 0.0
+  },
+  "screw_note": "The hole is now through (z=13–19, 6 mm of PETG). A 6 mm shank from the component face no longer bottoms in a blind pocket; length is left to the user. No new hardware is specified.",
+  "electrical_warning": "Do not power the Pi from bench USB and FC 5 V at the same time without isolation.",
+  "validation": {
+    "lid_watertight": true,
+    "lid_print_watertight": true,
+    "lid_bodies": 1,
+    "through_all_four": true,
+    "box_untouched": true
+  },
+  "artifacts": {
+    "lid_fcstd": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12.FCStd",
+    "lid_seated_step": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_seated.step",
+    "lid_print_stl": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_PRINT.stl",
+    "zip3": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_FCStd_STEP_PRINTSTL.zip",
+    "lid_print_step": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_PRINT.step",
+    "lid_seated_stl": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_seated.stl",
+    "assembly_step_box_v11_lid_v12": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lada_v11_och_lock_v12.step",
+    "assembly_fcstd_box_v11_lid_v12": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lada_v11_och_lock_v12.FCStd",
+    "html": "/workspace/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v12.html",
+    "glb": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v12.glb",
+    "section": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_pi_usb_v12_snitt_genomgaende_hall_usb.png",
+    "section_boss": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_pi_usb_v12_snitt_boss_genomgaende.png",
+    "iso_full": "/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_pi_usb_v12_iso_hel.png",
+    "cad_script": "/workspace/so1v6-assembly/pi-usb-access/v12/build_pi_usb_v12_lid_cad.py",
+    "viewer_script": "/workspace/so1v6-assembly/pi-usb-access/v12/build_pi_usb_v12_viewer.py",
+    "report": "/workspace/so1v6-assembly/pi-usb-access/v12/pi_usb_v12_report.json"
+  }
+}

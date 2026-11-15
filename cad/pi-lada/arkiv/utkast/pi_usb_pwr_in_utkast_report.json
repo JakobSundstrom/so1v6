@@ -1,0 +1,410 @@
+{
+  "status": "draft_only_no_printable_cut",
+  "reason_no_cut": "In-plane 180° rotation is not uniquely determined: CSI could be at local +X or -X, which swaps PWR IN between the rear (-Y local) and front (+Y local) walls and mirrors X. A wrong-side cut would be wasted. One photo of the Pi on the lid is enough to decide.",
+  "sources": {
+    "latest_box_fcstd": "/workspace/ny pi låda.FCStd",
+    "latest_lid_fcstd": "/workspace/ny pi lock.FCStd",
+    "latest_box_stl": "/workspace/ny pi låda.stl",
+    "latest_lid_seated_stl": "/workspace/pi-lid/ny pi lock_seated.stl",
+    "latest_lid_print_stl": "/workspace/ny pi lock.stl",
+    "previous_assembly_box_not_used": "/workspace/so1v6-assembly/user_pi_box_ny_pi_lada_PRINT.stl",
+    "official_mechanical_drawing": "/workspace/so1v6-assembly/pi-usb-access/raspberry-pi-zero-2-w-mechanical-drawing.pdf",
+    "official_mechanical_url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf",
+    "official_reduced_schematic_url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-reduced-schematics.pdf",
+    "official_product_brief_url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf",
+    "existing_viewer_untouched": "/workspace/SO1V6_3D_tattu_2200_kapa_v6.html"
+  },
+  "assembly_transform": {
+    "description": "(X,Y,Z)_asm = (X_local, -Y_local, 65.5 - Z_local); 180° about X then Z+=65.5",
+    "matches_existing_user_pi_box_placement": true,
+    "FRONT": "assembly -Y",
+    "rear": "assembly +Y",
+    "ground_Z": 0,
+    "bottom_plate_underside_Z": 65.5,
+    "box_asm_bounds": [
+      [
+        -43.995,
+        -31.98,
+        48.5
+      ],
+      [
+        44.005,
+        22.02,
+        65.5
+      ]
+    ],
+    "lid_asm_bounds": [
+      [
+        -43.995,
+        -21.98,
+        46.5
+      ],
+      [
+        44.005,
+        22.02,
+        52.5
+      ]
+    ],
+    "pi_lid_position_changed": false
+  },
+  "established": {
+    "connector": "micro-USB PWR IN (user said mini-USB; official Pi Zero 2 W PWR is micro-USB, distinct from USB OTG)",
+    "pi_mounts_to_lid": true,
+    "component_side_faces_cavity": "from user: microSD upward from the lid; also USB housing ~5.6 mm cannot fit in the 4 mm boss gap toward the lid",
+    "board_pattern": "official 58×23 mm centred at local (0,0); lid inserts Ø3.3 at (±29, ±11.5)",
+    "board_footprint_local": "X −32.5…+32.5, Y −15…+15, solder at z=13",
+    "box_local_extents_mm": [
+      88.0,
+      54.0,
+      17.0
+    ],
+    "lid_local_extents_mm": [
+      88.0,
+      44.0,
+      6.0
+    ],
+    "latest_box_vs_assembly_nov6": "same outer bounds and same placement; Nov 7 mesh has more faces and +93 mm³ vs the box still in kapa v6 viewer"
+  },
+  "official_ports_from_SD_edge_mm": {
+    "mini_HDMI": 12.4,
+    "USB_OTG": 41.4,
+    "PWR_IN": 54.0
+  },
+  "orientations": {
+    "A": {
+      "description": "Official component view looking +Z: SD at −X, CSI at +X, GPIO at +Y, ports at −Y (rear when mounted)",
+      "PWR_IN_local": [
+        21.5,
+        -15.0,
+        8.8
+      ],
+      "USB_OTG_local": [
+        8.9,
+        -15.0,
+        8.8
+      ],
+      "mini_HDMI_local": [
+        -20.1,
+        -15.0,
+        8.8
+      ],
+      "PWR_IN_assembly": [
+        21.5,
+        15.0,
+        56.7
+      ],
+      "USB_OTG_assembly": [
+        8.9,
+        15.0,
+        56.7
+      ]
+    },
+    "B": {
+      "description": "180° about Z: SD at +X, CSI at −X, GPIO at −Y, ports at +Y (front when mounted)",
+      "PWR_IN_local": [
+        -21.5,
+        15.0,
+        8.8
+      ],
+      "USB_OTG_local": [
+        -8.9,
+        15.0,
+        8.8
+      ],
+      "mini_HDMI_local": [
+        20.1,
+        15.0,
+        8.8
+      ],
+      "PWR_IN_assembly": [
+        -21.5,
+        -15.0,
+        56.7
+      ],
+      "USB_OTG_assembly": [
+        -8.9,
+        -15.0,
+        56.7
+      ]
+    }
+  },
+  "plug_surrogate": {
+    "width": 12.0,
+    "height": 8.0,
+    "length_outside": 18.0,
+    "note": "conservative cable-plug overmold surrogate"
+  },
+  "receptacle_typical": {
+    "width": 7.7,
+    "height": 5.6,
+    "depth": 5.0,
+    "note": "typical micro-USB B shell, not from RPi drawing"
+  },
+  "wall_clearance_straight_plug_path_mm": {
+    "A_ports_face_rear": {
+      "wall_asm_Y": 22.02,
+      "camera_cover_bbox_Ymin": 32.4,
+      "bbox_gap_wall_to_cover_mm": 10.38,
+      "plug_surrogate_18mm_3D_gap_to_kamera_skydd_v1_mm": 0.16,
+      "plug_surrogate_18mm_3D_gap_to_camera_mount_mm": 6.57,
+      "note": "12×8×18 mm plug from the board edge almost grazes the camera cover (0.16 mm). Straight-back space outside the wall is only ~10.4 mm to the cover bounding box; a low-profile or right-angle plug may still fit, a full 18 mm overmold likely does not."
+    },
+    "B_ports_face_front": {
+      "wall_asm_Y": -22.02,
+      "ears_extend_to_asm_Y": -31.98,
+      "antenna_mount_bbox_Ymax": -26.9,
+      "bbox_gap_wall_to_antenna_mm": 4.88,
+      "plug_surrogate_18mm_3D_gap_to_Y_antennfaste_mm": 9.91,
+      "note": "Bounding box of the Y-antenna mount begins 4.88 mm in front of the wall and overlaps the 18 mm plug envelope in X/Y/Z; the actual mesh still has a 9.91 mm 3D gap at the sampled surfaces (the mount is not a solid block). Clearance is tight and geometry-dependent."
+    },
+    "bottom_plate_note": "The bottom plate sits at Z=65.5–68, above the port at Z≈52.7–60.7. It does not block a sideways plug path; earlier Y-only gaps to the plate were invalid and have been removed."
+  },
+  "plug_to_neighbour_gaps_mm": {
+    "A": {
+      "Y_antennfaste": {
+        "gap_mm": 43.94,
+        "neighbour_bounds": [
+          [
+            -29.81,
+            -81.85,
+            58.5
+          ],
+          [
+            29.81,
+            -26.9,
+            65.5
+          ]
+        ]
+      },
+      "bottom-plate": {
+        "gap_mm": 4.81,
+        "neighbour_bounds": [
+          [
+            -24.25,
+            -82.46,
+            65.5
+          ],
+          [
+            24.25,
+            24.68,
+            68.0
+          ]
+        ]
+      },
+      "camera_mount_22deg_v6": {
+        "gap_mm": 6.57,
+        "neighbour_bounds": [
+          [
+            -19.0,
+            34.5,
+            53.65
+          ],
+          [
+            19.0,
+            72.5,
+            74.0
+          ]
+        ]
+      },
+      "kamera_skydd_v1": {
+        "gap_mm": 0.16,
+        "neighbour_bounds": [
+          [
+            -15.71,
+            32.4,
+            43.51
+          ],
+          [
+            24.0,
+            74.6,
+            66.73
+          ]
+        ]
+      },
+      "ELRS_R24TD_block": {
+        "gap_mm": 40.15,
+        "neighbour_bounds": [
+          [
+            -8.0,
+            -51.76,
+            68.0
+          ],
+          [
+            8.0,
+            -23.76,
+            72.0
+          ]
+        ]
+      },
+      "ELRS_front_clip_v10": {
+        "gap_mm": 53.35,
+        "neighbour_bounds": [
+          [
+            -20.97,
+            -59.32,
+            72.0
+          ],
+          [
+            20.97,
+            -36.76,
+            98.0
+          ]
+        ]
+      },
+      "plug_pwr_in_asm_bounds": [
+        [
+          15.5,
+          15.0,
+          52.7
+        ],
+        [
+          27.5,
+          33.0,
+          60.7
+        ]
+      ]
+    },
+    "B": {
+      "Y_antennfaste": {
+        "gap_mm": 9.91,
+        "neighbour_bounds": [
+          [
+            -29.81,
+            -81.85,
+            58.5
+          ],
+          [
+            29.81,
+            -26.9,
+            65.5
+          ]
+        ]
+      },
+      "bottom-plate": {
+        "gap_mm": 4.81,
+        "neighbour_bounds": [
+          [
+            -24.25,
+            -82.46,
+            65.5
+          ],
+          [
+            24.25,
+            24.68,
+            68.0
+          ]
+        ]
+      },
+      "camera_mount_22deg_v6": {
+        "gap_mm": 49.5,
+        "neighbour_bounds": [
+          [
+            -19.0,
+            34.5,
+            53.65
+          ],
+          [
+            19.0,
+            72.5,
+            74.0
+          ]
+        ]
+      },
+      "kamera_skydd_v1": {
+        "gap_mm": 47.75,
+        "neighbour_bounds": [
+          [
+            -15.71,
+            32.4,
+            43.51
+          ],
+          [
+            24.0,
+            74.6,
+            66.73
+          ]
+        ]
+      },
+      "ELRS_R24TD_block": {
+        "gap_mm": 10.93,
+        "neighbour_bounds": [
+          [
+            -8.0,
+            -51.76,
+            68.0
+          ],
+          [
+            8.0,
+            -23.76,
+            72.0
+          ]
+        ]
+      },
+      "ELRS_front_clip_v10": {
+        "gap_mm": 13.28,
+        "neighbour_bounds": [
+          [
+            -20.97,
+            -59.32,
+            72.0
+          ],
+          [
+            20.97,
+            -36.76,
+            98.0
+          ]
+        ]
+      },
+      "plug_pwr_in_asm_bounds": [
+        [
+          -27.5,
+          -33.0,
+          52.7
+        ],
+        [
+          -15.5,
+          -15.0,
+          60.7
+        ]
+      ]
+    }
+  },
+  "lucka": {
+    "description": "Observed opening/recess on local −Y wall near X≈−33, Z≈9.5–14.5; becomes assembly rear (Y≈+22). Too narrow for a flat 16 mm CSI FFC if it is only ~6 mm wide; not used as a unique CSI-end proof.",
+    "approx_local_center": [
+      -33.5,
+      -22.0,
+      12.0
+    ],
+    "approx_size_mm": [
+      7,
+      3,
+      6
+    ],
+    "uncertainty_mm": 1.5
+  },
+  "electrical_safety": {
+    "cannot_promise_usb_and_fc_5v_together": true,
+    "fc_supply": "Pi is powered from Sequre H743 V2 via physical pin 4 (same 5V rail as pin 2)",
+    "official_schematic": "Reduced official schematic inspected (RP-008360 / datasheets.raspberrypi.com). A common 5V net and GPIO header J8 are shown; a dedicated ideal-diode isolation between PWR IN micro-USB VBUS and GPIO 5V could not be verified on that reduced sheet. I do not pretend to have a complete trace.",
+    "fc_bec_isolation": "Sequre H743 V2 Dual BEC isolation toward the Pi 5V lead is unknown / not verified from a schematic in this work.",
+    "simplest_safe_condition": "When USB powers the Pi, isolate the FC 5V lead. Ground and UART may stay connected, but an unpowered UART can still backfeed and must be considered. Alternatively use engineered source isolation. This task is enclosure-only; no circuitry was installed.",
+    "do_not_use_old_deeply_discharged_battery": true
+  },
+  "photo_needed": "One photo of the lid with the Pi screwed on, component side visible: show which long edge has the USB ports (toward the lucka / rear wall vs toward the clip-ears / front wall) and which short end the microSD is at. Include the camera cable in the frame if possible.",
+  "artifacts": {
+    "html": "/workspace/SO1V6_3D_pi_usb_pwr_in_utkast.html",
+    "glb": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_pi_usb_pwr_in_utkast.glb",
+    "figure": "/workspace/so1v6-assembly/pi-usb-access/SO1V6_Pi_USB_PWR_IN_utkast_annotering.png",
+    "wall_closeup": "/workspace/so1v6-assembly/pi-usb-access/SO1V6_Pi_USB_PWR_IN_utkast_vaggar_narbild.png",
+    "script": "/workspace/so1v6-assembly/pi-usb-access/build_pi_usb_pwr_in_utkast.py",
+    "report": "/workspace/so1v6-assembly/pi-usb-access/pi_usb_pwr_in_utkast_report.json"
+  },
+  "previous_files_untouched": [
+    "/workspace/SO1V6_3D_tattu_2200_kapa_v6.html",
+    "/workspace/ny pi låda.FCStd",
+    "/workspace/ny pi lock.FCStd",
+    "/workspace/ny pi låda.stl",
+    "/workspace/ny pi lock.stl"
+  ]
+}

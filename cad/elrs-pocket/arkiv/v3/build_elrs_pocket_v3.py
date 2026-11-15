@@ -1,0 +1,104 @@
+# -*- coding: utf-8 -*-
+"""SO1V6 ELRS pocket v3 = v2 + flat T under the floor sticking forward (plan-view T: stem along Y, crossbar 30 wide at the front tip).
+v2 doc: (Matek ELRS-R24-TD, PCB 28x16) -- SIMPLE: pocket + floor + one end wall + 2 screw strips.
+FreeCAD 1.1 (freecadcmd), mm.  Pocket dims 1:1 from the GPS+ELRS combo (ELRS_pocket_from_gps_fcstd_report.md).
+LOCAL frame: origin = centre of front 29.2x25 M3 pattern = GLOBAL (0, -40.38, 65.5)
+  X across, FRAM = -Y, Z=0 = bottom-plate UNDERSIDE, part hangs to -Z.
+Top is open: the carbon plate is the pocket roof (exactly like the combo, where the roof was the plate underside).
+Closed end wall at -Y (front); +Y (rear) open = slide-in + wire exit.  Coax notch on top of front wall (set NOTCH_W=0 to delete).
+Mounting: 4x D3.2 through-holes, M3 from BELOW through the plastic strip and up into/through the carbon. No inserts.
+Print: Z=0 face DOWN on the bed, no supports.
+"""
+import FreeCAD as App, Part, Mesh, MeshPart, json
+from FreeCAD import Vector as V
+OUT = '/workspace/elrs-mount'; NAME = 'SO1V6_ELRS_pocket_v3'
+GY, GZ = -40.38, 65.5
+P = dict(
+  IW=16.50, IL=32.60,          # inner width (X) x inner length (Y)
+  WALL=1.60, FLOOR=1.60,       # side/end wall, floor
+  SEAT=4.00, LED_H=1.40, LED_W=1.70,   # PCB seat 4.0 below roof(carbon), ledges 1.7 x 1.4
+  HX=14.6, HY=12.5, HOLE_D=3.2, TAB_T=2.0, STRIP_X=14.5, PAD_D=7.0,   # 29.2x25 pattern; strip to plate edge (+-14.5) + round pad per hole (plate lobes are +-18.1)
+  NOTCH_W=10.0, NOTCH_D=2.0,   # coax notch in front wall top (from Z=0 down)
+  T_LEN=30.0, T_W=30.0, T_T=3.5,   # T: protrudes T_LEN forward of the front wall, crossbar T_W wide (X), T_T thick (Z) below the floor
+  T_STEM_W=10.0, T_BAR_D=6.0,       # stem width (X), crossbar depth (Y); stem runs back under the whole floor for bonding
+  PETG=1.27)
+p = P
+def box(x0, x1, y0, y1, z0, z1):
+    x0, x1 = sorted((x0, x1)); y0, y1 = sorted((y0, y1)); z0, z1 = sorted((z0, z1))
+    return Part.makeBox(x1-x0, y1-y0, z1-z0, V(x0, y0, z0))
+WI = p['IW']/2; WO = WI + p['WALL']
+YF_IN, YR = -p['IL']/2, p['IL']/2            # inner front -16.3, rear (open) +16.3
+YF = YF_IN - p['WALL']                        # outer front -17.9
+Z_SEAT = -p['SEAT']; Z_FLT = Z_SEAT - p['LED_H']; Z_BOT = Z_FLT - p['FLOOR']   # -4.0, -5.4, -7.0
+XT = p['STRIP_X']
+body = box(-WO, WO, YF, YR, 0, Z_BOT)                                  # solid block
+body = body.cut(box(-WI, WI, YF_IN, YR+1, 1, Z_FLT))                   # pocket (open top, open rear)
+for s in (-1, 1):
+    body = body.fuse(box(s*(WI-p['LED_W']), s*WI, YF_IN, YR, Z_FLT, Z_SEAT))   # ledges full length
+    body = body.fuse(box(s*(WO-0.01), s*XT, YF, YR, 0, -p['TAB_T']))           # screw strip
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        body = body.fuse(Part.makeCylinder(p['PAD_D']/2, p['TAB_T'], V(sx*p['HX'], sy*p['HY'], -p['TAB_T'])))
+if p['NOTCH_W'] > 0:
+    body = body.cut(box(-p['NOTCH_W']/2, p['NOTCH_W']/2, YF-1, YF_IN+0.01, 1, -p['NOTCH_D']))
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        body = body.cut(Part.makeCylinder(p['HOLE_D']/2, 10, V(sx*p['HX'], sy*p['HY'], -5)))
+# ---- T under the floor (v3) ----
+Z_T = Z_BOT - p['T_T']; Y_TIP = YF - p['T_LEN']
+body = body.fuse(box(-p['T_STEM_W']/2, p['T_STEM_W']/2, Y_TIP, YR, Z_BOT+0.01, Z_T))        # stem: rear of pocket -> tip
+body = body.fuse(box(-p['T_W']/2, p['T_W']/2, Y_TIP, Y_TIP + p['T_BAR_D'], Z_BOT+0.01, Z_T))  # crossbar at front tip
+body = body.removeSplitter()
+assert body.isValid() and len(body.Solids) == 1
+vol = body.Volume; bb = body.BoundBox
+# ---- checks ----
+def gaps(a, b):
+    s = body.common(Part.makeLine(a, b))
+    return sorted([tuple(round(c, 3) for c in sorted(((e.Vertexes[0].Point - a).Length, (e.Vertexes[-1].Point - a).Length))) for e in s.Edges])
+M = {}
+M['inner_width_z-2'] = round(2*WI, 3)
+xs = gaps(V(-30, 0, -2), V(30, 0, -2)); M['solids_along_x_at_y0_z-2'] = xs
+M['solids_along_y_at_x4_z-4.5'] = gaps(V(4, -30, -4.5), V(4, 30, -4.5))   # front wall + nothing else (channel)
+M['solids_along_z_at_x0_y0'] = gaps(V(0, 0, 5), V(0, 0, -20))
+M['solids_along_z_at_x7.5_y0'] = gaps(V(7.5, 0, 5), V(7.5, 0, -20))
+holes = []
+for f in body.Faces:
+    if f.Surface.TypeId == 'Part::GeomCylinder' and abs(f.Surface.Radius - p['HOLE_D']/2) < 1e-6:
+        c = f.Surface.Center; holes.append(dict(local=[round(c.x, 3), round(c.y, 3)], global_=[round(c.x, 3), round(c.y+GY, 3)]))
+holes.sort(key=lambda h: (h['local'][1], h['local'][0])); M['holes'] = holes
+pcb = box(-8, 8, -14, 14, Z_SEAT, Z_SEAT+1.0); M['pcb_interference_mm3'] = round(body.common(pcb).Volume, 4)
+try:
+    pm = Mesh.Mesh('/workspace/so1v6-assembly/parts_out/bottom-plate.stl')
+    ps = Part.Shape(); ps.makeShapeFromMesh(pm.Topology, 0.05); ps = Part.Solid(Part.Shell(ps.Faces))
+    gb = body.copy(); gb.translate(V(0, GY, GZ))
+    M['interference_with_bottom_plate_mm3'] = round(gb.common(ps).Volume, 4)
+    M['part_global_y'] = [round(gb.BoundBox.YMin, 2), round(gb.BoundBox.YMax, 2)]
+    M['plate_nose_global_y'] = round(pm.BoundBox.YMin, 2)
+    # how much of the top face (Z=0) touches carbon
+    ff = [f for f in gb.Faces if f.Surface.TypeId == 'Part::GeomPlane' and abs(f.CenterOfMass.z-GZ) < 1e-6]
+    fa = sum(f.Area for f in ff); cov = sum(f.extrude(V(0, 0, 0.5)).common(ps).Volume for f in ff)/0.5
+    M['top_face_mm2'] = round(fa, 1); M['top_face_on_carbon_pct'] = round(100*cov/fa, 1)
+    # carbon above the pocket opening (roof coverage)
+    roof = box(-WI, WI, YF_IN, YR, GZ, GZ+0.5); roof.translate(V(0, GY, 0))
+    M['pocket_roof_covered_by_carbon_pct'] = round(100*roof.common(ps).Volume/roof.Volume, 1)
+except Exception as e:
+    print('plate check skipped', e); gb = None
+print(json.dumps(M, indent=1))
+tb = body.common(box(-50, 50, -80, 50, Z_BOT, Z_T-1)); tbb = tb.BoundBox
+M['T'] = dict(x=[round(tbb.XMin,3), round(tbb.XMax,3)], y=[round(tbb.YMin,3), round(tbb.YMax,3)], z=[round(tbb.ZMin,3), round(tbb.ZMax,3)],
+  protrudes_fwd_of_front_wall=round(YF - tbb.YMin, 3), vol_mm3=round(tb.Volume, 1))
+M['solids_along_z_at_x0_y-40'] = gaps(V(0, -40, 5), V(0, -40, -20))
+M['solids_along_x_at_y-44_z-8'] = gaps(V(-30, -44, -8), V(30, -44, -8))
+doc = App.newDocument('SO1V6_ELRS_pocket_v3')
+o = doc.addObject('Part::Feature', 'ELRS_pocket_v3'); o.Shape = body
+o2 = doc.addObject('Part::Feature', 'Matek_R24TD_PCB_ref'); o2.Shape = pcb
+doc.recompute(); doc.saveAs(f'{OUT}/{NAME}.FCStd'); body.exportStep(f'{OUT}/{NAME}.step')
+def stl(shape, fn): MeshPart.meshFromShape(Shape=shape, LinearDeflection=0.02, AngularDeflection=0.15).write(fn)
+stl(body, f'{OUT}/{NAME}_mounted_local.stl')
+if gb is not None: stl(gb, f'{OUT}/{NAME}_global.stl')
+pr = body.copy()   # v3: print T-face DOWN (no flip)
+pb = pr.BoundBox; pr.translate(V(-(pb.XMin+pb.XMax)/2, -(pb.YMin+pb.YMax)/2, -pb.ZMin))
+stl(pr, f'{OUT}/{NAME}.stl')
+json.dump(dict(P=P, Z_SEAT=Z_SEAT, Z_FLOOR_TOP=Z_FLT, Z_BOT=Z_BOT, volume_mm3=vol, mass_g_solid=vol*p['PETG']/1000,
+               bbox=[bb.XMin, bb.XMax, bb.YMin, bb.YMax, bb.ZMin, bb.ZMax], checks=M), open(f'{OUT}/build_elrs_pocket_v3_out.json', 'w'), indent=1)
+print('VOL', vol, 'MASS', vol*p['PETG']/1000, 'BB', bb)

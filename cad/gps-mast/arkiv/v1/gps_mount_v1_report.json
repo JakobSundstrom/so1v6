@@ -1,0 +1,238 @@
+{
+ "part": "SO1V6 M9N-5883 GPS riser v1 (top plate rear, flat, arrow −Y)",
+ "files": {
+  "build_script": "/workspace/gps-mount/build_gps_mount_v1.py (freecadcmd)",
+  "fcstd": "/workspace/gps-mount/SO1V6_M9N_mount_v1.FCStd (mount + M9N reference)",
+  "stl_print": "/workspace/gps-mount/SO1V6_M9N_mount_v1_print.stl (foot on bed z=0, Y-axis: −Y = arrow/front)",
+  "stl_mounted": "/workspace/gps-mount/SO1V6_M9N_mount_v1_mounted.stl (assembly coords)",
+  "m9n_ref_stl": "/workspace/gps-mount/M9N-5883_frame.stl",
+  "render_script": "/workspace/gps-mount/render_gps_mount_v1.py",
+  "previews": [
+   "/workspace/stl-preview/gps_mount_v1_iso.png",
+   "/workspace/stl-preview/gps_mount_v1_seat_top.png",
+   "/workspace/stl-preview/SO1V6_gps_mount_v1_assembly.png",
+   "/workspace/stl-preview/gps_mount_v1_sketch.png (concept)"
+  ]
+ },
+ "coords": "FRAM=−Y, BAK=+Y, top plate top z=100, module centre (0,80.75)",
+ "params": {
+  "Z0": 100.0,
+  "H": 30.0,
+  "YC": 80.75,
+  "hole_x": 11.0,
+  "hole_y": 80.75,
+  "foot_w": 34.0,
+  "foot_d": 14.0,
+  "floor_t": 3.0,
+  "m3_clear": 3.3,
+  "tunnel_d": 6.4,
+  "seat": 34.0,
+  "seat_t": 2.5,
+  "seat_r": 3.0,
+  "flare": 10.0,
+  "pad_h": 5.0,
+  "m2_cc": 26.0,
+  "boss_od": 6.0,
+  "ins_d": 3.2,
+  "ins_depth": 4.0,
+  "m2_tail": 2.2,
+  "pad_from": 9.6,
+  "keepout": 0.5,
+  "core_w": 12.0,
+  "core_d": 9.0,
+  "notch_w": 13.0,
+  "notch_to_y": 67.0,
+  "slot_w": 1.6,
+  "slot_l": 4.6,
+  "slot_x": 5.5,
+  "slot_y": 80.28
+ },
+ "dims": {
+  "bbox_mounted": [
+   -17.0,
+   17.0,
+   63.75,
+   97.75,
+   100.0,
+   135.0
+  ],
+  "overall_mm": "34 × 34 × 35 (foot→pad top)",
+  "foot": "34 × 14, y 73.75–87.75 (2.85 over the plate rear edge), 3 mm screw floor",
+  "seat": "34 × 34 × 2.5, top z=130 (H=30), R3 corners, 45° flare 10 mm front/rear",
+  "pcb_underside_z": 135.0,
+  "compass_chip_xyz_est": [
+   -13.8,
+   80.75,
+   134.55
+  ],
+  "support_pads": "4 corner pads 5.0 mm high (z130–135), shaped from component keep-out +0.5 mm, total ≈140 mm² contact",
+  "pads": [
+   {
+    "kind": "screw",
+    "frame_xy": [
+     13,
+     67.75
+    ],
+    "step_xy": [
+     -13,
+     13
+    ],
+    "top_area_mm2": 36.8
+   },
+   {
+    "kind": "screw",
+    "frame_xy": [
+     -13,
+     93.75
+    ],
+    "step_xy": [
+     13,
+     -13
+    ],
+    "top_area_mm2": 38.0
+   },
+   {
+    "kind": "pad",
+    "frame_xy": [
+     13,
+     93.75
+    ],
+    "step_xy": [
+     13,
+     13
+    ],
+    "top_area_mm2": 29.6
+   },
+   {
+    "kind": "pad",
+    "frame_xy": [
+     -13,
+     67.75
+    ],
+    "step_xy": [
+     -13,
+     -13
+    ],
+    "top_area_mm2": 35.4
+   }
+  ],
+  "front_cable_notch": "13 wide, from seat front edge to y=67 through seat + flare – GH plug/wire drops forward-down",
+  "hex_tunnels": "2× Ø6.4 at (±11,80.75) from the seat to the floor",
+  "core": "12×9 lightening core open to the top",
+  "zip_slots": "2× 1.6×4.6 through the floor at (±5.5,80.28) matching the plate slots",
+  "insert_pockets": "2× Ø3.2 × 4.0 deep in Ø6 bosses + Ø2.2 tail hole through the seat"
+ },
+ "screw_pair_choice": {
+  "used": "diagonal: frame (+13, 67.75) front-right & (−13, 93.75) rear-left  (= STEP (−13,+13) & (+13,−13))",
+  "why": "a diagonal pair locks both rotation and rocking best with 2 screws; this diagonal is the one where both bosses keep a full Ø6 wall (the other diagonal's rear-right corner has Q1 SOT-23 only 2.9 mm from the hole); the front-center stays free for the GH connector and cable notch. The other two corners are plain support pads."
+ },
+ "checks": {
+  "single_solid": true,
+  "interference_with_M9N_STEP_mm3": 0.0,
+  "m9n_components_lowest_z": 130.65,
+  "clearance_GH_connector_to_seat_mm": 0.65,
+  "assembly": "foot on top plate z=100 (contact only), standoffs end at z=98; nothing else of the v6 assembly above z=100 in the region",
+  "print": "upright, foot on bed; only vertical walls + 45° flare; pockets/tunnels/core vertical and open upward → support-free"
+ },
+ "hardware": {
+  "base": "2× M3×10 DIN 912 (preferably stainless A2 or titanium) – replace the 2 rear top-plate screws, through 3 mm floor + 2 mm plate → ≈5 mm into the 22 mm standoffs; 2.5 mm hex ≥35 mm long through the tunnels",
+  "inserts": "2× M2×3 brass heat-set (OD≈3.5) in Ø3.2×4.0 pockets",
+  "module": "2× M2×6 nylon/titanium/A2 (non- or weakly magnetic – screws are ~13 mm from the compass chip), small head Ø≤3.8 because the patch corner is close"
+ },
+ "weight_estimate_g": {
+  "solid_volume_cm3": 15.03,
+  "PETG_density": 1.27,
+  "solid_100pct": 19.1,
+  "4_walls_25pct_infill": 13.9,
+  "3_walls_20pct_infill": 10.8,
+  "5_walls_40pct_infill": 16.8,
+  "with_hardware_g_approx": "+≈1.5 (screws/inserts)",
+  "note": "voxel shell estimate"
+ },
+ "print_settings": "PETG, 0.2 mm, 4 walls, 25 % gyroid, no supports, foot on bed",
+ "assembly_order": [
+  "press the 2 M2 inserts (soldering iron ~230–245 °C)",
+  "remove the 2 rear top-plate screws, set the riser on them, fasten with M3×10 through the tunnels",
+  "plug the GH cable into the arrow-edge connector, route it through the front notch",
+  "set M9N antenna up, arrow forward, 2× M2×6 diagonally",
+  "BF/INAV: mag align CW270 flip (ArduPilot: none) – verify heading by turning the quad"
+ ],
+ "open_risks": [
+  "arrow edge derived from photo+STEP – check the arrow points at the front connector on your board before tightening",
+  "battery on the top plate must stay forward of y≈64 or below z≈118 (front flare)",
+  "mag ≈76 mm from stack edge / ≈93 mm from rear motor at H=30 – below Matek's 10 cm; H is a parameter (40 → ≈100 mm)"
+ ],
+ "summary_sv": "GPS-fästet v1 är ett enda PETG-stycke på 34×34×35 mm som sitter bak på överplattan: foten (34×14 mm, 3 mm golv) läggs över de två bakre distanshålen (x=±11, y=80,75, C–C 22 mm) och dras fast med 2× M3×10 som ersätter de befintliga topskruvarna rakt ner i 22 mm-distanserna, via två Ø6,4 nyckeltunnlar så att foten kan skruvas innan GPS:en sätts på. Sätet ligger 30 mm upp (z=130) och modulen vilar på fyra komponentfria hörnytor 5 mm höga (≈140 mm² totalt, 0,65 mm fritt över JST-kontakterna) så den inte gungar; bara två av hörnen har M2×3-inserts (Ø3,2×4,0) – diagonalt fram-höger och bak-vänster, eftersom diagonalen låser både vridning och gungning och just den diagonalen ger fulla bossväggar. Kabeln från JST-kontakten vid pilkanten går ut i ett 13 mm brett urtag framåt (−Y). Pilen pekar fram, antennen upp, inga lutningar; i Betaflight/INAV CW270 flip. Skrivs ut stående med foten mot bädden, stödfritt; vikt ca 11–14 g (3–4 väggar, 20–25 % infill). Använd gärna nylon/titan/A2-skruvar för M2 nära kompassen och kontrollera på kortet att pilen verkligen pekar mot den främre kontakten.",
+ "parts_list": [
+  {
+   "item": "GPS riser v1 (printed, PETG)",
+   "qty": 1,
+   "est_g": 14.4,
+   "solid_g": 19.1
+  },
+  {
+   "item": "M3×10 DIN912 A2/Ti (replaces 2 rear top-plate screws)",
+   "qty": 2,
+   "est_g": 0.8
+  },
+  {
+   "item": "M2×3 brass heat-set insert OD≈3.5",
+   "qty": 2,
+   "est_g": 0.2
+  },
+  {
+   "item": "M2×6 nylon/Ti/A2, head ≤Ø3.8",
+   "qty": 2,
+   "est_g": 0.2
+  },
+  {
+   "item": "Matek M9N-5883 + 20 cm GH cable (not printed)",
+   "qty": 1,
+   "est_g": 14.5
+  }
+ ],
+ "parts_total_mount_only_g": 15.6,
+ "related_printed_parts_g": {
+  "method": "same voxel estimate for all: PETG 1.27 g/cm³, 4 walls (1.6 mm), 25 % infill; none of the older reports contained weights",
+  "items": {
+   "GPS mount v1 (M9N riser)": {
+    "file": "gps-mount/SO1V6_M9N_mount_v1_print.stl",
+    "watertight": true,
+    "solid_cm3": 15.04,
+    "solid_g": 19.1,
+    "est_g_4w_25pct": 14.4
+   },
+   "Camera mount 22deg v6": {
+    "file": "so1v6-assembly/parts_out/camera_mount_22deg_v6_mounted.stl",
+    "watertight": true,
+    "solid_cm3": 10.37,
+    "solid_g": 13.2,
+    "est_g_4w_25pct": 11.8
+   },
+   "DroneLeg v3 (each)": {
+    "file": "drone-landing-feet/DroneLeg_v3_print.stl",
+    "watertight": true,
+    "solid_cm3": 10.09,
+    "solid_g": 12.8,
+    "est_g_4w_25pct": 8.8
+   },
+   "Pi tray 75x35": {
+    "file": "so1v6-assembly/parts_out/tray_75x35_mounted.stl",
+    "watertight": true,
+    "solid_cm3": 9.12,
+    "solid_g": 11.6,
+    "est_g_4w_25pct": 11.6
+   }
+  },
+  "sum_est_g": {
+   "gps_v1": 14.4,
+   "camera_mount_v6": 11.8,
+   "DroneLeg_v3_x4": 35.2,
+   "pi_tray_75x35": 11.6,
+   "total_printed": 73.0
+  },
+  "sum_solid_g": {
+   "total_printed": 95.1
+  }
+ }
+}

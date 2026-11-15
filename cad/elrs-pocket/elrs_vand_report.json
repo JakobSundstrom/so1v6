@@ -1,0 +1,77 @@
+{
+ "transform": "rot 180 deg about Z through (0,-52.88)",
+ "clip_before": [
+  [
+   -20.97,
+   -69.0,
+   72.0
+  ],
+  [
+   20.97,
+   -46.44,
+   98.0
+  ]
+ ],
+ "clip_after": [
+  [
+   -20.97,
+   -59.32,
+   72.0
+  ],
+  [
+   20.97,
+   -36.76,
+   98.0
+  ]
+ ],
+ "rx_before": [
+  [
+   -8.0,
+   -82.0,
+   68.0
+  ],
+  [
+   8.0,
+   -54.0,
+   72.0
+  ]
+ ],
+ "rx_after": [
+  [
+   -8.0,
+   -51.76,
+   68.0
+  ],
+  [
+   8.0,
+   -23.76,
+   72.0
+  ]
+ ],
+ "coll_clip_before": {
+  "armB@225": 0.0,
+  "armC@315": 0.0,
+  "cam-plate-1(+X)": 0.011,
+  "cam-plate-2(-X)": 0.011,
+  "standoff2_30mm": 7.362,
+  "standoff5_30mm": 7.362
+ },
+ "coll_clip_after": {
+  "armB@225": 0.0,
+  "armC@315": 0.0,
+  "cam-plate-1(+X)": 10.594,
+  "cam-plate-2(-X)": 10.6,
+  "standoff2_30mm": 7.362,
+  "standoff5_30mm": 7.362
+ },
+ "coll_rx_before": {
+  "armB@225": 0.0,
+  "armC@315": 0.0
+ },
+ "coll_rx_after": {
+  "armB@225": 0.0,
+  "armC@315": 0.0
+ },
+ "clip_rx_overlap_xy_before_after": null,
+ "sym_check_x_mirror_hausdorff": 18.517704010009766
+}

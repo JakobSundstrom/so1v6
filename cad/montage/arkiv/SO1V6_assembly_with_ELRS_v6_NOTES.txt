@@ -1,0 +1,5 @@
+SO1V6_assembly_with_ELRS_v6 – som ELRS_v5-assemblyn men med ELRS-ficka v6 (parts_out/SO1V6_ELRS_pocket_v6_mounted.stl), translation (0, −40.384, 65.500), Rz=0.
+Bas: parts_legs_pi_cam_v6.pkl. Ny pkl: parts_legs_pi_cam_v6_elrs_v6.pkl. Hålrest 0.000 mm (4 st). Krock bottenplatta 0 mm³, övriga 0.
+Fickans bbox X −18.1..25.0, Y −95.28..−24.08, Z 38.5..65.5 (lodräta tuben Z 38.5..58.5 globalt, topp 7 mm under plattans undersida).
+Skript: elrs_v6_assembly_build.py, render_elrs_v6_assembly.py, build_elrs_v6_viewer.py. Rapport: elrs_v6_assembly_report.json.
+Webb: web-viewer/SO1V6_assembly_with_ELRS_v6_viewer.html (+ .glb).

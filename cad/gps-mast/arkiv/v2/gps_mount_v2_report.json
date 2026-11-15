@@ -1,0 +1,296 @@
+{
+ "name": "SO1V6 Matek M9N-5883 GPS mount v2 (Z-bracket)",
+ "files": {
+  "build": "/workspace/gps-mount/build_gps_mount_v2.py",
+  "fcstd": "/workspace/gps-mount/SO1V6_M9N_mount_v2.FCStd",
+  "print_stl": "/workspace/gps-mount/SO1V6_M9N_mount_v2_print.stl (already in print orientation: lying on its side)",
+  "mounted_stl": "/workspace/gps-mount/SO1V6_M9N_mount_v2_mounted.stl (frame coords)",
+  "render": "/workspace/gps-mount/render_gps_mount_v2.py",
+  "previews": [
+   "/workspace/stl-preview/gps_mount_v2_side.png",
+   "/workspace/stl-preview/gps_mount_v2_iso.png",
+   "/workspace/stl-preview/SO1V6_gps_mount_v2_assembly.png"
+  ]
+ },
+ "coord_system": "frame: FRAM=-Y, BAK=+Y, top plate top z=100, stack centre x=y=0, mm",
+ "side_profile_yz": [
+  [
+   73.75,
+   100.0
+  ],
+  [
+   90.26794919243112,
+   100.0
+  ],
+  [
+   106.14508159514583,
+   127.5
+  ],
+  [
+   130.14508159514583,
+   127.5
+  ],
+  [
+   130.14508159514583,
+   130.0
+  ],
+  [
+   96.14508159514583,
+   130.0
+  ],
+  [
+   96.14508159514583,
+   127.5
+  ],
+  [
+   99.14508159514583,
+   127.5
+  ],
+  [
+   85.0,
+   103.0
+  ],
+  [
+   73.75,
+   103.0
+  ]
+ ],
+ "lean": {
+  "deg": 30.0,
+  "note": "\"ca 30% bakåt\" tolkat som 30°; 30 % lutning = 16,7° – parametern lean_deg i skriptet. Med 16,7° flyttas GPS:en ~6,5 mm framåt (Ys≈106,6)."
+ },
+ "dims": {
+  "width_x": 34.0,
+  "foot": {
+   "y": [
+    73.75,
+    90.27
+   ],
+   "z": [
+    100,
+    103.0
+   ],
+   "t": 3.0,
+   "m3_holes": {
+    "xy": [
+     [
+      -11,
+      80.75
+     ],
+     [
+      11,
+      80.75
+     ]
+    ],
+    "d": 3.3,
+    "cc": 22.0
+   },
+   "zip_slots": "1.6×4.6 at (±5.5,80.28) copied through"
+  },
+  "post": {
+   "front_face_y_at_foot": 85.0,
+   "front_face_y_at_seat": 99.15,
+   "horizontal_depth": 7.0,
+   "perp_thickness": 6.06,
+   "length_along_lean": 28.3,
+   "fillets": {
+    "front": 2.0,
+    "back": 4.0
+   },
+   "lightening": "diamond window 20×13 through post"
+  },
+  "seat": {
+   "y": [
+    96.15,
+    130.15
+   ],
+   "z": [
+    127.5,
+    130.0
+   ],
+   "t": 2.5,
+   "size": "34×34, 3 mm 45° corner chamfers, LEVEL",
+   "centre": [
+    0,
+    113.15
+   ],
+   "diamond_lightening_hole": "16×16 at y=Ys+3"
+  },
+  "pads": {
+   "height": 5.0,
+   "pcb_underside_z": 135.0,
+   "list": [
+    {
+     "kind": "insert",
+     "frame_xy": [
+      13,
+      100.15
+     ],
+     "step_xy": [
+      -13,
+      13
+     ],
+     "top_area_mm2": 42.5
+    },
+    {
+     "kind": "insert",
+     "frame_xy": [
+      -13,
+      126.15
+     ],
+     "step_xy": [
+      13,
+      -13
+     ],
+     "top_area_mm2": 44.5
+    },
+    {
+     "kind": "pad",
+     "frame_xy": [
+      13,
+      126.15
+     ],
+     "step_xy": [
+      13,
+      13
+     ],
+     "top_area_mm2": 37.1
+    },
+    {
+     "kind": "pad",
+     "frame_xy": [
+      -13,
+      100.15
+     ],
+     "step_xy": [
+      -13,
+      -13
+     ],
+     "top_area_mm2": 42.9
+    }
+   ],
+   "note": "2 M2 insert bosses (diagonal) + 2 support pads, cut around every component on the M9N underside (+0.5 mm)"
+  },
+  "inserts": {
+   "type": "M2×3 heat-set (OD≈3.5)",
+   "pocket": "Ø3.2×4.0",
+   "tail": 2.2,
+   "frame_xy": [
+    [
+     13,
+     100.15
+    ],
+    [
+     -13,
+     126.15
+    ]
+   ]
+  },
+  "cable_notch": {
+   "x": [
+    -6.5,
+    6.5
+   ],
+   "y": [
+    95.15,
+    97.6
+   ],
+   "note": "forward (−Y) lip of the seat; GH plug at front edge, cable runs down the post front face to the stack"
+  },
+  "overall_bbox": {
+   "x": [
+    -17.000000000000004,
+    17.000000000000004
+   ],
+   "y": [
+    73.75,
+    130.15
+   ],
+   "z": [
+    100.0,
+    135.0
+   ]
+  },
+  "seat_rise_above_plate": 30.0,
+  "gps_centre_aft_of_screws": 32.4,
+  "seat_overhang_behind_plate_edge": 45.25
+ },
+ "hardware": {
+  "base": "2× M3×10 SHCS (head Ø5.5) straight down through foot into existing 22 mm rear standoffs (replaces the top-plate screws), ~5 mm thread engagement",
+  "module": "2× M2×3 brass heat-set + 2× M2×6 low head (≤Ø3.8) from the antenna side",
+  "orientation": "arrow forward (−Y); INAV/BF align CW270 flip (verify)"
+ },
+ "checks": {
+  "screw_columns_free_mm3": [
+   0.0,
+   0.0
+  ],
+  "screw_column_note": "Ø5.9 vertical column above each M3 hole from foot top to z+80 is empty: post and seat never above the screws, no driver tunnels",
+  "interference_with_M9N_mm3": 0.0,
+  "clearance_to_frame_parts_mm": {
+   "bottom-plate": ">59 (bbox)",
+   "middle-plate": ">24 (bbox)",
+   "top-plate": 0.0,
+   "brace-plate": ">64 (bbox)",
+   "armA@45": ">26 (bbox)",
+   "armD@135": ">26 (bbox)",
+   "armB@225": ">83 (bbox)",
+   "armC@315": ">83 (bbox)",
+   "cam-plate-1(+X)": ">113 (bbox)",
+   "cam-plate-2(-X)": ">113 (bbox)",
+   "standoff1_30mm": ">99 (bbox)",
+   "standoff2_30mm": ">124 (bbox)",
+   "standoff3_22mm": ">43 (bbox)",
+   "standoff4_30mm": ">99 (bbox)",
+   "standoff5_30mm": ">124 (bbox)",
+   "standoff6_22mm": ">43 (bbox)",
+   "standoff7_22mm": 2.0,
+   "standoff8_22mm": 2.0,
+   "DroneLeg_v3_armA": ">67 (bbox)",
+   "DroneLeg_v3_armD": ">67 (bbox)",
+   "DroneLeg_v3_armB": ">151 (bbox)",
+   "DroneLeg_v3_armC": ">151 (bbox)",
+   "tray_75x35": ">66 (bbox)",
+   "camera_mount_22deg_v6": ">26 (bbox)"
+  },
+  "rear_prop_clearance_mm": "≈14 horizontal (5\" prop R63.5 about motor (±91.92,77.14)) and ≥25 vertical",
+  "mag_distance_mm": {
+   "mag_xyz": [
+    -13.8,
+    113.15,
+    134.55
+   ],
+   "to_stack_box": 104.2,
+   "to_stack_centre": 125.1,
+   "to_rear_motor": 99.8,
+   "note": "now ≥10 cm to FC/ESC (Matek rule), v1 was ~76"
+  }
+ },
+ "print": {
+  "material": "PETG",
+  "orientation": "lie on its side (frame −X face on bed, Z-profile in the bed plane)",
+  "supports": "none",
+  "bed_contact_mm2": 339.0,
+  "print_bbox_mm": [
+   35.0,
+   56.4,
+   34.0
+  ],
+  "overhang_note": "only <4 mm bridges (Ø3.3 holes, zip slots, component keep-out notches); pads on the upper side have 45° undersides",
+  "why": "layers lie in the Z-plane, so fore/aft bending of the post cannot split layers"
+ },
+ "weight": {
+  "volume_cm3": 10.15,
+  "solid_g": 12.9,
+  "est_g_4walls_25pct": 10.0,
+  "est_range_g": [
+   9.5,
+   10.7
+  ],
+  "method": "PETG 1.27 g/cm³; voxel shell 1.6–1.8 mm (4 walls) solid + 25 % infill core",
+  "with_hardware_g": 11.5,
+  "with_m9n_g": 26.0,
+  "cg_note": "GPS+mount ~32 mm further aft than v1 → CG ~0.6 mm more aft on a 750 g quad (negligible)"
+ },
+ "summary_sv": "GPS-fäste v2 är en Z-konsol (”_/‾”) i sidled: en 3 mm fot (34×19 mm) ligger på toppplattan över de två bakre M3-distanserna (±11, y=80,75, C–C 22, Ø3,3) och dras med 2× M3×10 rakt ner i distanserna. Precis bakom skruvskallarna (y=85) reser sig en 6 mm tjock, 34 mm bred stolpe som lutar 30° bakåt, och på toppen sitter ett helt plant säte 34×34×2,5 mm (ovansida z=130, alltså 30 mm över plattan) bakom foten. Varken stolpe eller säte ligger ovanför skruvarna, så man skruvar fritt uppifrån – inga nyckeltunnlar. Matek M9N-5883 vilar på 5 mm höga stödytor: 2 diagonala bossar med M2×3 heat-set-inserts (M2×6) och 2 plana stödkuddar i de andra hörnen, alla urfrästa runt kortets komponenter (0 mm³ krock). Kabelurtag fram (−Y) i sätets framkant; GH-kabeln löper ner längs stolpens framsida mot stacken. GPS-centrum hamnar ~32 mm bakom skruvarna (y≈113), vilket ger ≈104 mm till FC/ESC och ≈100 mm till bakre motorerna – nu över Mateks 10 cm. Bakre propellrarna har ~14 mm fritt i sidled. Skrivs ut liggande på sidan i PETG utan support (Z-profilen i bäddplanet, starkt mot böjning). Vikt ca 10 g (4 väggar, 25 % infill), ≈11,5 g med skruvar/inserts, ≈26 g med GPS:en. Obs: ”30 %” tolkat som 30°; vill du ha 30 % lutning (≈17°) är det en parameter."
+}

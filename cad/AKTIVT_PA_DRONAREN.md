@@ -1,0 +1,42 @@
+# Aktivt på drönaren
+
+Vilken CAD-version som är den gällande designen, och vad som faktiskt sitter
+på SO1V6 just nu. Tabellen uppdateras när Jakob bekräftar montering.
+
+**Statusord:** `aktiv – klar` = design färdig och Jakob har sagt att delen är
+klar; `provpassning` = testpassningskoncept, inte färdig produktion;
+`ersatt` = bakåtversion, ligger i `arkiv/`; `okänt – bekräfta med Jakob` =
+aktuell designfil, men monteringsstatus är inte bekräftad. Gissa inte.
+
+Material är avsett material där det är känt, inte ett kvitto på vad som
+faktiskt är printat.
+
+| Del | Version | Fil (aktiv, i `cad/<del>/`) | Material | Status |
+|---|---|---|---|---|
+| Pi-låda | v11 | `pi-lada/SO1V6_ny_pi_lada_v11_PWR_IN_PRINT.stl` (även `.FCStd` / `.step`) | PETG (avsett) | aktiv – klar |
+| Pi-lock | v12 | `pi-lock/SO1V6_ny_pi_lock_v12_PRINT.stl` (även `.FCStd` / seated `.step`) | PETG (avsett) | aktiv – klar |
+| Batterihållare | v11 | `batterihallare/SO1V6_kapa_batterihallare_v11_KONCEPT_provpassning.stl` | PETG (avsett) | provpassning – Tattu R-Line V5 2200 mAh 6S väntas 2026-11-16 |
+| Kåpa | v6 | `kapa/SO1V6_kapa_v6_tattu2200_PRINT.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
+| ELRS front clip | v10 | `elrs-front-clip/ELRS_front_clip_v10_print.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
+| GPS-puck | v4 | `gps-puck/SO1V6_gps_puck_v4_PRINT.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
+| GPS-mast bak | v4 | `gps-mast/SO1V6_GPS_mast_rear_v4_print.stl` (även `.FCStd` / `.step`) | PETG (avsett) | okänt – bekräfta med Jakob |
+| GPS/ELRS-kombo | senaste (osignerad) | `gps-elrs-combo/SO1V6_GPS_ELRS_combo_full.stl` + `gps_elrs.FCStd` | PETG (avsett) | okänt – bekräfta med Jakob. Kan vara ett tidigare kombinat; separat puck v4 + mast v4 + front clip v10 är den senare uppdelade linjen. |
+| Kamerafäste | 22° v6 | `kamera-faste/camera_mount_22deg_v6_PRINT.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
+| Kameraskydd | v1 | `kamera-skydd/SO1V6_kamera_skydd_v1_PRINT.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
+| Landningsben | DroneLeg v3 | `landningsben/DroneLeg_v3_PRINT.stl` (även `.FCStd`) | PETG (avsett) | okänt – bekräfta med Jakob |
+| Y-antennfäste | (en version) | `antenn-y/antennfaste_Y_print.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
+| Främre antennfäste | v2 | `antenn-front/front_antenna_mount_v2_PRINT.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
+| TPU-kabelspiral | (en version) | `tpu-kabelspiral/TPU_kabelspiral.stl` (smal variant finns) | TPU (avsett) | okänt – bekräfta med Jakob |
+| ELRS-ficka | v14 (senaste fickan) | `elrs-pocket/SO1V6_ELRS_pocket_v14.stl` | PETG (avsett) | ersatt som designlinje av ELRS front clip v10; om en äldre ficka sitter kvar: okänt – bekräfta med Jakob |
+| Pi-bricka / tray | v7 (senaste brickan) | `pi-bricka/tray_v7_PRINT.stl` | PETG (avsett) | ersatt som designlinje av Pi-låda v11; om en bricka sitter kvar: okänt – bekräfta med Jakob |
+
+Sammansatt visning av aktuell låda + lock + kåpa v6 finns i
+`montage/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v12.html` och det gemensamma
+FreeCAD-dokumentet `montage/SO1V6_ny_pi_lada_v11_och_lock_v12.FCStd`.
+
+Femdelsleveransen `leveranser/SO1V6_STL_delar_2026-11-11.zip` (2026-11-11)
+innehåller GPS-puck v4, kameraskydd v1, **batterihållare v9** (föråldrad –
+aktiv konceptfil är v11), Pi-låda v11 och Pi-lock v12. Den zippade
+`SO1V6_pi_lada_lock_v11_CAD_STL.zip` har lock v11, som är ersatt av v12.
+
+Äldre versioner av varje del ligger i `cad/<del>/arkiv/`.

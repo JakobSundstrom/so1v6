@@ -1,0 +1,100 @@
+{
+ "version": "tray_v7",
+ "orientation": "horisontell/tv\u00e4rs: 80 mm l\u00e4ngs X (som v3/original), 40 mm l\u00e4ngs Y",
+ "outer_mm": [
+  80,
+  40,
+  17.5
+ ],
+ "carbon_m3": {
+  "pattern": "20x20 \u00d83",
+  "print_xy": [
+   [
+    -9.82,
+    -9.977
+   ],
+   [
+    -9.82,
+    10.023
+   ],
+   [
+    10.18,
+    -9.977
+   ],
+   [
+    10.18,
+    10.023
+   ]
+  ],
+  "world_xy": [
+   [
+    9.825,
+    -9.957
+   ],
+   [
+    9.825,
+    10.043
+   ],
+   [
+    -10.175,
+    -9.957
+   ],
+   [
+    -10.175,
+    10.043
+   ]
+  ]
+ },
+ "pi_m27": {
+  "pattern": "58x23 \u00d82.7",
+  "print_xy": [
+   [
+    -28.82,
+    -11.477
+   ],
+   [
+    -28.82,
+    11.523
+   ],
+   [
+    29.18,
+    -11.477
+   ],
+   [
+    29.18,
+    11.523
+   ]
+  ],
+  "world_xy": [
+   [
+    28.825,
+    -11.457
+   ],
+   [
+    28.825,
+    11.543
+   ],
+   [
+    -29.175,
+    -11.457
+   ],
+   [
+    -29.175,
+    11.543
+   ]
+  ]
+ },
+ "gap_to_camera_y_mm": 14.48,
+ "collisions_mm3": {},
+ "past_plate_mm": {
+  "x_plus": 15.76,
+  "x_minus": 15.74,
+  "y_plus": -4.66,
+  "y_minus": -62.48
+ },
+ "files": {
+  "print": "/workspace/so1v6-assembly/tray_80x40_v7_PRINT.stl",
+  "alias": "/workspace/so1v6-assembly/tray_v7_PRINT.stl",
+  "viewer": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_montage_tray_v7.html"
+ }
+}

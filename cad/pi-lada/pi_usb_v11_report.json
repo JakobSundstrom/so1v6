@@ -1,0 +1,211 @@
+{
+  "version": "v11",
+  "user_instruction": "bra, då kan du göra nya cad modellen nu (t1145), efter godkänd skiss v3",
+  "cad": "OpenCASCADE B-rep via CadQuery 2.8 / OCP. Sources: original Nov 7 FCStd solids. Not a mesh-only model; STEP and FCStd contain the same solids as the PRINT STLs are tessellated from.",
+  "orientation": {
+    "component_face": "toward box roof (local z=0 / lower z)",
+    "underside": "on lid boss tips at z=13",
+    "CSI": "local +X, toward the existing large short-side opening",
+    "ports": "local +Y ear wall; PWR at bottom-right nearest CSI (x=+21.5)",
+    "sketch": "SO1V6_pi_usb_orientering_skiss_v3.png (approved)"
+  },
+  "z_stack": {
+    "boss_tips_z": 13.0,
+    "pcb_thickness_mm": 1.2,
+    "pcb_thickness_source": "prior enclosure notes; not on the official 2D drawing",
+    "underside_z": 13.0,
+    "component_face_z": 11.8,
+    "official_max_board_z_mm": 5.2,
+    "tallest_if_5p2_measured_from_underside_z": 7.8,
+    "housing_height_assumed_mm": 3.2,
+    "housing_z": [
+      8.600000000000001,
+      11.8
+    ],
+    "housing_mid_z": 10.200000000000001
+  },
+  "cut": {
+    "x0": 14.5,
+    "x1": 27.8,
+    "z0": 5.3,
+    "z1": 15.1,
+    "y0": 18.2,
+    "y1": 24.5,
+    "r": 1.2
+  },
+  "plug_assumptions": {
+    "official_usb_height": "not specified; official brief only gives 5.2 mm max for the whole board",
+    "housing_w_mm": 7.7,
+    "housing_h_mm": 3.2,
+    "plug_overmold_w_h_mm": [
+      11.0,
+      8.0
+    ],
+    "plug_centered_on_housing_mid": true,
+    "tolerance_x_z_mm": [
+      0.8,
+      0.6
+    ]
+  },
+  "pilots": {
+    "old_insert_pocket_d_mm": 3.3,
+    "boss_od_mm": 7.0,
+    "pilot_d_mm": 2.1,
+    "pilot_z": [
+      12.85,
+      17.8
+    ],
+    "engagement_from_boss_tip_mm": 4.800000000000001,
+    "cap_remaining_mm": 1.1999999999999993,
+    "material_assumption": "PETG",
+    "screw_recommended": "M2.5 × 6 mm pan-head thread-forming (plastic / PT / similar), optional 0.3 mm washer",
+    "do_not_use": [
+      "M2.5 machine screw into a brass insert (inserts removed)",
+      "M2.5 × 8 mm (risk of piercing or bulging the 1.2 mm cap remainder)"
+    ],
+    "reasoning": "M2.5 major Ø2.50, pitch 0.45. Thread-forming (not cutting) hole in PETG typically 2.0–2.2 mm; 2.1 mm is a mid value (~84% of major diameter). Engagement 4.8 mm is about 1.9× diameter. Pi mounting holes are typically ~Ø2.75 clearance, so M2.5 clearance is the right class. Shank path: head on the component face (z=11.8), through 1.2 mm PCB, into the boss toward the cap. M2.5×6 uses the full 4.8 mm pilot after 1.2 mm PCB (exactly, or 4.5 mm with a 0.3 mm washer). Do not over-drive once the screw bottoms. Assembly: lid cap-down, Pi underside on bosses, screws from the component side, then the lid+Pi goes onto the box."
+  },
+  "window_clearances": {
+    "opening_z": "5.3–15.1 (height 9.8 mm)",
+    "opening_x": "14.5–27.8 (width 13.3 mm)",
+    "plug_overmold_z": "6.200000000000001–14.200000000000001",
+    "clearance_opening_top_to_lid_lip_mm": 0.9,
+    "clearance_opening_top_to_lid_cap_mm": 1.9,
+    "clearance_opening_bottom_to_floor_mm": 3.3,
+    "plug_8mm_fits_in_window_height": true,
+    "note": "The 8×11 mm overmold is an assumed typical micro-USB cable, not a measured part. It is centred on the assumed 3.2 mm housing (itself not official). A fatter or off-centre overmold could need a larger window."
+  },
+  "lid_seating": {
+    "intersection_mm3": -0.0,
+    "gap_mm": 0.007,
+    "note": "A few tenths of a millimetre gap is the designed lip/wall clearance; a positive intersection would be a problem."
+  },
+  "collisions_assumed_connectors": {
+    "housing_3p2_assumed": {
+      "vs_lid_intersection_mm3": 0.0,
+      "vs_lid_gap_mm": 1.589,
+      "vs_box_intersection_mm3": 0.0,
+      "overlaps_lid": false,
+      "overlaps_box": false
+    },
+    "official_5p2_envelope_from_underside": {
+      "vs_lid_intersection_mm3": 0.0,
+      "vs_lid_gap_mm": 0.043,
+      "vs_box_intersection_mm3": 0.0,
+      "overlaps_lid": false,
+      "overlaps_box": false
+    },
+    "straight_plug_18x12x8": {
+      "vs_lid_intersection_mm3": 0.0,
+      "vs_lid_gap_mm": 0.508,
+      "vs_box_intersection_mm3": 0.0,
+      "overlaps_lid": false,
+      "overlaps_box": false
+    },
+    "ra_plug_h8": {
+      "vs_lid_intersection_mm3": 0.0,
+      "vs_lid_gap_mm": 2.162,
+      "vs_box_intersection_mm3": 0.0,
+      "overlaps_lid": false,
+      "overlaps_box": false
+    },
+    "pcb": {
+      "vs_lid_intersection_mm3": 0.0,
+      "vs_lid_gap_mm": 0.05,
+      "vs_box_intersection_mm3": 0.0,
+      "overlaps_lid": false,
+      "overlaps_box": false
+    }
+  },
+  "external_clearances": {
+    "straight_18mm_vs_neighbours_mm": {
+      "Y_antennfaste": 9.9,
+      "kamera_skydd_v1": 47.4,
+      "camera_mount_22deg_v6": 50.11,
+      "bottom-plate": 6.2,
+      "top-plate": 38.7
+    },
+    "right_angle_vs_neighbours_mm": {
+      "Y_antennfaste": 8.97,
+      "kamera_skydd_v1": 47.93,
+      "camera_mount_22deg_v6": 51.14,
+      "bottom-plate": 6.2,
+      "top-plate": 38.7
+    },
+    "housing_3p2_vs_neighbours_mm": {
+      "Y_antennfaste": 18.09,
+      "kamera_skydd_v1": 46.64,
+      "camera_mount_22deg_v6": 49.88,
+      "bottom-plate": 8.6,
+      "top-plate": 41.1
+    },
+    "official_5p2_envelope_vs_neighbours_mm": {
+      "Y_antennfaste": 12.22,
+      "kamera_skydd_v1": 17.42,
+      "camera_mount_22deg_v6": 19.54,
+      "bottom-plate": 7.8,
+      "top-plate": 40.3
+    },
+    "note": "Connectors now point toward the box roof (the carbon-plate side). Gaps are surface distances to those parts, not a substitute for a test fit with a real cable."
+  },
+  "remaining_real_issues": [],
+  "electrical_warning": "Do not power the Pi from the bench USB PWR IN and from the flight-controller 5 V at the same time without isolation — 5 V backfeed risk. No electrical work was done in this turn.",
+  "validation": {
+    "box_watertight": true,
+    "lid_seated_watertight": true,
+    "lid_print_watertight": true,
+    "box_bodies": 1,
+    "lid_bodies": 1,
+    "box_volume_mm3": 14357.3,
+    "lid_volume_mm3": 7356.3,
+    "plusY_window_open_frac": 1.0,
+    "lid_cap_still_solid_at_window_frac_open": 0.625,
+    "minusY_wall_still_solid_frac_open": 0.125,
+    "wall_above_window_still_solid_frac_open": 0.0,
+    "wall_below_window_still_solid_frac_open": 0.0,
+    "lid_cap_closed_over_old_insert_brep": true,
+    "lid_pilot_open_at_boss_tip_brep": true,
+    "lid_surface_probe_note": "A surface KDTree distance at the cap centre is ~0.5 mm because that point is mid-thickness of the remaining 1.2 mm cap, not because the cap is open. Trust the B-rep inside/outside checks.",
+    "originals_not_overwritten_sha256": {
+      "ny_pi_lada.stl": "5a1f31e0abede62fd1fb5650a2e27f0fc082cfbcc0074128f86aa72b4c3103b8",
+      "ny_pi_lada.FCStd": "db9c9917aad9929236d96c85a00ced7204b43993921ae0e66a275d4adfd7b949",
+      "ny_pi_lock.stl": "8b9f4db7d15480c7eb06e3337d802f82d147a664679696ce9c7df4c4b0f05644",
+      "ny_pi_lock.FCStd": "0e5c6fd1ba08e3cb4fb671a5ca5cd214fe8ae7dcb137592ed9942abe61c251ed",
+      "ny_pi_lock_seated.stl": "4060cd0a6dbb124dec0e2d9d1c7c7f3db1a1f66f2a0e91a90bf64e4083b1e5d5"
+    }
+  },
+  "artifacts": {
+    "box_step": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lada_v11.step",
+    "lid_seated_step": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lock_v11_seated.step",
+    "lid_print_step": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lock_v11_PRINT.step",
+    "combined_step": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_box_och_lock_v11.step",
+    "box_fcstd": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lada_v11.FCStd",
+    "lid_fcstd": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lock_v11.FCStd",
+    "combined_fcstd": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_box_och_lock_v11.FCStd",
+    "box_print_stl": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lada_v11_PWR_IN_PRINT.stl",
+    "lid_seated_stl": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lock_v11_seated.stl",
+    "lid_print_stl": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lock_v11_PRINT.stl",
+    "html": "/workspace/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v11.html",
+    "glb": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v11.glb",
+    "section_pcb_hole": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_pi_usb_v11_snitt_pcb_boss_uttag.png",
+    "section_boss_screw": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_pi_usb_v11_snitt_boss_pilot_skruv.png",
+    "iso_closeup": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_pi_usb_v11_iso_uttag_narbild.png",
+    "iso_full": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_pi_usb_v11_iso_hel.png",
+    "iso_boss": "/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_pi_usb_v11_iso_boss_pilot.png",
+    "cad_script": "/workspace/so1v6-assembly/pi-usb-access/v11/build_pi_usb_v11_cad.py",
+    "viewer_script": "/workspace/so1v6-assembly/pi-usb-access/v11/build_pi_usb_v11_viewer.py",
+    "cad_params": "/workspace/so1v6-assembly/pi-usb-access/v11/pi_usb_v11_cad_params.json",
+    "report": "/workspace/so1v6-assembly/pi-usb-access/v11/pi_usb_v11_report.json"
+  },
+  "parts_unchanged": [
+    "/workspace/ny pi låda.stl",
+    "/workspace/ny pi låda.FCStd",
+    "/workspace/ny pi lock.stl",
+    "/workspace/ny pi lock.FCStd",
+    "/workspace/pi-lid/ny pi lock_seated.stl",
+    "/workspace/SO1V6_3D_tattu_2200_kapa_v6.html",
+    "/workspace/so1v6-assembly/pi-usb-access/v8",
+    "/workspace/so1v6-assembly/pi-usb-access/v9",
+    "/workspace/so1v6-assembly/pi-usb-access/v10"
+  ]
+}

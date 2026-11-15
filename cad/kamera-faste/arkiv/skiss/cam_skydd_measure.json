@@ -1,0 +1,82 @@
+{
+ "tight_43": {
+  "bounds": [
+   [
+    -19.01,
+    32.0,
+    42.52
+   ],
+   [
+    25.36,
+    75.0,
+    69.75
+   ]
+  ],
+  "near": {
+   "bottom-plate": 7.32,
+   "middle-plate": 5.71,
+   "brace-plate": 17.26,
+   "armA@45": 1.42,
+   "armD@135": 13.53,
+   "standoff3_22mm": 7.87,
+   "standoff6_22mm": 18.5,
+   "standoff7_22mm": 9.71,
+   "standoff8_22mm": 17.53,
+   "user_pi_box_ny_pi_lada": 9.98
+  }
+ },
+ "hood_45": {
+  "bounds": [
+   [
+    -19.93,
+    31.0,
+    41.22
+   ],
+   [
+    26.66,
+    76.0,
+    70.13
+   ]
+  ],
+  "near": {
+   "bottom-plate": 6.32,
+   "middle-plate": 5.35,
+   "brace-plate": 16.31,
+   "armA@45": 0.14,
+   "armD@135": 12.96,
+   "standoff3_22mm": 7.6,
+   "standoff6_22mm": 18.35,
+   "standoff7_22mm": 9.42,
+   "standoff8_22mm": 17.34,
+   "user_pi_box_ny_pi_lada": 8.98
+  }
+ },
+ "camera_body_bounds": [
+  [
+   -16.69,
+   34.5,
+   35.9
+  ],
+  [
+   19.14,
+   72.5,
+   68.82
+  ]
+ ],
+ "camera_body_near": {
+  "bottom-plate": 9.83,
+  "middle-plate": 6.32,
+  "top-plate": 29.26,
+  "brace-plate": 19.7,
+  "armA@45": 4.8,
+  "armD@135": 14.58,
+  "standoff3_22mm": 8.87,
+  "standoff6_22mm": 19.04,
+  "standoff7_22mm": 10.92,
+  "standoff8_22mm": 18.28,
+  "camera_mount_22deg_v6": 0.0,
+  "user_pi_box_ny_pi_lada": 12.48
+ },
+ "armA@45_xmin_abs_in_y25_80": 15.51,
+ "armD@135_xmin_abs_in_y25_80": 15.51
+}

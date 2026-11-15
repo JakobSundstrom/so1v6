@@ -1,0 +1,37 @@
+{
+ "volume_cm3": 5.68,
+ "mass_100pct_g": 7.2,
+ "com_y": 114.0,
+ "cg_before": [
+  8.22,
+  55.3
+ ],
+ "cg_after": [
+  9.21,
+  56.0
+ ],
+ "hook": {
+  "t_mm": 1.6,
+  "width_mm": 8.0,
+  "free_length_mm": 18.7,
+  "deflection_mm": 0.8,
+  "strain_pct": 0.55,
+  "force_per_arm_N": 2.1
+ },
+ "print_overhang_mm2": 326,
+ "collisions_mm3": {
+  "GPS_mast_rear_v4": 0.0,
+  "M9N-5883 (modul)": "n/a (ej solid)",
+  "M2-distanser": 0.0
+ },
+ "min_gap_mm": {
+  "GPS_mast_rear_v4": 0.1,
+  "M9N-5883 (modul)": 1.3,
+  "M2-distanser": 4.47
+ },
+ "module_vs_mast_mm3": "n/a",
+ "module_mast_gap": 0.65,
+ "module_watertight": false,
+ "prop_tip_clearance_mm": 9.7,
+ "roof_gap_over_module": 1.88
+}

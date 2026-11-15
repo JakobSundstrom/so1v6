@@ -1,0 +1,38 @@
+Kamerafäste 22° v4 – SO1V6 – BAK/MITT (X-staget), hål 30,5×30,5 – STÖDFRI UTSKRIFT (PETG)
+=========================================================================================
+Skillnad mot v3: fästhålen mot drönaren flyttade från främre kamerafackets 29,2×25 till stackens
+yttre 30,5×30,5-hål (samma hål som armarna sitter i, centrerade på ramens mitt). Tunna änden 8 → 9 mm
+(M3-hålen ligger nu på y=±15,25, nästan rakt över kamerans M2,5-hål på y=±15 → behövde mer höjd för ≥2 mm gods).
+
+Koordinater (STL): toppytan z=0 mot bottenplattans undersida, fästet hänger ned i −Z. Hålmönster centrerat i origo.
+Kameraplanet lutar 22° runt Y (högt vid −X, tunt vid +X).
+
+UTSKRIFT – inga supports
+- TOPPYTAN (plana sidan med fyra M3-hål) NED mot byggplattan. Supports AV.
+- Inga nedåtvända ytor under 45° (uppmätt min 45,0° = M3-fickornas borrspetsar). Alla väggar/celler lodräta,
+  öppna uppåt mot kameraytan. M2,5-fickorna öppnar uppåt på 22°-ytan.
+- 0,2 mm lager, 3–4 perimetrar, 25–40 % infill. Brim valfritt.
+
+Mått (uppmätta på STL)
+- Bbox 40.0 × 40.0 × 25.16 mm. Tunn ände (+X) 9.0 mm, hög ände (−X) 25.16 mm.
+- Fästhål: 4 st på 30.500 × 30.500 mm C–C (±15.25, ±15.25)
+- Kamerahål: 30.0 × 30.0 mm C–C, förskjutna 1 mm mot −X
+- Lättning: 4 lodräta celler (ribbor 2 mm vid x=0, y=0, x=±15.25), slutar 1,2 mm under toppytan (hel anliggningsyta)
+- Minsta gods: runt/bakom M2,5-fickor ≈2,0 mm, runt M3-fickor inkl. kon ≈2,0 mm, ytterväggar ≥2,1 mm
+- Volym 14.26 cm³ → ca 18 g vid 100 % (PETG 1,27); i praktiken ~15–17 g
+
+Värmgängade insatser
+- M3×4×5: ficka Ø5.20 × 4.0 från TOPPYTAN + 90° spets till 6.6 mm. Pressas in från toppsidan, plan med ytan.
+- M2.5×4×3.5: ficka Ø3.70 × 4.0 från KAMERAYTAN, vinkelrät, plan botten. (M2.5×5×3.5 passar inte utan djupare ficka.)
+
+Skruv
+- Vid 30,5-hålen sitter bottenplatta (2,5 mm) + arm (6 mm) = 8,5 mm kolfiber. Skruva M3×12 ovanifrån genom arm +
+  bottenplatta ned i insatsen (≈3,5 mm ingrepp). Ersätter armskruvarna på de fyra yttre hålen – fästet klämmer alltså
+  även armarna. Kontrollera att originalmuttrarna/stackskruvarna inte behövs där, annars M3×14 om det finns en extra bricka.
+- Kamera (IMX477, kort ~1,6 mm): M2.5×5 (max ×6 med distans).
+
+Montering / krock
+- Fästet upptar hela utrymmet under stackens mitt: Pi-brickan (tray 75×35 på 20×20) får INTE plats samtidigt
+  (skulle överlappa ~2 700 mm³). Pi:n måste flyttas om båda ska vara med.
+
+Filer: camera_mount_22deg_v4.stl, _iso.png, _build.py; web-viewer/camera_mount_22deg_v4.glb + _viewer.html

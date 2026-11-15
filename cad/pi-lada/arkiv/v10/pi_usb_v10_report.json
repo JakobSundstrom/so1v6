@@ -1,0 +1,236 @@
+{
+  "version": "v10",
+  "user_instruction": "du behöver inte göra en lucka i locket, bara lådan",
+  "orientation": "B unchanged from v9 (180° in-plane from v8). USB on local +Y / front. PCB face and mount were not changed.",
+  "sd_face": "Unchanged assumption, not re-authorized this turn: component/USB face toward the lid (boss plane z=13), microSD on the opposite PCB face toward the cavity. User previously had the board lying against the lid; this mount was kept.",
+  "official": {
+    "drawing": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf",
+    "board_mm": [
+      65.0,
+      30.0
+    ],
+    "holes_cc_mm": [
+      58.0,
+      23.0
+    ],
+    "port_centres_from_SD_mm": {
+      "mini_HDMI": 12.4,
+      "USB_OTG": 41.4,
+      "PWR_IN": 54.0
+    },
+    "max_z_height_mm": 5.2,
+    "note": "Official 2D drawing gives X/Y only. Official brief gives 5.2 mm maximum z-height for the whole board; it does not split USB shell vs PCB vs SD-side height. USB shell height is therefore not treated as a measured fact."
+  },
+  "mount_and_z_uncertainty": {
+    "designed_boss_tips_z": 13.0,
+    "designed_cap_underside_z": 17.0,
+    "designed_cavity_above_bosses_mm": 4.0,
+    "designed_lip": "z=16–17, +Y y=18.405–19.805, 1.4 mm wide (make_lid.py / Nov 7)",
+    "pcb_thickness_mm": 1.2,
+    "pcb_thickness_source": "prior enclosure notes; not on the official 2D drawing",
+    "assumed_component_face_z": 13.0,
+    "assumption": "Component face against boss tips at z=13, USB growing toward the lid. This is the v8/v9 mounting, kept unchanged. It is an assumption: official docs do not state the USB height above the mounting face, and this board was not re-measured this turn.",
+    "do_not_treat_as_fact": [
+      "v8/v9 conservative 7.7×5.6 mm shell (z=13–18.6)",
+      "4.0 mm = cavity boss-to-cap used as a “fits under the lid” shell (only true if all USB height lives in that 4 mm)",
+      "5.2 mm official max applied entirely on the lid side (would already enter the cap by 1.2 mm from the cavity)"
+    ]
+  },
+  "cut": {
+    "x0": -25.8,
+    "x1": -14.2,
+    "z0": 10.0,
+    "z1": 17.15,
+    "y0": 14.8,
+    "y1": 24.0,
+    "r": 1.4,
+    "boss_keepout_r": 3.8
+  },
+  "cut_vs_v9": "Same XY and boss keep-out as v9 (correct B wall). z1 lowered to 17.15 (box top only; lid not in the boolean). z0 lowered 12→10 to give a taller window under the uncut lintel/lip.",
+  "lid": "Original Nov 7 seated lid, not cut, not rewritten. User already has the print lid. No new lid STL.",
+  "collisions_vs_original_lid": {
+    "housing_4p0_cavity": {
+      "intersection_volume_mm3": 0.0,
+      "overlaps_original_lid": false,
+      "note": "On-board shell z=13–17 (designed boss-to-cap cavity). No intersection with the original lid; flush with the cap underside. Height is derived from the lid design, not an official USB measurement."
+    },
+    "housing_5p2_official_max_as_lid_side": {
+      "intersection_volume_mm3": 18.48,
+      "overlaps_original_lid": true,
+      "bounds_local_mm": [
+        [
+          -25.35,
+          14.2,
+          17.0
+        ],
+        [
+          -17.65,
+          16.2,
+          18.2
+        ]
+      ],
+      "note": "If the official 5.2 mm total board envelope is placed entirely on the lid side of the mounting face, the shell already enters the cap by 1.2 mm. This is a bounding case, not a measured USB height."
+    },
+    "housing_5p6_v8_conservative": {
+      "intersection_volume_mm3": 24.64,
+      "overlaps_original_lid": true,
+      "bounds_local_mm": [
+        [
+          -25.35,
+          14.2,
+          17.0
+        ],
+        [
+          -17.65,
+          16.2,
+          18.6
+        ]
+      ],
+      "note": "v8/v9 conservative typical shell. Not official. Enters the cap by 1.6 mm."
+    },
+    "neck_aligned_4p0": {
+      "intersection_volume_mm3": 10.78,
+      "overlaps_original_lid": true,
+      "bounds_local_mm": [
+        [
+          -25.35,
+          18.405,
+          16.0
+        ],
+        [
+          -17.65,
+          19.805,
+          17.0
+        ]
+      ],
+      "note": "7.7×1.4×1.0 mm = the entire +Y lip in the shell width. A 4 mm neck aligned to z=13–17 hits the uncut lip by 1.0 mm (z=16–17). This is the controlling, designed obstruction for an aligned plug with the lid on."
+    },
+    "neck_under_lip_z10_16": {
+      "intersection_volume_mm3": 0.0,
+      "overlaps_original_lid": false,
+      "note": "A 6 mm neck kept entirely at z=10–16 clears the lid, but it is not aligned with a z=13–17 shell."
+    },
+    "bare_tongue_1p8": {
+      "intersection_volume_mm3": 0.0,
+      "overlaps_original_lid": false,
+      "note": "A ~1.8 mm metal-blade tongue mid-4 mm shell (z≈14.1–15.9) clears the lip. That is not a normal cable plug."
+    },
+    "ra_plug_h8_mid4mm": {
+      "intersection_volume_mm3": 33.88,
+      "overlaps_original_lid": true,
+      "bounds_local_mm": [
+        [
+          -25.35,
+          15.5,
+          16.0
+        ],
+        [
+          -17.65,
+          21.5,
+          17.5
+        ]
+      ],
+      "note": "Typical 8 mm right-angle surrogate centered on a 4 mm shell intersects the lip and the lower cap at the wall."
+    },
+    "straight_18_h8_mid4mm": {
+      "intersection_volume_mm3": 216.793,
+      "overlaps_original_lid": true,
+      "bounds_local_mm": [
+        [
+          -27.5,
+          15.0,
+          16.0
+        ],
+        [
+          -15.5,
+          21.98,
+          19.0
+        ]
+      ],
+      "note": "18 mm straight 8 mm-tall overmold intersects the lip and the cap substantially."
+    }
+  },
+  "path_limits": {
+    "at_outer_wall_y": "19.98–21.98: uncut lid cap occupies z=17–19 (2 mm lintel). Box-only window top is z=17.",
+    "at_lip_y": "18.405–19.805: uncut lid lip occupies z=16–17 (1.0 mm). Box-only window top is z=16 here.",
+    "box_window_z": "10.0–17.0 at the wall (opened downward from v9's z0=12 to offer more height).",
+    "clear_height_under_lip_mm": 6.0,
+    "clear_height_under_cap_at_wall_mm": 7.0,
+    "note": "A plug that is aligned with a component-face-at-z=13 receptacle must occupy z around 13 plus the shell height. If that shell reaches z=17 (4 mm), the neck hits the lip (z=16–17) by 1.0 mm and is flush with the cap lintel. A typical 8 mm overmold centered on the port also hits the cap/lip. This cannot be removed without cutting the lid, which was not authorized."
+  },
+  "obstruction_summary": "YES — the original lid obstructs the upper part of an aligned PWR IN plug path. At the wall, the uncut cap is a 2 mm lintel (z=17–19), so the box window cannot be taller than z=10–17 (7.0 mm) there. Just inboard, the uncut lip drops the clear top to z=16, leaving 6.0 mm (z=10–16). A neck aligned to a 4.0 mm shell at z=13–17 overlaps that lip by 1.0 mm (z=16–17). A typical 8 mm overmold / right-angle body also intersects the cap and/or lip. A bare ~1.8 mm metal tongue mid-shell may clear; that is not a normal cable plug. This limitation is left in place: the lid was not recut and the Pi was not flipped.",
+  "external_clearances": {
+    "straight_18mm_vs_neighbours_mm": {
+      "Y_antennfaste": 10.72,
+      "kamera_skydd_v1": 47.55,
+      "camera_mount_22deg_v6": 49.51,
+      "bottom-plate": 11.0,
+      "top-plate": 43.5
+    },
+    "right_angle_vs_neighbours_mm": {
+      "Y_antennfaste": 11.27,
+      "kamera_skydd_v1": 48.21,
+      "camera_mount_22deg_v6": 50.04,
+      "bottom-plate": 11.0,
+      "top-plate": 43.5
+    },
+    "note": "These are distances to camera/antenna/plate, not the lid. The lid collision above is the controlling constraint with the lid on."
+  },
+  "port_mapping": {
+    "local_mm": {
+      "PWR_IN": [
+        -21.5,
+        15.0,
+        "z uncertain; component face assumed 13"
+      ]
+    },
+    "assembly_mm": {
+      "PWR_IN": [
+        -21.5,
+        -15.0,
+        "Z = 65.5 − z_local"
+      ]
+    }
+  },
+  "csi_ffc": "Existing rear lucka at local −Y, x≈−33 preserved. No new hole. CSI still at local −X after the v9 rotation.",
+  "parts_changed": [
+    "ny pi låda (box) only. Opening on +Y wall, orientation B."
+  ],
+  "parts_unchanged": [
+    "/workspace/pi-lid/ny pi lock_seated.stl",
+    "/workspace/ny pi lock.stl",
+    "/workspace/ny pi låda.stl",
+    "/workspace/ny pi låda.FCStd",
+    "/workspace/ny pi lock.FCStd",
+    "/workspace/SO1V6_3D_tattu_2200_kapa_v6.html",
+    "/workspace/so1v6-assembly/pi-usb-access/v9"
+  ],
+  "artifacts": {
+    "box_print": "/workspace/so1v6-assembly/pi-usb-access/v10/SO1V6_ny_pi_lada_v10_PWR_IN_PRINT.stl",
+    "assembled_preview_orig_lid": "/workspace/so1v6-assembly/pi-usb-access/v10/SO1V6_ny_pi_lada_v10_origlock_monterad.stl",
+    "lid_to_use_already_owned": "/workspace/ny pi lock.stl",
+    "lid_seated_original": "/workspace/pi-lid/ny pi lock_seated.stl",
+    "html": "/workspace/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v10.html",
+    "glb": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v10.glb",
+    "iso_opening": "/workspace/so1v6-assembly/pi-usb-access/v10/SO1V6_pi_usb_v10_iso_origlock_oppagning.png",
+    "iso_full": "/workspace/so1v6-assembly/pi-usb-access/v10/SO1V6_pi_usb_v10_iso_hel_origlock.png",
+    "section": "/workspace/so1v6-assembly/pi-usb-access/v10/SO1V6_pi_usb_v10_snitt_lock_kollision.png",
+    "script": "/workspace/so1v6-assembly/pi-usb-access/v10/build_pi_usb_v10.py",
+    "report": "/workspace/so1v6-assembly/pi-usb-access/v10/pi_usb_v10_report.json"
+  },
+  "validation": {
+    "box_watertight": true,
+    "box_volume_mm3": 14548.8,
+    "box_volume_delta_mm3": -159.6,
+    "box_bodies": 1,
+    "lid_touched": false,
+    "lid_watertight_original": true,
+    "ear_vertex_count_unchanged": true,
+    "plusY_box_open": true,
+    "original_lid_cap_still_solid_at_opening": true,
+    "v8_minusY_hole_absent": true,
+    "v8_locus_note": "The 0.20 open-fraction on a first probe was a z-range artifact (same as v9). The v10 box is cut from the Nov 7 original; the −Y wall is uncut.",
+    "lid_sha256_prefix": "4060cd0a6dbb124d"
+  },
+  "intersection_method": "manifold3d OpType.Intersect of each surrogate with the unmodified Nov 7 seated lid mesh."
+}

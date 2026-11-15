@@ -1,0 +1,131 @@
+{
+ "version": "v6_tattu2200",
+ "parent_not_overwritten": "kapa_v5",
+ "params": {
+  "version": "v6_tattu2200",
+  "parent": "kapa_v5",
+  "ZP": 100.0,
+  "T": 1.6,
+  "YN": -75.0,
+  "YR_profile": -24.0,
+  "Y_CUT": -41.0,
+  "CLEAR_Y": 2.0,
+  "BATT_FRONT_Y": -39.0,
+  "HMAX": 43.0,
+  "WMAX": 19.5,
+  "RF_outer": 4.0,
+  "RF_inner": 2.4,
+  "front_screws": [
+   [
+    -14.6,
+    -52.88
+   ],
+   [
+    14.6,
+    -52.88
+   ]
+  ],
+  "rear_pockets_omitted": "M3x6 at (±14.6,-27.88) lie under Tattu2200 envelope",
+  "wall_mm": {
+   "min": 1.49,
+   "p5": 1.58,
+   "med": 1.6,
+   "max": 1.66
+  },
+  "loft_yi0": -73.75,
+  "h_at_cut": 39.65,
+  "w_at_cut": 19.5
+ },
+ "volume_cm3": 8.97,
+ "mass_100pct_g": 11.4,
+ "mass_4walls_40pct_g": 10.8,
+ "com": [
+  -0.0,
+  -56.62,
+  116.11
+ ],
+ "com_y": -56.6,
+ "cg_no_ballast": [
+  8.44,
+  55.5
+ ],
+ "ballast_cavity_cm3": 0.84,
+ "lead_g": 8.6,
+ "cg_with_lead": [
+  7.68,
+  55.0
+ ],
+ "overhang_mm2": {
+  "baksida ned (nosen uppåt)": 1829,
+  "som monterad (öppen botten ned)": 815,
+  "framsida ned": 1758,
+  "på sidan": 1752
+ },
+ "print_orientation": "som monterad (öppen botten ned)",
+ "print_size": [
+  39.0,
+  34.0,
+  39.6
+ ],
+ "print_stl": "/workspace/so1v6-assembly/kapa/SO1V6_kapa_v6_tattu2200_PRINT.stl",
+ "mounted_stl": "/workspace/so1v6-assembly/kapa/SO1V6_kapa_v6_tattu2200_monterad.stl",
+ "step_fcstd": "not exported: no B-rep/OpenCascade/FreeCAD/cascadio in this environment; source is the loft script kapa/build_v6_tattu2200.py plus STL",
+ "fasteners": {
+  "preserved": [
+   "2× M3x8 fram på boss (±14.6, -52.88), genomgående Ø3.3 / försänkning Ø6.4 från z=102.5"
+  ],
+  "omitted_reason": "2× M3x6 bak (±14.6, -27.88) ligger under Tattu2200 (Y=-27.88 inne i Y[-39,69], X=±14.6 inne i ±17). Kåpan kan inte låsa i de hålen med packen på plats. Ramhål och distanser är oförändrade."
+ },
+ "clearance": {
+  "battery_min_gap_mm": 2.0,
+  "battery_y_gap_mm": 2.0,
+  "design_clearance_mm": 2.0,
+  "collisions_mm3": {
+   "top-plate": 0.0,
+   "cam-plate-1(+X)": 0.0,
+   "cam-plate-2(-X)": 0.0,
+   "standoff2_30mm": 0.0,
+   "standoff5_30mm": 0.0,
+   "ELRS_front_clip_v10": 0.0,
+   "Battery_Tattu_RLine_V5_2200_6S": 0.0,
+   "M3x8 fram, på boss (-14.6,-52.88)": 0.0,
+   "M3x8 fram, på boss (+14.6,-52.88)": 0.0
+  },
+  "min_gap_mm": {
+   "top-plate": 0.005,
+   "cam-plate-1(+X)": 0.619,
+   "cam-plate-2(-X)": 0.619,
+   "standoff2_30mm": 2.0,
+   "standoff5_30mm": 2.0,
+   "ELRS_front_clip_v10": 2.0,
+   "Battery_Tattu_RLine_V5_2200_6S": 2.0,
+   "M3x8 fram, på boss (-14.6,-52.88)": 0.001,
+   "M3x8 fram, på boss (+14.6,-52.88)": 0.002
+  },
+  "prop_tip_clearance_mm": 11.5
+ },
+ "watertight": true,
+ "wall_mm": {
+  "min": 1.49,
+  "p5": 1.58,
+  "med": 1.6,
+  "max": 1.66
+ },
+ "extents_mm": [
+  39.0,
+  34.0,
+  39.65
+ ],
+ "bounds": [
+  [
+   -19.5,
+   -75.0,
+   100.0
+  ],
+  [
+   19.5,
+   -41.0,
+   139.646
+  ]
+ ]
+}

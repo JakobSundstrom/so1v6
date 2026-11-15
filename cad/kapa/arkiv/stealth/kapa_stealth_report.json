@@ -1,0 +1,59 @@
+{
+ "volume_cm3": 11.42,
+ "mass_100pct_g": 14.5,
+ "mass_4walls_40pct_g": 13.9,
+ "com_y": -44.5,
+ "cg_no_ballast": [
+  8.41,
+  55.4
+ ],
+ "ballast_cavity_cm3": 0.84,
+ "lead_g": 8.6,
+ "cg_with_lead": [
+  7.64,
+  55.0
+ ],
+ "overhang_mm2": {
+  "baksida ned (nosen uppåt)": 1907,
+  "som monterad (öppen botten ned)": 498,
+  "framsida ned": 2346,
+  "på sidan": 2378
+ },
+ "print_orientation": "som monterad (öppen botten ned)",
+ "print_size": [
+  39.0,
+  50.0,
+  43.0
+ ],
+ "collisions_mm3": {
+  "top-plate": 0.0,
+  "cam-plate-1(+X)": 0.0,
+  "cam-plate-2(-X)": 0.0,
+  "standoff1_30mm": 0.0,
+  "standoff2_30mm": 0.0,
+  "standoff4_30mm": 0.0,
+  "standoff5_30mm": 0.0,
+  "Battery_CNHL_6S_1500": 0.0,
+  "ELRS_front_clip_v10": 0.0,
+  "M3-skruvhuvud (-14.6,-52.88)": 0.0,
+  "M3-skruvhuvud (-14.6,-27.88)": 0.0,
+  "M3-skruvhuvud (+14.6,-52.88)": 0.0,
+  "M3-skruvhuvud (+14.6,-27.88)": 0.0
+ },
+ "min_gap_mm": {
+  "top-plate": 0.0,
+  "cam-plate-1(+X)": 0.03,
+  "cam-plate-2(-X)": 0.04,
+  "standoff1_30mm": 2.0,
+  "standoff2_30mm": 2.0,
+  "standoff4_30mm": 2.0,
+  "standoff5_30mm": 2.0,
+  "Battery_CNHL_6S_1500": 0.5,
+  "ELRS_front_clip_v10": 2.0,
+  "M3-skruvhuvud (-14.6,-52.88)": 0.0,
+  "M3-skruvhuvud (-14.6,-27.88)": 0.0,
+  "M3-skruvhuvud (+14.6,-52.88)": 0.0,
+  "M3-skruvhuvud (+14.6,-27.88)": 0.0
+ },
+ "prop_tip_clearance_mm": 11.4
+}

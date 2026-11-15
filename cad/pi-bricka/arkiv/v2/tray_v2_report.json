@@ -1,0 +1,81 @@
+{
+ "deltas_mm": {
+  "per_side_x": 2.5,
+  "per_side_y": 2.5,
+  "height": 2.5
+ },
+ "before": {
+  "outer_mm": [
+   75,
+   35,
+   12.5
+  ],
+  "inner_approx_mm": [
+   72,
+   32,
+   10.0
+  ],
+  "floor": 2.5,
+  "wall": 1.5
+ },
+ "after": {
+  "outer_mm": [
+   80,
+   40,
+   15.0
+  ],
+  "inner_approx_mm": [
+   77,
+   37,
+   12.5
+  ],
+  "floor": 2.5,
+  "wall": 1.5
+ },
+ "screw_mounts": {
+  "pattern": "20x20 M3 \u00d83.0",
+  "print_xy_unchanged": [
+   [
+    -9.82,
+    -9.977
+   ],
+   [
+    -9.82,
+    10.023
+   ],
+   [
+    10.18,
+    -9.977
+   ],
+   [
+    10.18,
+    10.023
+   ]
+  ],
+  "world_xy_after_mount": [
+   [
+    9.825,
+    -9.957
+   ],
+   [
+    9.825,
+    10.043
+   ],
+   [
+    -10.175,
+    -9.957
+   ],
+   [
+    -10.175,
+    10.043
+   ]
+  ],
+  "cc_mm": 20.0,
+  "note": "Samma XY som v1; C\u2013C 20.0 mm. \u00d82.7-h\u00e5len i \u00e4ndarna ocks\u00e5 or\u00f6rda."
+ },
+ "files": {
+  "print_stl": "/workspace/so1v6-assembly/tray_80x40_v2_PRINT.stl",
+  "downloads": "/home/box/Downloads/tray_80x40_v2_PRINT.stl",
+  "viewer": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_montage_tray_v2.html"
+ }
+}

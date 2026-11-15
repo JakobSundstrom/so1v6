@@ -1,0 +1,445 @@
+{
+  "version": "v11_koncept",
+  "label": "KONCEPT 3D / provpassning — inte utskriftsvaliderad, inte flygklar. v11 rättar avskuren främre motborrning i v10. Skruvhuvuden antagna, inte uppmätta. Nosbarlast utelämnad.",
+  "html": "/workspace/SO1V6_3D_kapa_batterihallare_v11.html",
+  "glb": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_kapa_batterihallare_v11.glb",
+  "concept_stl": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_concept.stl",
+  "concept_stl_assembly": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_concept.stl",
+  "provpassning_stl_z0": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_KONCEPT_provpassning.stl",
+  "provpassning_stl_deliver": "/workspace/SO1V6_kapa_batterihallare_v11_KONCEPT_provpassning.stl",
+  "optional_ballast_stl": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v9_nosbarlast_OPTIONAL_inte_i_v11.stl",
+  "renders": {
+    "iso_med_batteri": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_iso_med_batteri.png",
+    "iso_utan_batteri": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_iso_utan_batteri.png",
+    "closeup_fram": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_closeup_fram.png",
+    "closeup_bak": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_closeup_bak.png",
+    "closeup_bak_sida": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_closeup_bak_sida.png",
+    "snitt_z103_v10_vs_v11": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_snitt_z103_fram_v10_vs_v11.png",
+    "snitt_x146_v10_vs_v11": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_snitt_x146_fram_v10_vs_v11.png",
+    "snitt_z103_plusX": "/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_snitt_z103_fram_plusX.png"
+  },
+  "geometric_centre": {
+    "used": "motorcentrum / origo X=Y=0 (fyra motorer i (±91,92, ±77,14), centroid exakt 0,0)",
+    "not_used": "masscentrum (okänd massfördelning) och toppplattans bounding-box (Y-centrum ≈ +4,8 mm på grund av bakre GPS-utbyggnad)",
+    "battery_previous_centre": [
+      0.0,
+      15.0,
+      125.0
+    ],
+    "battery_new_centre": [
+      0.0,
+      0.0,
+      130.5
+    ],
+    "shift_mm": {
+      "Y": -15.0,
+      "Z": 5.5
+    },
+    "pack_envelope_bounds": [
+      [
+        -17.0,
+        -54.0,
+        105.5
+      ],
+      [
+        17.0,
+        54.0,
+        155.5
+      ]
+    ]
+  },
+  "beams": {
+    "count": 3,
+    "y_centres": [
+      -40.0,
+      0.0,
+      40.0
+    ],
+    "width_Y_mm": 8.0,
+    "thickness_Z_mm": 2.0,
+    "z_underside": 103.5,
+    "z_top_bed": 105.5,
+    "edge_radius_mm": 0.8,
+    "coplanar": true,
+    "one_piece_with_walls": true,
+    "no_full_floor": true,
+    "spacing_note": "jämnt 40 mm mellan centrum; 14 mm från packkant Y=±54 till ytterbalkens centrum; undviker skruvrader Y=±27,88 och ±52,88"
+  },
+  "front_canopy": {
+    "y_cut": -56.0,
+    "gap_ahead_of_pack_mm": 2.0,
+    "outer_at_cut": 40.0,
+    "inner_at_cut": 36.8,
+    "roof_z": 128.0,
+    "nose_R": 4.0,
+    "nose_zmax": 116.37776184082031
+  },
+  "rear_brace": {
+    "y": [
+      55.5,
+      60.5
+    ],
+    "section": "5×5 mm, z=123–128, R≈1,5",
+    "gap_behind_pack_mm": 1.5,
+    "gps_anchors_unmoved": [
+      [
+        -11.0,
+        80.75
+      ],
+      [
+        11.0,
+        80.75
+      ]
+    ],
+    "bridge": "sidoväggar och skenor till GPS-öronen, inte en lång tunn hävarm"
+  },
+  "front_M3": {
+    "positions": [
+      [
+        -14.6,
+        -52.88
+      ],
+      [
+        14.6,
+        -52.88
+      ]
+    ],
+    "positions_unchanged": true,
+    "hole_bore_mm": 3.3,
+    "hole_bore_unchanged": true,
+    "v9_pad_z": [
+      100.0,
+      101.5
+    ],
+    "v9_pad_thickness_mm": 1.5,
+    "v10_pad_z": [
+      100.0,
+      104.5
+    ],
+    "v10_pad_thickness_mm": 4.5,
+    "counterbore_d_mm": 7.0,
+    "counterbore_depth_mm": 3.0,
+    "seat_under_head_mm": 1.5,
+    "assumed_head_on_seat_z": 101.5,
+    "assumed_head_top_z": 104.5,
+    "gap_to_bed_mm": 1.0,
+    "bed_raised": false,
+    "access": "packen täcker skruvarna; skruva ur med packen lyft uppåt. Motborrningen nås under packen.",
+    "head_not_measured": true
+  },
+  "rear_M3": {
+    "positions": [
+      [
+        -11.0,
+        80.75
+      ],
+      [
+        11.0,
+        80.75
+      ]
+    ],
+    "positions_unchanged": true,
+    "hole_bore_mm": 3.3,
+    "hole_bore_unchanged": true,
+    "v9_ear_z": [
+      105.0,
+      108.0
+    ],
+    "v9_ear_thickness_mm": 3.0,
+    "v9_load_path": "tunn länk/knoge (~0,5–1,8 mm) mot väggen; öra slutade vid x≈16,7 medan väggen är 18–20",
+    "v10_ear_z": [
+      105.0,
+      110.0
+    ],
+    "v10_ear_thickness_mm": 5.0,
+    "boss_nominal_d_mm": 11.0,
+    "boss_clipped_x": [
+      6.6,
+      15.45
+    ],
+    "bearing_on_gps_base": "z=105, |x|≤15,45, Y=74,2–86,5 (innanför basens ovansida; inte på fasen/hängande)",
+    "bearing_on_carbon_plate": "gusset z=100–110, |x|=16,15–20, Y=74,2–84,7 (plattans bakkant Y=84,9)",
+    "load_path": "solid från hål/boss in till yttervägg och ner på plattan; kontinuerlig vid z=107,5 från hålkant till x≈19,95",
+    "slots_preserved": true,
+    "stem_clear": true,
+    "mast_intersection_mm3": 0.0,
+    "gps_mast_plate_frame_unmodified": true
+  },
+  "head_clearance": {
+    "modeled_in_assembly": false,
+    "assumed_diameter_mm": 6.4,
+    "assumed_height_mm": 3.0,
+    "assumed_gap_under_beams_mm": 0.5,
+    "beam_underside_z": 103.5,
+    "bed_z": 105.5,
+    "front_heads_on_pads_top_z": 104.5,
+    "front_heads_gap_to_bed_mm": 1.0,
+    "mid_heads_on_plate_top_z": 103.0,
+    "mid_heads_gap_to_beam_underside_mm": 0.5,
+    "wall_relief_mm": 0.8,
+    "wall_relief_note": "lokalt urtag under bädden vid Y=−52,88 och ±27,88 ger ca 1,0 mm sidospel mot Ø6,4 (kvarvarande väggtjocklek 1,2 mm). Typiskt M3-huvud är Ø5,5–5,7."
+  },
+  "holder": {
+    "bounds": [
+      [
+        -20.0,
+        -75.0,
+        100.0
+      ],
+      [
+        20.0,
+        86.5,
+        128.0
+      ]
+    ],
+    "volume_mm3": 22475.6,
+    "watertight": true,
+    "n_bodies": 1,
+    "bodies_note": "en kropp: hållaren. Ärvd v9-nosbarlast (943,1 mm³) är utelämnad från hållar-STL, valfritt separat.",
+    "v9_main_volume_mm3": 20889.4,
+    "v9_ballast_volume_mm3": 943.1,
+    "volume_delta_vs_v9_main_mm3": 1586.2,
+    "added_mass_petg_1_27_g": 2.01,
+    "density_note": "tilläggsvikt beräknad från volymskillnad mot v9-huvudkroppen, PETG 1,27 g/cm³, 100 % fyllnad som övre gräns",
+    "zmax": 128.0,
+    "nose_zmax": 116.37776184082031,
+    "front_M3_holes_open": true,
+    "rear_ear_holes_open": true,
+    "three_bed_beams_solid": true,
+    "rear_brace_solid": true,
+    "pack_centre_empty": true
+  },
+  "widths_mm": {
+    "front_outer_at_cut": 40.0,
+    "wall_outer": 40.0,
+    "wall_inner": 36.0,
+    "max_abs_x_overall": 20.0,
+    "flush_join": true
+  },
+  "side_clearance_mm": {
+    "vs_envelope_34": {
+      "each_side": 1.0
+    },
+    "vs_official_34_17": {
+      "each_side": 0.915
+    },
+    "strap_is_primary": true,
+    "no_interference_fit_claim": true
+  },
+  "clearances": {
+    "battery_envelope_34": {
+      "intersection_mm3": 0.0,
+      "side_gap_mm": 1.0,
+      "seating": "anliggning på de tre balkarnas ovansida z=105,5 (spel 0 på planet, inte krock)",
+      "note": "kuvert 34×108×50, geometriskt centrum X=Y=0, z=105,5–155,5. 1,0 mm per sida. Inte presspassning."
+    },
+    "battery_official_34_17": {
+      "intersection_mm3": 0.0,
+      "side_gap_mm": 0.915,
+      "note": "genstattu 34,17×106,3×48,96 vid samma centrum; 0,915 mm per sida. Ej presspassning. Spännband primär låsning."
+    },
+    "assumed_M3_heads": {
+      "modeled_in_assembly": false,
+      "assumption": "Ø6.4 × 3.0 mm (ISO 4762 cap-head envelope; button typically ~1,65 mm) + 0.5 mm spel under balkar",
+      "items": [
+        {
+          "kind": "front_pad_seated",
+          "xy": [
+            -14.6,
+            -52.88
+          ],
+          "z": [
+            101.5,
+            104.5
+          ],
+          "intersection_holder_mm3": 0.0,
+          "gap_holder_mm": 0.055,
+          "intersection_pack_mm3": 0.0,
+          "gap_pack_mm": 1.092
+        },
+        {
+          "kind": "front_pad_seated",
+          "xy": [
+            14.6,
+            -52.88
+          ],
+          "z": [
+            101.5,
+            104.5
+          ],
+          "intersection_holder_mm3": 0.0,
+          "gap_holder_mm": 0.011,
+          "intersection_pack_mm3": 0.0,
+          "gap_pack_mm": 1.043
+        },
+        {
+          "kind": "plate_seated",
+          "xy": [
+            -14.6,
+            -27.88
+          ],
+          "z": [
+            100.0,
+            103.0
+          ],
+          "intersection_holder_mm3": 0.0,
+          "gap_holder_mm": 1.066,
+          "intersection_pack_mm3": 0.0,
+          "gap_pack_mm": 3.83
+        },
+        {
+          "kind": "plate_seated",
+          "xy": [
+            14.6,
+            -27.88
+          ],
+          "z": [
+            100.0,
+            103.0
+          ],
+          "intersection_holder_mm3": 0.0,
+          "gap_holder_mm": 1.023,
+          "intersection_pack_mm3": 0.0,
+          "gap_pack_mm": 7.323
+        },
+        {
+          "kind": "plate_seated",
+          "xy": [
+            -14.6,
+            27.88
+          ],
+          "z": [
+            100.0,
+            103.0
+          ],
+          "intersection_holder_mm3": 0.0,
+          "gap_holder_mm": 1.121,
+          "intersection_pack_mm3": 0.0,
+          "gap_pack_mm": 2.824
+        },
+        {
+          "kind": "plate_seated",
+          "xy": [
+            14.6,
+            27.88
+          ],
+          "z": [
+            100.0,
+            103.0
+          ],
+          "intersection_holder_mm3": 0.0,
+          "gap_holder_mm": 1.112,
+          "intersection_pack_mm3": 0.0,
+          "gap_pack_mm": 2.502
+        }
+      ],
+      "note": "Skruvhuvuden finns inte i källgeometrin och är inte uppmätta. Främre huvuden antas sitta i motborrningen på sätet z=101,5 (topp z=104,5, fortfarande 1,0 mm under bädden z=105,5). Mitthuvuden antas sitta på plattan (topp z=103,0, 0,5 mm under balkens undersida z=103,5). Mittenurtag 0,8 mm ger ca 1,0 mm sidospel mot Ø6,4. Främre raden klaras av motborrning Ø7,0."
+    },
+    "GPS_mast_rear_v4": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 0.01,
+      "note": "Bakre dynan vilar på GPS-basens ovansida (|x|≤15,45, z=105). Gusseten vilar på kolfiberplattan (x=16,15–20, Y≤84,7, z=100). Ingen skärning med masten. GPS-mast, platta och ram är orörda."
+    },
+    "top-plate": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 0.015
+    },
+    "ELRS_front_clip_v10": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 2.0
+    },
+    "cam-plate-1(+X)": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 0.502
+    },
+    "cam-plate-2(-X)": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 0.502
+    },
+    "standoff2_30mm": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 2.0
+    },
+    "standoff5_30mm": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 2.0
+    },
+    "standoff7_22mm": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 3.384
+    },
+    "standoff8_22mm": {
+      "intersection_mm3": 0.0,
+      "gap_mm": 3.392
+    }
+  },
+  "prop": {
+    "method": "full swept disks r=63.5 at all 4 motors, holder and raised pack, bands z=74–100, 95–105, 100–128, 105.5–155.5",
+    "xy_clearance_holder_mm": {
+      "(-91.92,-77.14)": 10.796,
+      "(-91.92,+77.14)": 8.439,
+      "(+91.92,-77.14)": 10.796,
+      "(+91.92,+77.14)": 8.439
+    },
+    "xy_clearance_pack_mm": {
+      "(-91.92,-77.14)": 14.912,
+      "(-91.92,+77.14)": 14.912,
+      "(+91.92,-77.14)": 14.912,
+      "(+91.92,+77.14)": 14.912
+    },
+    "xy_min_holder_mm": 8.439,
+    "xy_min_pack_mm": 14.912,
+    "any_disk_intersection": false,
+    "note": "bakre XY-spel 8,44 mm som i v8 (bakre struktur kvar till GPS). Främre XY-spel 10,80 mm (v8: 11,06; väggarna börjar längre fram vid Y=−56). Inget skärning. Inte flygvaliderat."
+  },
+  "constraints": [
+    "Skruvhuvuden är inte modellerade och inte uppmätta; spel bygger på antaget kuvert Ø6,4×3,0 mm (ISO 4762 cap). Verklig skruvtyp måste mätas före flygning.",
+    "Främre M3 täcks av packen; åtkomst bara när packen lyfts av. Acceptabelt eftersom packen tas ur uppåt och främre kåpan inte fångar den.",
+    "GPS-insertens typ är inte känd; bakre fog är koncept. Öron och ankare (±11, 80,75) är orörda.",
+    "Kabelväg under/över/runt den bakre balken (Y=55,5–60,5) beror på okänt XT60-läge. Mer Y-rum till GPS-plattan (19,75 mm mot tidigare 4,75 mm). Om kabeln lämnar packens topp (z=155,5) ligger den 27,5 mm ovanför balken (z=128) och måste gå över/runt.",
+    "Centrering är geometriskt motorcentrum, inte masscentrum.",
+    "Inget presspassningsanspråk; spännband är primär låsning.",
+    "Propellmarginal bak 8,44 mm / fram 10,80 mm i XY; typiskt propellplan i Z är inte modellerat. Inte flygvaliderat."
+  ],
+  "sources_untouched": {
+    "kapa_v6_PRINT": "e2c9230149be89369aa284c835d249c523c2dcf81cb37dbb71b42e332aaef8fe",
+    "v12_html": "26f81d520a8c436c87b905db943ba9872f44bb434de57d37ee549f267fa8269e",
+    "v12_lid_PRINT": "614548a08ed072f8ce8a52ab161661cc389af559be636d3af78b1a0caddcffb6",
+    "v12_glb": "b4f92e6acfcf966a838a6109427fd311411108cbc81bf87801dc861198934c7e",
+    "v7_html": "75c41e565d8874923bb3e257f370af8813bf9267e973fe91c4a5b0b078bb6a8f",
+    "v8_html": "01133bb4b6b78d8b863b81477dd6a97d5ffadbaed40e0de14651615e31e75713",
+    "v8_glb": "2a084c7c14dfeb4b2d49a59d098c6f4b6dea11bb19448ac12c4723e5461049fd",
+    "v8_stl": "6901f8161beff5f4cbf94e95dd6104d7c3e6dff054975419ac6203d732974e3b",
+    "v9_html": "f6b31b72e5129e969c5854bf0797903980b3e7993908d30f6d4c2c3b1468d192",
+    "v9_glb": "ed6712552c296688fa6bb4d9fc32a63aed0f79d17b56d8ba6cfcdb12c17d5420",
+    "v9_stl": "02036df9e6303b4ca1b3f99432e61c62626769c7374360824911c98b9e775fd3",
+    "v10_html": "c1a7da22b1cc378bcf2324e4deeef5100e3180f8a3f850e6ceffd6505ecb22f3",
+    "v10_glb": "d4d3db4eaebd35bd8edae81527a8add08ac91ddd87c4d3382199c8cbac31984d",
+    "v10_stl": "6dbbcba2f8439cb8902c3c534785f9f2f926a23d23bc383480be3b2a4584e528",
+    "v10_deliver": "7b305dab8fa92842b71e8e1c6a8e21415aab2fd8624b2badcbde96ca225dd563",
+    "stl_pack_zip": "ce48cd00d0cea5b2e897444683604e7919cd94385969a9bcd3de7e308cf447c2"
+  },
+  "not_print": true,
+  "not_manufacture_validated": true,
+  "front_ring_fix": {
+    "v10_bug": "Ø7 counterbore and outer ring clipped at canopy cut Y=-56; Ø3.3 bore itself was complete",
+    "v10_cb_rim_y_min": -56.38,
+    "v10_missing_rays_at_cb": "49/360 (~49°) at z=101.6–104.3",
+    "v10_min_ring_thick_mm": 0.05,
+    "v11_boss_d_mm": 10.8,
+    "v11_cb_ring_min_mm": 1.85,
+    "v11_seat_ring_360": true,
+    "v11_cb_ring_360": true,
+    "hole_xy_unchanged": [
+      [
+        -14.6,
+        -52.88
+      ],
+      [
+        14.6,
+        -52.88
+      ]
+    ],
+    "bed_z": 105.5
+  }
+}

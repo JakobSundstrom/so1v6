@@ -1,0 +1,96 @@
+{
+ "version": "tray_v5",
+ "orientation": "l\u00e4ngs ramen (l\u00e5ng Y), bak (+Y) kortad asymmetriskt",
+ "outer_print_mm": {
+  "x": 40,
+  "y": 72.9,
+  "z": 17.5,
+  "y_range": [
+   -40.0,
+   32.9
+  ]
+ },
+ "screw_mounts": {
+  "pattern": "20x20 M3",
+  "print_xy": [
+   [
+    -9.82,
+    -9.977
+   ],
+   [
+    -9.82,
+    10.023
+   ],
+   [
+    10.18,
+    -9.977
+   ],
+   [
+    10.18,
+    10.023
+   ]
+  ],
+  "world_xy": [
+   [
+    9.825,
+    -9.957
+   ],
+   [
+    9.825,
+    10.043
+   ],
+   [
+    -10.175,
+    -9.957
+   ],
+   [
+    -10.175,
+    10.043
+   ]
+  ],
+  "unchanged": true
+ },
+ "clearance": {
+  "tray_past_plate_mm": {
+   "x_plus": -4.24,
+   "x_minus": -4.26,
+   "y_plus": 8.24,
+   "y_minus": -42.48
+  },
+  "gap_to_camera_y_mm": 1.58,
+  "print_y_range": [
+   -40.0,
+   32.9
+  ],
+  "length_mm": 72.9,
+  "shortened_from_v4_mm": 7.1
+ },
+ "collisions_mm3": {},
+ "aabb_gaps": {
+  "camera_mount_22deg_v6": {
+   "gap_x": -38.0,
+   "gap_y": 1.58,
+   "gap_z": -11.85
+  },
+  "ELRS_R24TD_block": {
+   "gap_x": -16.0,
+   "gap_y": 14.02,
+   "gap_z": 2.5
+  },
+  "ELRS_front_clip_v10": {
+   "gap_x": -40.0,
+   "gap_y": 6.46,
+   "gap_z": 6.5
+  },
+  "GPS_mast_rear_v4": {
+   "gap_x": -34.0,
+   "gap_y": 40.83,
+   "gap_z": 34.5
+  }
+ },
+ "files": {
+  "print_stl": "/workspace/so1v6-assembly/tray_40x80_v5_PRINT.stl",
+  "alias": "/workspace/so1v6-assembly/tray_v5_PRINT.stl",
+  "viewer": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_montage_tray_v5.html"
+ }
+}

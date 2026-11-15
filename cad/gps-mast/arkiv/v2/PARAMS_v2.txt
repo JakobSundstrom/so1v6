@@ -1,0 +1,26 @@
+v2 lean mast
+rise=60.0
+aft=50.0
+standoff_od=5.0
+standoff_clear=0.4
+standoff_cc=30.0
+clamp_thk=5.0
+clamp_wall=1.8
+clamp_depth=12.0
+base_xy=28.0
+base_thk=2.4
+boom_w=8.0
+boom_d=6.0
+boom_wall=1.4
+plate=34.0
+plate_thk=4.2
+gps_xy=32.2
+pocket_z=2.8
+hole_d=3.2
+spacing=30.5
+cable_w=7.5
+join_d=3.2
+use_2_screws=True
+boom_len=78.10
+lean_from_vertical_deg=39.81
+GPS plate stays HORIZONTAL. Mast leans aft. Compass flat.

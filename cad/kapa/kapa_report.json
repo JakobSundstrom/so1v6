@@ -1,0 +1,151 @@
+{
+ "A": {
+  "volume_cm3": 6.74,
+  "mass_g_100pct": 8.6,
+  "mass_g_4walls_40pct": 7.3,
+  "com_y": -77.7,
+  "ballast_pocket_cm3": 0.55,
+  "ballast_lead_g": 5.6,
+  "cg_y_no_ballast": 8.45,
+  "rear_share_no_ballast": 55.5,
+  "cg_y_with_lead": 7.7,
+  "rear_share_with_lead": 55.0,
+  "total_with_lead_g": 14.2,
+  "print_orientation": "upp och ned (ovansida mot bädden)",
+  "overhang_area_mm2": {
+   "framsida ned (nos mot bädden)": 821,
+   "baksida ned": 995,
+   "upp och ned (ovansida mot bädden)": 606,
+   "som monterad (undersida ned)": 2136,
+   "på sidan": 776
+  },
+  "print_size_mm": [
+   40.8,
+   48.5,
+   37.1
+  ],
+  "collisions_mm3": {
+   "bottom-plate": 0.0,
+   "top-plate": 0.0,
+   "armB@225": 0.0,
+   "armC@315": 0.0,
+   "cam-plate-1(+X)": 0.0,
+   "cam-plate-2(-X)": 0.0,
+   "standoff2_30mm": 0.0,
+   "standoff5_30mm": 0.0,
+   "ELRS_front_clip_v10": 0.0,
+   "ELRS_R24TD_block": 0.0,
+   "Y_antennfaste": 0.0
+  },
+  "min_surface_gap_mm": {
+   "bottom-plate": 0.05,
+   "top-plate": 0.0,
+   "armB@225": 30.11,
+   "armC@315": 30.07,
+   "cam-plate-1(+X)": 0.5,
+   "cam-plate-2(-X)": 0.5,
+   "standoff2_30mm": 2.0,
+   "standoff5_30mm": 2.0,
+   "ELRS_front_clip_v10": 2.0,
+   "ELRS_R24TD_block": 14.24,
+   "Y_antennfaste": 2.55
+  },
+  "prop_tip_clearance_mm": 8.0
+ },
+ "B": {
+  "volume_cm3": 6.9,
+  "mass_g_100pct": 8.8,
+  "mass_g_4walls_40pct": 7.4,
+  "com_y": -82.1,
+  "ballast_pocket_cm3": 0.82,
+  "ballast_lead_g": 8.4,
+  "cg_y_no_ballast": 8.37,
+  "rear_share_no_ballast": 55.4,
+  "cg_y_with_lead": 7.25,
+  "rear_share_with_lead": 54.7,
+  "total_with_lead_g": 17.2,
+  "print_orientation": "baksida ned",
+  "overhang_area_mm2": {
+   "framsida ned (nos mot bädden)": 681,
+   "baksida ned": 653,
+   "upp och ned (ovansida mot bädden)": 1227,
+   "som monterad (undersida ned)": 2510,
+   "på sidan": 1226
+  },
+  "print_size_mm": [
+   42.0,
+   37.8,
+   54.9
+  ],
+  "collisions_mm3": {
+   "bottom-plate": 0.0,
+   "top-plate": 0.0,
+   "armB@225": 0.0,
+   "armC@315": 0.0,
+   "cam-plate-1(+X)": 0.0,
+   "cam-plate-2(-X)": 0.0,
+   "standoff2_30mm": 0.0,
+   "standoff5_30mm": 0.0,
+   "ELRS_front_clip_v10": 0.0,
+   "ELRS_R24TD_block": 0.0,
+   "Y_antennfaste": 0.0
+  },
+  "min_surface_gap_mm": {
+   "bottom-plate": 0.05,
+   "top-plate": 0.0,
+   "armB@225": 30.63,
+   "armC@315": 30.69,
+   "cam-plate-1(+X)": 0.5,
+   "cam-plate-2(-X)": 0.5,
+   "standoff2_30mm": 2.0,
+   "standoff5_30mm": 2.0,
+   "ELRS_front_clip_v10": 2.0,
+   "ELRS_R24TD_block": 14.24,
+   "Y_antennfaste": 2.55
+  },
+  "prop_tip_clearance_mm": 7.4
+ },
+ "C": {
+  "volume_cm3": 4.38,
+  "mass_g_100pct": 5.6,
+  "mass_g_4walls_40pct": 4.7,
+  "com_y": -86.4,
+  "ballast_pocket_cm3": 1.06,
+  "ballast_lead_g": 10.8,
+  "cg_y_no_ballast": 8.72,
+  "rear_share_no_ballast": 55.7,
+  "cg_y_with_lead": 7.32,
+  "rear_share_with_lead": 54.7,
+  "total_with_lead_g": 16.3,
+  "print_orientation": "på sidan",
+  "overhang_area_mm2": {
+   "framsida ned (nos mot bädden)": 387,
+   "baksida ned": 457,
+   "upp och ned (ovansida mot bädden)": 531,
+   "som monterad (undersida ned)": 687,
+   "på sidan": 261
+  },
+  "print_size_mm": [
+   13.1,
+   33.0,
+   38.0
+  ],
+  "collisions_mm3": {
+   "bottom-plate": 0.0,
+   "armB@225": 0.0,
+   "armC@315": 0.0,
+   "cam-plate-1(+X)": 0.0,
+   "cam-plate-2(-X)": 0.0,
+   "Y_antennfaste": 0.0
+  },
+  "min_surface_gap_mm": {
+   "bottom-plate": 0.05,
+   "armB@225": 37.15,
+   "armC@315": 37.14,
+   "cam-plate-1(+X)": 0.6,
+   "cam-plate-2(-X)": 0.6,
+   "Y_antennfaste": 1.15
+  },
+  "prop_tip_clearance_mm": 9.7
+ }
+}

@@ -1,0 +1,54 @@
+DRÖNARSTÖD / LANDING FOOT – DroneLandingFoot_M3  (PETG)
+=========================================================
+ARM ANALYS (4 st STL, alla 29.44 x 126.32 x 6.00 mm platta, volym 10803 mm3, vattentäta)
+- 01M6C627FQEP... och 01M6C627G0HY... = identiska (arm typ A)
+- 01M6C627G8AC... och 01M6C62AGYS3... = identiska (arm typ B = spegling av A i X)
+- 7 genomgående hål per arm (rakt igenom alla 6 mm, inga försänkningar/slitsar):
+  Motoränden (koordinater från armens bbox-hörn, arm typ A):
+    Ø6.98 mittenhål (motoraxel/låsbricka)   @ (14.60, 111.49)
+    4x Ø4.06 motorhål, kvadrat 12.37 x 12.37 mm (diagonal 17.5 mm), ca 0.7° vriden
+       @ (20.87,117.61) (8.50,117.75) (20.73,105.23) (8.36,105.38)
+       relativt mitten: (+6.27,+6.12) (-6.10,+6.26) (+6.13,-6.26) (-6.24,-6.11)
+  Ramänden:
+    2x Ø3.00 @ (14.61, 5.57) och (15.35, 12.96)  -> c/c 7.43 mm (armfäste mot ramen)
+- Foten monteras under MOTORÄNDEN på de 4 motorhålen (enda stället som är "fot"-läge).
+
+FOTENS MÅTT (mm)
+- Total höjd 20 (marken -> armens undersida)
+- Topp-fläns: Ø32, 4.0 tjock, ligger plant mot armens undersida
+  - 4x Ø3.5 M3-hål i 12.36 x 12.36 kvadrat (±6.18) – passar ALLA 4 armar
+    (max avvikelse mot armens hål 0.11 mm; armhålen är Ø4.06 så det finns gott om glapp)
+  - Ø9 mitthål för motoraxel/circlip (armen har Ø7)
+- Kropp: konisk tub Ø32 (topp) -> Ø40 (mark), innerhål Ø24 rakt igenom
+  -> insexnyckel/skruvhuvud når skruvarna nerifrån; vägg 4 mm uppe, 8 mm nere
+- Markyta: ring Ø38/Ø24, 1 mm fas i ytterkant
+- Slits 6 x 7.5 mm i väggen för kabel/åtkomst (rikta mot ramen, längs armen)
+- Volym 11.6 cm3 ≈ 15 g PETG vid 100 %, ≈ 9–11 g med 4 väggar/30 % infill
+
+MONTERING
+- Motorskruvarna går: skruvhuvud (inne i foten) -> 4 mm fläns -> 6 mm arm -> motor.
+  Byt till M3-skruvar 4 mm LÄNGRE än dagens motorskruvar (t.ex. M3x8 -> M3x12).
+  KOLLA att skruven inte går längre in i motorn än originalet (kan skada lindningen).
+- Bricka under skruvhuvudet rekommenderas (sprider trycket i PETG).
+- Samma STL x4 (symmetrisk, fungerar på både arm A och B).
+
+HÅLLFASTHET (750 g, 4 fötter)
+- Statiskt: 7.4 N totalt -> ~1.8 N/fot.
+- Hård landning ~5 g, värsta fall allt på EN fot: ~37 N.
+- Tubens tvärsnitt π/4(32²–24²) ≈ 352 mm² -> ~0.1 MPa tryck (PETG klarar ~45–50 MPa) => >100x marginal.
+- Flänsen hålls av 4x M3 + kläms mellan arm och skruvhuvud; flänsen är 4 mm och fäster i 4 punkter.
+- Svagaste punkten är sidobelastning (fot som tar i marken snett); den breda konan (Ø40) och 4–8 mm vägg gör den styv.
+- Lagerlinjer ligger horisontellt = vertikal last trycker ihop lagren (bästa riktning).
+
+PRINT (Bambu Studio, PETG)
+- Använd DroneLandingFoot_M3_print.stl (flänsen ligger redan mot plattan). Ingen support behövs
+  (konan lutar ~14° från lodrätt, slitsen är bara 6 mm bred brygga).
+- 0.2 mm lager, 4 väggar, 30–40 % gyroid, 5 topp/botten-lager, inget brätte behövs.
+- Printa 4 st på samma platta.
+
+FILER
+- DroneLandingFoot_M3.FCStd           – FreeCAD-modell
+- DroneLandingFoot_M3_print.stl       – printorientering (fläns ned)
+- DroneLandingFoot_M3_useorient.stl   – bruksorientering (mark z=0)
+- fitcheck_arm_plus_foot.stl          – arm + fot ihop för visuell kontroll
+- make_foot.py                        – parametriskt skript (freecadcmd make_foot.py)

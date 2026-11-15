@@ -1,0 +1,127 @@
+{
+ "transform": "translate (-0.000, -40.384, 65.500), Rz=0",
+ "plate_underside_z": 65.5,
+ "plate_holes": [
+  [
+   -14.6,
+   -27.884,
+   2.987
+  ],
+  [
+   -14.6,
+   -52.884,
+   2.987
+  ],
+  [
+   14.6,
+   -52.884,
+   2.987
+  ],
+  [
+   14.6,
+   -27.884,
+   2.987
+  ]
+ ],
+ "pocket_hole_centres_at_plate": [
+  [
+   14.6,
+   -52.884,
+   3.199
+  ],
+  [
+   14.6,
+   -27.884,
+   3.199
+  ],
+  [
+   -14.6,
+   -52.884,
+   3.199
+  ],
+  [
+   -14.6,
+   -27.884,
+   3.199
+  ]
+ ],
+ "hole_resid_mm": [
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "diff_vs_existing_global_stl_mm": 0.0037,
+ "pocket_bounds": [
+  [
+   -18.1,
+   -95.28,
+   46.75
+  ],
+  [
+   25.0,
+   -24.08,
+   66.75
+  ]
+ ],
+ "plate_nose_y": -82.46,
+ "intersections_mm3": {
+  "bottom-plate": 0.0,
+  "cam-plate-1(+X)": 0.0,
+  "cam-plate-2(-X)": 0.0
+ },
+ "min_clearance_mm": {
+  "bottom-plate": 0.0,
+  "cam-plate-1(+X)": 0.5,
+  "cam-plate-2(-X)": 0.5,
+  "armB@225": 2.5,
+  "armC@315": 2.5,
+  "standoff1_30mm": 2.5,
+  "standoff2_30mm": 2.5,
+  "standoff4_30mm": 2.5
+ },
+ "battery": {
+  "bounds": [
+   [
+    -18.5,
+    -38.5,
+    100.0
+   ],
+   [
+    18.5,
+    38.5,
+    143.0
+   ]
+  ],
+  "top_plate_upper_z": 100.0,
+  "top_plate_bounds": [
+   [
+    -21.25,
+    -75.36,
+    98.0
+   ],
+   [
+    21.25,
+    84.9,
+    100.0
+   ]
+  ],
+  "footprint_on_carbon_pct": 64.4,
+  "intersections_mm3": {
+   "top-plate": 0.0
+  },
+  "mass_g": 247
+ },
+ "assembly_bounds": [
+  [
+   -128.14,
+   -108.68,
+   0.0
+  ],
+  [
+   128.15,
+   108.7,
+   143.0
+  ]
+ ]
+}

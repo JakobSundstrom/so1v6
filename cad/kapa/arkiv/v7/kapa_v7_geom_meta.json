@@ -1,0 +1,20 @@
+{
+  "bounds": [
+    [
+      -21.25,
+      -75.0,
+      100.0
+    ],
+    [
+      21.25,
+      86.7,
+      128.0
+    ]
+  ],
+  "volume_mm3": 22745.2,
+  "watertight": true,
+  "faces": 23338,
+  "n_bodies": 2,
+  "zmax": 128.0,
+  "note": "concept viewer solid, not PRINT"
+}

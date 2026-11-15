@@ -1,0 +1,74 @@
+{
+ "version": "tray_v3",
+ "before_v1": {
+  "outer_mm": [
+   75,
+   35,
+   12.5
+  ]
+ },
+ "after": {
+  "outer_mm": [
+   80,
+   40,
+   17.5
+  ],
+  "inner_approx_mm": [
+   77,
+   37,
+   15.0
+  ],
+  "deltas_mm": {
+   "per_side_x": 2.5,
+   "per_side_y": 2.5,
+   "height": 5.0
+  }
+ },
+ "screw_mounts": {
+  "pattern": "20x20 M3 \u00d83.0",
+  "print_xy": [
+   [
+    -9.82,
+    -9.977
+   ],
+   [
+    -9.82,
+    10.023
+   ],
+   [
+    10.18,
+    -9.977
+   ],
+   [
+    10.18,
+    10.023
+   ]
+  ],
+  "world_xy": [
+   [
+    9.825,
+    -9.957
+   ],
+   [
+    9.825,
+    10.043
+   ],
+   [
+    -10.175,
+    -9.957
+   ],
+   [
+    -10.175,
+    10.043
+   ]
+  ],
+  "cc_mm": 20.0
+ },
+ "files": {
+  "print_stl": "/workspace/so1v6-assembly/tray_80x40_v3_PRINT.stl",
+  "design_stl": "/workspace/so1v6-assembly/tray_80x40_v3.stl",
+  "viewer": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_montage_tray_v3.html",
+  "downloads_stl": "/home/box/Downloads/tray_80x40_v3_PRINT.stl",
+  "downloads_html": "/home/box/Downloads/SO1V6_3D_montage_tray_v3.html"
+ }
+}

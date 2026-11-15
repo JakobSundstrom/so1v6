@@ -1,0 +1,46 @@
+DRÖNARBEN v2 – DroneLeg_v2  (PETG, 4 st, SO1V6 ~750 g)
+======================================================
+PASSNING MOT ARMEN (samma för alla 4 armar, A och B är speglingar men hålbilden är symmetrisk)
+- Armens motorhål: 4x Ø4.06 i kvadrat 12.37 x 12.37 mm (diag 17.5), mitthål Ø6.98
+- Benets fäste: 24 x 24 x 8 mm block (R2-rundade hörn) som ligger plant under armen
+  - 4x Ø3.4 M3-hål i ±6.18 mm (12.36 kvadrat), max avvikelse mot armen 0.11 mm
+  - 4x Ø6.2 försänkning UNDERIFRÅN, 4 mm djup -> skruvhuvudet (M3 insex Ø5.5) sjunker in,
+    4 mm material kläms mellan skruvhuvud och arm
+  - Ø9 mitthål för motoraxel/låsbricka
+  - Rak fri väg nerifrån till alla 4 skruvar (kontrollerat med strålar) – benet sitter utanför
+
+BENET
+- 70 mm långt, lutar 30° från lodrätt, UTÅT (bort från ramen, längs armen)
+- Ø14 vid roten -> Ø10 -> utvidgas till Ø16 kula i spetsen, avplanad till Ø~11 markyta
+- Spetsen hamnar 35 mm utanför motorns centrum, 70.6 mm under armens undersida
+- Förstärkningsplatta (8 mm bred) mellan blockets undersida och benroten
+- Volym 13.0 cm3 ≈ 16.5 g vid 100 %; ≈ 12–14 g med 4 väggar/40 % infill
+
+MONTERING
+- Skruv underifrån: skruvhuvud i försänkningen -> 4 mm block -> 6 mm arm -> motor.
+  Längd = dagens motorskruv + 4 mm (t.ex. M3x8 -> M3x12). Kolla att den inte går djupare
+  in i motorn än originalskruven (lindningen!).
+- Vrid benet så det pekar UTÅT längs armen (spetsen mot armens motorände). Samma STL x4.
+
+HÅLLFASTHET
+- Statiskt 7.4 N totalt ≈ 1.8 N/ben.
+- Hård landning ~5 g med allt på ETT ben: ~37 N i spetsen.
+- Hävarm 35 mm -> moment vid roten ≈ 1.3 Nm. Ø14 rot: W = π·14³/32 ≈ 270 mm³ -> ≈ 4.8 MPa.
+  Mitt på benet (Ø~12, halva momentet) ≈ 3.8 MPa.
+- PETG: ~45–50 MPa i lagerriktning, ~15–25 MPa mellan lager (värsta fallet i denna orientering)
+  -> ca 3–5x marginal även för värsta fallet på ett ben; normal landning på 4 ben ≈ 15–20x.
+- Svagast vid roten mot blocket; därför Ø14 + förstärkningsplatta + rundad rot.
+
+PRINT (Bambu Studio, PETG)
+- DroneLeg_v2_print.stl: blockets armsida ligger mot plattan, benet växer snett uppåt (30°).
+- Ingen support behövs (endast ~13 mm² >45° överhäng vid spetskulan – försumbart).
+- 0.2 mm lager, 4–5 väggar (gör roten nästan solid), 40 % gyroid, 5 topp/botten.
+- Brätte 5 mm rekommenderas (högt smalt ben, 70 mm).
+- Printa gärna lite långsammare/med kylfläkt ~30–50 % för bättre lagervidhäftning i PETG.
+
+FILER
+- DroneLeg_v2_print.stl            – printorientering
+- DroneLeg_v2_useorient.stl        – bruksorientering (armens undersida z=0, utåt = +Y)
+- DroneLeg_v2.FCStd                – FreeCAD-modell
+- fitcheck_v2_arm_plus_leg.stl     – arm + ben ihop för visuell kontroll
+- make_leg_v2.py                   – parametriskt skript (L, ANG, R0, R1 ... överst)

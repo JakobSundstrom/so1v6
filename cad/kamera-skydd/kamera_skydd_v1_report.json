@@ -1,0 +1,228 @@
+{
+ "params": {
+  "TOP": 11.8,
+  "PL_T": 1.8,
+  "RIM": 4.0,
+  "HO": 21.1,
+  "LENS_D": 16.5,
+  "SEAT": 8.7,
+  "PIL_D": 7.0,
+  "FOOT_D": 4.8
+ },
+ "mass_g_100pct": 4.16,
+ "com": [
+  4.3,
+  53.7,
+  52.3
+ ],
+ "cg_y_before": 9.22,
+ "cg_y_after": 9.46,
+ "rear_share": 56.1,
+ "bbox_world": [
+  [
+   -15.71,
+   32.4,
+   43.51
+  ],
+  [
+   24.0,
+   74.6,
+   66.73
+  ]
+ ],
+ "print": {
+  "overhang_gt45_area_mm2": 52.1,
+  "where": [
+   3.1
+  ],
+  "bed_contact_area_mm2": 1168.5,
+  "height": 10.2
+ },
+ "fov": {
+  "pupil_22mm": {
+   "points_in_fov": 0,
+   "min_angle_off_axis_deg": 111.1,
+   "max_cover_w_mm": 11.8
+  },
+  "pupil_15mm": {
+   "points_in_fov": 0,
+   "min_angle_off_axis_deg": 96.9,
+   "max_cover_w_mm": 11.8
+  },
+  "pupil_9.3mm_worst": {
+   "points_in_fov": 0,
+   "min_angle_off_axis_deg": 74.2,
+   "max_cover_w_mm": 11.8
+  }
+ },
+ "assembly": {
+  "bottom-plate": {
+   "cover_mm3": 0.0,
+   "cover_gap": 9.86,
+   "camera_gap": 9.83
+  },
+  "middle-plate": {
+   "cover_mm3": 0.0,
+   "cover_gap": 7.92,
+   "camera_gap": 6.32
+  },
+  "top-plate": {
+   "cover_mm3": 0.0,
+   "cover_gap": 31.35,
+   "camera_gap": 19.19
+  },
+  "brace-plate": {
+   "cover_mm3": 0.0,
+   "cover_gap": 20.75,
+   "camera_gap": 19.68
+  },
+  "armA@45": {
+   "cover_mm3": 0.0,
+   "cover_gap": 6.37,
+   "camera_gap": 4.79
+  },
+  "armD@135": {
+   "cover_mm3": 0.0,
+   "cover_gap": 16.71,
+   "camera_gap": 14.58
+  },
+  "armC@315": {
+   "cover_mm3": 0.0,
+   "cover_gap": 39.08,
+   "camera_gap": 39.77
+  },
+  "standoff3_22mm": {
+   "cover_mm3": 0.0,
+   "cover_gap": 11.55,
+   "camera_gap": 8.87
+  },
+  "standoff6_22mm": {
+   "cover_mm3": 0.0,
+   "cover_gap": 21.97,
+   "camera_gap": 19.04
+  },
+  "standoff7_22mm": {
+   "cover_mm3": 0.0,
+   "cover_gap": 13.12,
+   "camera_gap": 10.9
+  },
+  "standoff8_22mm": {
+   "cover_mm3": 0.0,
+   "cover_gap": 22.28,
+   "camera_gap": 18.27
+  },
+  "camera_mount_22deg_v6": {
+   "cover_mm3": 0.0,
+   "cover_gap": 1.6,
+   "camera_gap": 0.0
+  },
+  "Battery_CNHL_6S_1500": {
+   "cover_mm3": 0.0,
+   "cover_gap": 33.27,
+   "camera_gap": 19.84
+  },
+  "GPS_mast_rear_v4": {
+   "cover_mm3": 0.0,
+   "cover_gap": 33.85,
+   "camera_gap": 24.69
+  },
+  "user_pi_box_ny_pi_lada": {
+   "cover_mm3": 0.0,
+   "cover_gap": 10.38,
+   "camera_gap": 12.48
+  }
+ },
+ "local": {
+  "local": {
+   "IMX477_PCB": {
+    "mm3": 0.0,
+    "gap": 0.01
+   },
+   "IRCUT_holder": {
+    "mm3": 0.0,
+    "gap": 0.7
+   },
+   "lens_M12_phi14": {
+    "mm3": 0.0,
+    "gap": 1.25
+   },
+   "FFC_connector": {
+    "mm3": 0.0,
+    "gap": 4.1
+   },
+   "JST_IRCUT": {
+    "mm3": 0.0,
+    "gap": 1.3
+   },
+   "IR_switch": {
+    "mm3": 0.0,
+    "gap": 1.4
+   },
+   "FFC_cable": {
+    "mm3": 0.0,
+    "gap": 4.88
+   },
+   "lens_if_offset_0.6_0.7": {
+    "mm3": 0.0,
+    "gap": 0.33
+   }
+  },
+  "screw": {
+   "screw": "M2.5x12 ISO 4762/DIN 912 (insexskalle \u00d84.5x2.5)",
+   "seat_z": 8.7,
+   "tip_z": -3.3,
+   "pocket_bottom_z": -4.0,
+   "tip_to_pocket_bottom": 0.7,
+   "thread_in_insert": 3.3,
+   "clamp_stack": 7.1,
+   "cb_depth": 3.1,
+   "M2_5x10_tip": -1.3,
+   "M2_5x14_tip": -5.3
+  },
+  "bbox_local": [
+   [
+    -21.1,
+    -21.1,
+    1.6
+   ],
+   [
+    21.1,
+    21.1,
+    11.8
+   ]
+  ],
+  "vol_mm3": 3275.8
+ },
+ "lens_hole_centre_world": [
+  5.35,
+  53.5,
+  50.76
+ ],
+ "lens_axis_dir": [
+  0.3746,
+  0.0,
+  -0.9272
+ ],
+ "screw_holes_world": [
+  [
+   -12.98,
+   38.5,
+   56.08
+  ],
+  [
+   -12.98,
+   68.5,
+   56.08
+  ],
+  [
+   14.83,
+   38.5,
+   67.32
+  ],
+  [
+   14.83,
+   68.5,
+   67.32
+  ]
+ ]
+}

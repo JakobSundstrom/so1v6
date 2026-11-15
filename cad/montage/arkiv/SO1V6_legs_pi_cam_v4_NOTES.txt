@@ -1,0 +1,10 @@
+SO1V6_legs_pi_cam_v4 – ram + 4x DroneLeg_v3 + kamerafäste 22° v4 (bak/mitt, 30,5×30,5)
+Bas: parts_with_tray.pkl. Ben oförändrade. PI-BRICKAN (tray_75x35 på 20×20) ÄR UTELÄMNAD: den skulle
+överlappa fästet med ~2 742 mm³ – kameran använder stackens yttre 30,5-hål och Pi/brickan kan inte dela
+samma utrymme under plattan. (Filnamnet behåller "pi" för kontinuitet.)
+Koordinater: sulor z=0, FRAM=−Y, bottenplatta z 65.5–68.
+Plattans hål uppmätta: (±15.250, ±15.250) → C–C 30.500 × 30.500.
+Fäste: camera_mount_22deg_v4.stl, Rz=0°, translation (0, 0, 65.5). Hålrest 0.000 mm (alla 4). Plattan: 0 mm³ överlapp (ytkontakt).
+Kameran tittar snett nedåt mot +X. Fästets bbox X −20..20, Y −20..20, Z 40.34..65.5 (≈40 mm markfrigång med benen).
+Skruv: M3×12 ovanifrån genom arm (6) + bottenplatta (2,5) ned i M3×4×5-insatserna.
+Separat del: parts_out/camera_mount_22deg_v4_mounted.stl. Skript: cam_mount_v4_build.py, rapport: cam_mount_v4_report.json.

@@ -1,0 +1,50 @@
+{
+ "armA": {
+  "motor_centre": [
+   91.92,
+   77.14
+  ],
+  "r": 120.0,
+  "hole_resid_axis_mm": 0.01,
+  "hole_resid_bestfit_mm": 0.01,
+  "bestfit_rot_vs_axis_deg": 0.0,
+  "arm_axis_vs_radial_deg": 0.67,
+  "sole_minz": -65.5
+ },
+ "armD": {
+  "motor_centre": [
+   -91.92,
+   77.14
+  ],
+  "r": 120.0,
+  "hole_resid_axis_mm": 0.01,
+  "hole_resid_bestfit_mm": 0.01,
+  "bestfit_rot_vs_axis_deg": 0.0,
+  "arm_axis_vs_radial_deg": 0.67,
+  "sole_minz": -65.5
+ },
+ "armB": {
+  "motor_centre": [
+   -91.93,
+   -77.13
+  ],
+  "r": 120.0,
+  "hole_resid_axis_mm": 0.01,
+  "hole_resid_bestfit_mm": 0.01,
+  "bestfit_rot_vs_axis_deg": 0.0,
+  "arm_axis_vs_radial_deg": 0.67,
+  "sole_minz": -65.5
+ },
+ "armC": {
+  "motor_centre": [
+   91.93,
+   -77.13
+  ],
+  "r": 120.0,
+  "hole_resid_axis_mm": 0.01,
+  "hole_resid_bestfit_mm": 0.01,
+  "bestfit_rot_vs_axis_deg": 0.0,
+  "arm_axis_vs_radial_deg": 0.67,
+  "sole_minz": -65.5
+ }
+}

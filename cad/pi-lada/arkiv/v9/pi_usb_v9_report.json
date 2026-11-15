@@ -1,0 +1,181 @@
+{
+  "version": "v9",
+  "orientation": "B — user correction of A/v8: “pin ska faktiskt vridas, så usb porten blir på andra sidan.” 180° in-plane from v8. Same board face as v8 (component/USB toward the lid at z=13, microSD on the backside toward the cavity). USB ports on local +Y (front / ears). Do not print v8.",
+  "sd_face": "microSD socket is on the opposite PCB face from the USB/HDMI/SoC (physical Pi Zero). Component/USB face is toward the lid (boss plane z=13). SD face toward the cavity. Unchanged from v8.",
+  "official": {
+    "drawing": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf",
+    "board_mm": [
+      65.0,
+      30.0
+    ],
+    "holes_cc_mm": [
+      58.0,
+      23.0
+    ],
+    "port_centres_from_SD_mm": {
+      "mini_HDMI": 12.4,
+      "USB_OTG": 41.4,
+      "PWR_IN": 54.0
+    },
+    "max_z_height_mm": 5.2,
+    "note": "Official 2D drawing gives X/Y port centres and 65×30 / 58×23. Official brief gives 5.2 mm max z-height but does not split USB vs SD vs PCB thickness."
+  },
+  "derived_vs_unverified": {
+    "PWR_IN_center_local_mm": [
+      -21.5,
+      15.0,
+      15.8
+    ],
+    "PWR_IN_center_assembly_mm": [
+      -21.5,
+      -15.0,
+      49.7
+    ],
+    "derived_from": "official 54.0 mm from SD edge, 65 mm board centered on lid 58×23 bosses at (±29, ±11.5), orientation B (ports at local +Y). Same receptacle height and cut z as v8 (BOSS_Z=13, USB h=5.6, zc=15.8, cut z=12.0–19.3).",
+    "unverified": "Exact USB shell height on this board, exact PCB thickness, and the physical cable/plug the user will use were not measured this turn. Cut uses conservative typical 7.7×5.6 mm shell + plug body, with ±0.3 mm print/assembly tolerance called out.",
+    "pcb_thickness_mm": 1.2,
+    "pcb_thickness_source": "same as v8 report (best-known from earlier enclosure notes; not on the official 2D drawing)"
+  },
+  "port_mapping": {
+    "local_mm": {
+      "PWR_IN": [
+        -21.5,
+        15.0,
+        15.8
+      ],
+      "USB_OTG": [
+        -8.9,
+        15.0,
+        15.8
+      ],
+      "mini_HDMI": [
+        20.1,
+        15.0,
+        15.8
+      ],
+      "microSD_end": [
+        32.5,
+        0.0,
+        "opposite PCB face, toward cavity"
+      ],
+      "CSI_end": [
+        -32.5,
+        0.0,
+        "component face, toward lid"
+      ]
+    },
+    "assembly_mm": {
+      "PWR_IN": [
+        -21.5,
+        -15.0,
+        49.7
+      ],
+      "USB_OTG": [
+        -8.9,
+        -15.0,
+        49.7
+      ],
+      "mini_HDMI": [
+        20.1,
+        -15.0,
+        49.7
+      ]
+    },
+    "note": "FRONT of craft = assembly −Y = local +Y. v8 had ports on local −Y (rear). v9 is a 180° in-plane rotation only; screw bosses and the lid/frame are not flipped."
+  },
+  "cut": {
+    "x0": -25.8,
+    "x1": -14.2,
+    "z0": 12.0,
+    "z1": 19.3,
+    "y0": 14.8,
+    "y1": 24.0,
+    "r": 1.4,
+    "boss_keepout_r": 3.8
+  },
+  "mechanical_issue": {
+    "nearest_boss": "(−29.0, +11.5), Ø7 boss / Ø3.3 insert. Distance from official PWR centre −21.5 to boss centre ≈ 8.3 mm. A 7.7 mm receptacle extends to x=−25.35; boss body starts at x=−25.5 (0.15 mm nominal gap). Same tightness as v8, mirrored.",
+    "mitigation": "Opening is asymmetric (x=−25.8 to −14.2) and a Ø3.8 keep-out protects the insert. Outer boss plastic may be slightly nicked; the insert hole is not cut. A 12 mm-wide straight overmold would want more space toward the boss — a low-profile or right-angle plug is still the safer fit at the opening itself."
+  },
+  "clearances": {
+    "straight_18mm_plug_gaps_mm": {
+      "Y_antennfaste": 11.04,
+      "kamera_skydd_v1": 47.18,
+      "camera_mount_22deg_v6": 49.01,
+      "bottom-plate": 11.8,
+      "top-plate": 44.3
+    },
+    "right_angle_lowprofile_plug_gaps_mm": {
+      "Y_antennfaste": 11.58,
+      "kamera_skydd_v1": 47.18,
+      "camera_mount_22deg_v6": 49.01,
+      "bottom-plate": 11.8,
+      "top-plate": 44.3
+    },
+    "minimum_straight_mm": 11.04,
+    "minimum_straight_against": "Y_antennfaste",
+    "minimum_right_angle_mm": 11.58,
+    "minimum_right_angle_against": "Y_antennfaste",
+    "earlier_B_straight_18mm_note_mm": 9.91,
+    "note": "Y-antenna mount is the relevant neighbour on this side (the camera cover was the tight one for v8/A at the rear). The antenna body sits higher (assembly Z≥58.5) and further forward than a typical 18 mm straight plug ending near assembly Y≈−33. Assessed on the actual Y_antennfaste mesh, not only a bounding box."
+  },
+  "csi_ffc": {
+    "existing_lucka": "preserved, local −Y wall near x≈−33, no new hole cut",
+    "CSI_after_180": "CSI short edge is at local −X (x=−32.5). The existing rear hatch sits at that same end of the board, on the GPIO long edge (opposite the USB ports).",
+    "recommended_route": "Camera FFC can leave the CSI connector at −X and turn back to the existing rear lucka (local −Y, x≈−33). This matches the user’s existing cable path better than v8/A (where the lucka was at the SD end). No additional opening was cut."
+  },
+  "parts_changed": [
+    "ny pi låda (box) + ny pi lock (lid lip/cap slot only at the new +Y PWR opening). Mounts, clips/+Y ears, floor holes, screw pattern, and the existing −Y lucka at x≈−33 are preserved. No OTG or HDMI hole. Lid/frame was not flipped."
+  ],
+  "built_from": [
+    "/workspace/ny pi låda.stl",
+    "/workspace/pi-lid/ny pi lock_seated.stl"
+  ],
+  "not_used_as_source": [
+    "v8 PRINT/seated meshes (wrong −Y hole discarded)"
+  ],
+  "source_files_untouched": [
+    "/workspace/ny pi låda.stl",
+    "/workspace/ny pi låda.FCStd",
+    "/workspace/ny pi lock.FCStd",
+    "/workspace/ny pi lock.stl",
+    "/workspace/pi-lid/ny pi lock_seated.stl",
+    "/workspace/SO1V6_3D_tattu_2200_kapa_v6.html",
+    "/workspace/so1v6-assembly/pi-usb-access/v8"
+  ],
+  "artifacts": {
+    "box_print": "/workspace/so1v6-assembly/pi-usb-access/v9/SO1V6_ny_pi_lada_v9_PWR_IN_PRINT.stl",
+    "lid_print": "/workspace/so1v6-assembly/pi-usb-access/v9/SO1V6_ny_pi_lock_v9_PWR_IN_PRINT.stl",
+    "lid_seated": "/workspace/so1v6-assembly/pi-usb-access/v9/SO1V6_ny_pi_lock_v9_PWR_IN_seated.stl",
+    "assembled": "/workspace/so1v6-assembly/pi-usb-access/v9/SO1V6_ny_pi_lada_lock_v9_PWR_IN_monterad.stl",
+    "html": "/workspace/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v9.html",
+    "glb": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v9.glb",
+    "closeup": "/workspace/so1v6-assembly/pi-usb-access/v9/SO1V6_pi_usb_v9_narbild_PWR_IN.png",
+    "closeup_dims": "/workspace/so1v6-assembly/pi-usb-access/v9/SO1V6_pi_usb_v9_narbild_matt.png",
+    "top": "/workspace/so1v6-assembly/pi-usb-access/v9/SO1V6_pi_usb_v9_top.png",
+    "iso_plug": "/workspace/so1v6-assembly/pi-usb-access/v9/SO1V6_pi_usb_v9_iso_PWR_IN_plugg.png",
+    "iso_box": "/workspace/so1v6-assembly/pi-usb-access/v9/SO1V6_pi_usb_v9_iso_hel_lada.png",
+    "iso_antenna": "/workspace/so1v6-assembly/pi-usb-access/v9/SO1V6_pi_usb_v9_iso_antenn_spelrum.png",
+    "script": "/workspace/so1v6-assembly/pi-usb-access/v9/build_pi_usb_v9.py",
+    "report": "/workspace/so1v6-assembly/pi-usb-access/v9/pi_usb_v9_report.json"
+  },
+  "validation": {
+    "box_watertight": true,
+    "lid_watertight": true,
+    "box_volume_mm3": 14594.1,
+    "lid_volume_mm3": 7041.0,
+    "box_volume_delta_mm3": -114.3,
+    "lid_volume_delta_mm3": -176.4,
+    "box_bodies": 1,
+    "lid_bodies": 1,
+    "ear_vertex_count_orig": 2614,
+    "ear_vertex_count_v9": 2614,
+    "new_plusY_wall_open_fraction": 0.92,
+    "old_v8_minusY_locus_open_fraction": 0.04,
+    "v8_hole_absent": true,
+    "v9_hole_present": true,
+    "minusY_wall_vs_original_vertex_max_mm": 0.0,
+    "ear_vs_original_vertex_max_mm": 0.0,
+    "validation_note": "The first wall probe used z=13–18 on the box only (box top is z=17), which inflated the −Y open-fraction to 0.40. A tighter probe z=12–16.8 matches the original solid wall (frac>0.55 ≈ 0.04, same as the Nov 7 source). Vertices with y<−18 are identical to the original. v8 at the same locus is a 4 mm opening. The existing FFC lucka at x≈−33 is unchanged."
+  }
+}

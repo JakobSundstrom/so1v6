@@ -1,0 +1,19 @@
+grupp,del,antal,volym_st_mm3,volym_sum_mm3,massa_100pct_PETG_g,materialantagande,kall_stl,i_v11_montage
+Landningsställ,DroneLeg_v3,4,10087.9,40351.6,51.25,PETG (PARAMS_v3),/workspace/drone-landing-feet/DroneLeg_v3_print.stl,ja
+Batterihållare,kapa_batterihallare_v11_koncept,1,22475.6,22475.6,28.54,PETG antaget,/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v11_concept.stl,ja
+Pi-kapsling,ny_pi_lada_v11_PWR_IN,1,14357.3,14357.3,18.23,PETG antaget,/workspace/so1v6-assembly/pi-usb-access/v11/SO1V6_ny_pi_lada_v11_PWR_IN_PRINT.stl,ja
+Pi-kapsling,ny_pi_lock_v12,1,7339.7,7339.7,9.32,PETG antaget,/workspace/so1v6-assembly/pi-usb-access/v12/SO1V6_ny_pi_lock_v12_PRINT.stl,ja
+GPS,GPS_mast_rear_v4 (inkl. printad GPS-platta),1,12776.6,12776.6,16.23,PETG (mast-rapport),/workspace/gps-mount/mast_rear_v4/SO1V6_GPS_mast_rear_v4_print.stl,ja
+GPS,gps_puck_v4,1,5744.0,5744.0,7.29,PETG antaget,/workspace/so1v6-assembly/kapa/SO1V6_gps_puck_v4_PRINT.stl,ja
+Kamera,camera_mount_22deg_v6,1,10372.1,10372.1,13.17,PETG (v6-notes),/workspace/so1v6-assembly/deliver_no_batt/camera_mount_22deg_v6_PRINT.stl,ja
+Kamera,kamera_skydd_v1,1,3275.8,3275.8,4.16,PETG antaget,/workspace/so1v6-assembly/kapa/SO1V6_kamera_skydd_v1_PRINT.stl,ja
+Antenn,Y_antennfaste,1,6593.5,6593.5,8.37,PETG (antennrapport),/workspace/antenna-y/antennfaste_Y_print.stl,ja
+ELRS,ELRS_front_clip_v10,1,2672.6,2672.6,3.39,PETG (ELRS-rapport),/workspace/so1v6-assembly/ELRS_front_clip_v10_print.stl,ja
+TOTAL,alla printade i v11-montage,13,,125958.8,159.97,"PETG 1.27 g/cm3, 100% solid (övre gräns)",senaste 3D-montage SO1V6_3D_kapa_batterihallare_v11,ja
+
+"# Ej med i totalsumman (inte i senaste 3D-montaget, eller inte printad plast)"
+grupp,del,antal,volym_st_mm3,massa_om_PETG_100pct_g,anledning,kall_stl
+EJ I MONTAGE,Pi-bricka tray_75x35,1,9121.6,11.58,"äldre montage under mellanplatta, saknas i v11-GLB",/workspace/so1v6-assembly/deliver_no_batt/tray_75x35_PRINT.stl
+EJ I MONTAGE,TPU_kabelspiral,1,517.9,0.66,"designad, saknas i v11-GLB (volym; densitet här PETG-siffra endast som referens)",/workspace/antenna-y/TPU_kabelspiral.stl
+EJ I MONTAGE,v9-nosbarlast,1,943.1,1.2,"separat leftover, inte i v11-hållaren",/workspace/so1v6-assembly/kapa/v11/SO1V6_kapa_batterihallare_v9_nosbarlast_OPTIONAL_inte_i_v11.stl
+EJ I MONTAGE,cam_case_no_legs,1,9050.1,11.49,"äldre kameracase, saknas i v11-GLB",/workspace/cam-case/cam_case_no_legs_open_slot.stl

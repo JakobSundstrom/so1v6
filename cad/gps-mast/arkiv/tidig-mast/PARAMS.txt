@@ -1,0 +1,30 @@
+SO1 V6 + Matek M9N-5883 GPS mast
+standoff_od = 5.0
+standoff_cc = 30.0
+standoff_clear = 0.35
+clamp_thk = 6.0
+clamp_wall = 2.2
+clamp_width = 14.0
+rear20 = 20.0
+m2_d = 2.2
+mast_h = 80.0
+mast_od = 12.0
+mast_id = 5.0
+flange = 34.0
+flange_thk = 3.0
+plate = 34.0
+plate_thk = 5.5
+gps_xy = 32.15
+pocket_z = 3.2
+hole_d = 3.2
+spacing = 30.5
+cable_w = 8.0
+cable_h = 3.0
+arrow = True
+join_d = 3.2
+
+Assembly: clamp on rear standoffs (open toward rear), mast on clamp with 4x M3,
+plate on mast with 4x M3. M9N press into pocket, arrow forward, flat.
+Print TPU 95A, 0.2mm, 3 walls, 20-30% gyroid, no supports.
+Plate: pocket UP. Mast: upright. Clamp: base UP.
+If standoff_cc wrong: measure your rear standoffs C-C and edit build_gps_mast.py

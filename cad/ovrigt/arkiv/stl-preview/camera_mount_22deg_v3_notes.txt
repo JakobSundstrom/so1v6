@@ -1,0 +1,40 @@
+Kamerafäste 22° v3 – SO1V6 – STÖDFRI UTSKRIFT (PETG)
+====================================================
+Koordinater (STL): toppytan z=0 ligger mot bottenplattans undersida, fästet hänger ned i −Z.
+Hålmönster centrerat i origo. Kameraplanet lutar 22° runt Y (högt vid −X, tunt vid +X).
+
+UTSKRIFT – inga supports
+- Lägg TOPPYTAN (den plana sidan med de fyra M3-hålen) NED mot byggplattan.
+  (I slicern: "lay on face" på den stora plana ytan. 22°-kameraytan hamnar uppåt.)
+- Supports: AV. Delen har inga tak/överhäng under 45°:
+  * alla väggar, ribbor och lättningsceller är lodräta (Z) och öppna uppåt mot kameraytan
+  * M3-fickorna börjar på byggplattan och slutar i en 90° borrspets (45° väggar, inget tak)
+  * M2,5-fickorna öppnar uppåt på 22°-ytan (väggar 68° från horisontalen, botten vänd uppåt)
+  * uppmätt minsta överhängsvinkel på nedåtvända ytor: 45,0° (koner), inga ytor <45°
+- Förslag: 0,2 mm lager, 3–4 perimetrar (väggarna är 2 mm → skrivs helt solida), 25–40 % infill,
+  brim valfritt (stor kontaktyta 1510 mm² räcker normalt). PETG: släppmedel/lim på PEI.
+
+Mått (uppmätta på STL)
+- Bbox: 40.0 × 40.0 × 24.16 mm (X × Y × Z). Tunn ände (+X) 8.0 mm, hög ände (−X) 24.16 mm
+  (tunna änden höjd 6 → 8 mm för att M2,5- och M3-fickorna vid +X inte ska krocka; 1,5 mm material mellan)
+- Massiv kil, rundade hörn R2,5 i planvy. Lättning: 4 stora + 4 små lodräta celler med 2 mm
+  ribbor (x=0, y=0, x=±14,6) och 2 mm yttervägg; cellerna öppnar mot kameraytan och slutar 1,2 mm
+  under toppytan (toppytan är hel = plan anliggning mot kolfibern).
+- Fästhål mot drönaren: 4 st, C–C 29.200 (X) × 25.000 (Y) mm
+- Kamerafäste: 4 st, 30.0 × 30.0 mm C–C, mönstret förskjutet 1 mm mot −X
+- Volym 13.39 cm³ → ca 17 g vid 100 % (PETG 1,27 g/cm³); i praktiken ~14–16 g
+  (tyngre än v2 ~13,8 g – priset för noll supports och massivare kropp, men betydligt styvare)
+
+Värmgängade insatser
+- M3×4×5 (höjd 4, OD 5): ficka Ø5.20 × 4.0 mm från TOPPYTAN, därefter 90° spets till 6.6 mm.
+  Pressa in med lödkolv från toppsidan, plan med ytan. Min vägg runt fickan 2.0 mm.
+- M2.5×4×3.5 (höjd 4, OD 3.5): ficka Ø3.70 × 4.0 mm från KAMERAYTAN, vinkelrät mot ytan, plan botten.
+  Min vägg runt fickan 1.8 mm. (M2.5×5×3.5 passar INTE utan att fickan görs djupare.)
+
+Skruv
+- Drönare: M3×6 ovanifrån genom kolfiberplattan (2,5 mm) → 3,5 mm i insatsen. Max M3×7 (spetsen får plats i konen).
+- Kamera (IMX477, kort ~1,6 mm): M2.5×5 (max M2.5×6 om distans/bricka används) – fickan har ingen extra frigång under insatsen.
+
+Filer
+- camera_mount_22deg_v3.stl, camera_mount_22deg_v3_iso.png, camera_mount_22deg_v3_build.py (manifold3d)
+- web-viewer/camera_mount_22deg_v3.glb + camera_mount_22deg_v3_viewer.html

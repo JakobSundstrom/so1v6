@@ -1,0 +1,317 @@
+{
+ "camera": {
+  "origin_mm": [
+   9.17,
+   53.5,
+   41.3
+  ],
+  "optical_axis": [
+   0.3746,
+   -0.0,
+   -0.9272
+  ],
+  "axis_tilt_from_vertical_deg": 22.0,
+  "lean": "+X (höger sett bakifrån, fram=−Y)",
+  "note": "Pinhole/rect FOV, occlusion by frame parts included (z-buffer). Camera body/lens barrel not modelled. Stock Waveshare IMX477 IR-CUT lens, 90 deg. PCB back on camera face, lens tip 25.0 mm out along the face normal, pinhole assumed 3 mm inside the tip (22 mm from the face). 4:3 sensor 6.287x4.712: diag 90 -> 77.3x61.9 (exact pinhole), HFOV 90 -> V 73.7; parent approximations 75.4x59.3 and 90x71.5 also run."
+ },
+ "legs_unoccluded_angles": {
+  "DroneLeg_v3_armA": {
+   "slope_deg": [
+    46.5,
+    88.3
+   ],
+   "Y_deg": [
+    27.1,
+    84.6
+   ],
+   "min_off_axis_deg": 50.2,
+   "min_dist_mm": 73.9
+  },
+  "DroneLeg_v3_armD": {
+   "slope_deg": null,
+   "Y_deg": null,
+   "min_off_axis_deg": null,
+   "min_dist_mm": null
+  },
+  "DroneLeg_v3_armB": {
+   "slope_deg": null,
+   "Y_deg": null,
+   "min_off_axis_deg": null,
+   "min_dist_mm": null
+  },
+  "DroneLeg_v3_armC": {
+   "slope_deg": [
+    46.5,
+    88.3
+   ],
+   "Y_deg": [
+    -89.0,
+    -61.4
+   ],
+   "min_off_axis_deg": 65.1,
+   "min_dist_mm": 141.8
+  }
+ },
+ "cases": {
+  "diag90_exact_77.3x61.9": {
+   "H_along_Y": {
+    "H_deg": 77.3,
+    "V_deg": 61.9,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   },
+   "H_along_slope": {
+    "H_deg": 77.3,
+    "V_deg": 61.9,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   }
+  },
+  "diag90_parent_75.4x59.3": {
+   "H_along_Y": {
+    "H_deg": 75.4,
+    "V_deg": 59.3,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   },
+   "H_along_slope": {
+    "H_deg": 75.4,
+    "V_deg": 59.3,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   }
+  },
+  "HFOV90_exact_90x73.7": {
+   "H_along_Y": {
+    "H_deg": 90.0,
+    "V_deg": 73.7,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   },
+   "H_along_slope": {
+    "H_deg": 90.0,
+    "V_deg": 73.7,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   }
+  },
+  "HFOV90_parent_90x71.5": {
+   "H_along_Y": {
+    "H_deg": 90.0,
+    "V_deg": 71.5,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   },
+   "H_along_slope": {
+    "H_deg": 90.0,
+    "V_deg": 71.5,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   }
+  }
+ },
+ "angular_margin_deg_positive_means_outside": {
+  "DroneLeg_v3_armA": {
+   "visible": {
+    "diag90_exact_77.3x61.9|H_along_slope": 7.9,
+    "diag90_exact_77.3x61.9|H_along_Y": 15.6,
+    "diag90_parent_75.4x59.3|H_along_slope": 8.9,
+    "diag90_parent_75.4x59.3|H_along_Y": 16.9,
+    "HFOV90_exact_90x73.7|H_along_slope": 1.6,
+    "HFOV90_exact_90x73.7|H_along_Y": 9.7,
+    "HFOV90_parent_90x71.5|H_along_slope": 1.6,
+    "HFOV90_parent_90x71.5|H_along_Y": 10.8
+   },
+   "unoccluded": {
+    "diag90_exact_77.3x61.9|H_along_slope": 7.9,
+    "diag90_exact_77.3x61.9|H_along_Y": 15.6,
+    "diag90_parent_75.4x59.3|H_along_slope": 8.8,
+    "diag90_parent_75.4x59.3|H_along_Y": 16.9,
+    "HFOV90_exact_90x73.7|H_along_slope": 1.5,
+    "HFOV90_exact_90x73.7|H_along_Y": 9.7,
+    "HFOV90_parent_90x71.5|H_along_slope": 1.5,
+    "HFOV90_parent_90x71.5|H_along_Y": 10.8
+   }
+  },
+  "DroneLeg_v3_armC": {
+   "visible": {
+    "diag90_exact_77.3x61.9|H_along_slope": 30.5,
+    "diag90_exact_77.3x61.9|H_along_Y": 22.8,
+    "diag90_parent_75.4x59.3|H_along_slope": 31.8,
+    "diag90_parent_75.4x59.3|H_along_Y": 23.7,
+    "HFOV90_exact_90x73.7|H_along_slope": 24.6,
+    "HFOV90_exact_90x73.7|H_along_Y": 16.4,
+    "HFOV90_parent_90x71.5|H_along_slope": 25.7,
+    "HFOV90_parent_90x71.5|H_along_Y": 16.4
+   },
+   "unoccluded": {
+    "diag90_exact_77.3x61.9|H_along_slope": 30.5,
+    "diag90_exact_77.3x61.9|H_along_Y": 22.8,
+    "diag90_parent_75.4x59.3|H_along_slope": 31.8,
+    "diag90_parent_75.4x59.3|H_along_Y": 23.7,
+    "HFOV90_exact_90x73.7|H_along_slope": 24.6,
+    "HFOV90_exact_90x73.7|H_along_Y": 16.4,
+    "HFOV90_parent_90x71.5|H_along_slope": 25.7,
+    "HFOV90_parent_90x71.5|H_along_Y": 16.4
+   }
+  }
+ },
+ "critical_FOV_where_leg_first_enters_4to3": {
+  "DroneLeg_v3_armA": {
+   "H_along_slope": {
+    "diag_deg": 105.6,
+    "H_deg": 93.0,
+    "V_deg": 76.7
+   },
+   "H_along_Y": {
+    "diag_deg": 120.7,
+    "H_deg": 109.1,
+    "V_deg": 93.0
+   }
+  },
+  "DroneLeg_v3_armD": "behind camera",
+  "DroneLeg_v3_armB": "behind camera",
+  "DroneLeg_v3_armC": {
+   "H_along_slope": {
+    "diag_deg": 143.8,
+    "H_deg": 135.5,
+    "V_deg": 122.8
+   },
+   "H_along_Y": {
+    "diag_deg": 132.9,
+    "H_deg": 122.8,
+    "V_deg": 108.0
+   }
+  }
+ },
+ "sensitivity_unoccluded_margin_deg": {
+  "pinhole_19mm|DroneLeg_v3_armA|diag90|H_along_slope": 6.8,
+  "pinhole_19mm|DroneLeg_v3_armA|diag90|H_along_Y": 14.5,
+  "pinhole_19mm|DroneLeg_v3_armC|diag90|H_along_slope": 29.6,
+  "pinhole_19mm|DroneLeg_v3_armC|diag90|H_along_Y": 21.9,
+  "pinhole_25mm|DroneLeg_v3_armA|diag90|H_along_slope": 9.0,
+  "pinhole_25mm|DroneLeg_v3_armA|diag90|H_along_Y": 16.7,
+  "pinhole_25mm|DroneLeg_v3_armC|diag90|H_along_slope": 31.4,
+  "pinhole_25mm|DroneLeg_v3_armC|diag90|H_along_Y": 23.7
+ },
+ "lens_housing_check": {
+  "model": "cylinder Φ14 x 25 mm from camera face along optical axis (board not modelled)",
+  "lowest_point_z_mm": 35.9,
+  "overlap_mm3": {
+   "camera_mount_22deg_v6": 0.0
+  }
+ },
+ "sammanfattning_sv": [
+  "Lins: Waveshare IMX477 standard IR-CUT 90°, kretskortets baksida mot kameraytan, linsspetsen 25 mm ut längs normalen; pinhole antaget 3 mm innanför spetsen (22 mm från ytan) → linscentrum (9.2, 53.5, 41.3) mm, optisk axel 22° från lodrätt mot +X.",
+  "Resultat: INGET ben syns i bild med 90°-linsen – varken om 90° är diagonal (77,3×61,9°) eller horisontell (90×73,7°), och oavsett hur kortet roteras.",
+  "Marginal till närmaste ben (bakre höger, armA): diagonal 90° → 7.9° (långsida längs lutningen) / 15.6° (långsida fram/bak); HFOV 90° → 1.5° / 9.7°. Obs: HFOV-fallet med bildens långsida längs lutningen är snävt (1,5°) – rotera kortet så långsidan går fram/bak för ~10° marginal.",
+  "Främre höger ben (armC): minst 16.4° utanför bild. Vänstra benen (armB/armD) ligger bakom kameran.",
+  "Benet kommer in först vid diagonal FOV ≈ 106° (långsida längs lutningen) resp. ≈ 121° (långsida fram/bak) – alltså långt över 90°.",
+  "Känslighet: pinhole vid spetsen (25 mm) ger +1,1°, vid 19 mm −1,1° marginal (diag 90°). Linshuset Φ14×25 krockar inte med något (lägsta punkt z≈36 mm, ca 36 mm ovan mark med benen).",
+  "Ingen ramdel eller Pi-brickan syns. Benfoten som syntes med 160°-vidvinkel försvinner helt med 90°-linsen."
+ ]
+}

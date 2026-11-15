@@ -1,0 +1,258 @@
+{
+ "coord_system": "SO1V6 assembly (parts_out/*.stl, ASSEMBLY_NOTES): feet z=0, stack centre x=y=0, FRAM=-Y, BAK=+Y, mm",
+ "top_plate": {
+  "file": "/workspace/so1v6-assembly/parts_out/top-plate.stl",
+  "z_bottom": 98.0,
+  "z_top_surface": 100.0,
+  "thickness": 2.0,
+  "outline_x": [
+   -21.25,
+   21.25
+  ],
+  "outline_y": [
+   -75.36,
+   84.9
+  ],
+  "rear_edge_y": 84.9,
+  "rear_hole_cluster": {
+   "holes_xy": [
+    [
+     -11.0,
+     80.75
+    ],
+    [
+     11.0,
+     80.75
+    ]
+   ],
+   "diameter_measured": 2.98,
+   "nominal": "M3 clearance Ø3.0",
+   "cc_x": 22.0,
+   "centre_to_rear_edge": 4.15,
+   "status": "OCCUPIED: top ends of the 22 mm rear standoffs (standoff7/8 at (±11,80.75), z76–98, also through middle-plate). Mount must share these M3 screws – no free M3/M2 round holes further aft."
+  },
+  "other_rear_features": {
+   "small_slots": {
+    "centres": [
+     [
+      -5.5,
+      80.28
+     ],
+     [
+      5.5,
+      80.28
+     ]
+    ],
+    "size": "1.5 × 4.5 (Y-long)",
+    "note": "zip-tie/antenna slots, covered by base -> copy them through the base"
+   },
+   "strap_slots": {
+    "centres": [
+     [
+      -10.0,
+      61.0
+     ],
+     [
+      10.0,
+      61.0
+     ]
+    ],
+    "size": "2.0 × 24.5 (y 48.75–73.25)",
+    "note": "keep free; base front edge y=73.75 clears by 0.5 mm"
+   },
+   "forward_standoff_holes": {
+    "holes_xy": [
+     [
+      -14.6,
+      27.88
+     ],
+     [
+      14.6,
+      27.88
+     ]
+    ],
+    "d": 2.98,
+    "cc_x": 29.2,
+    "note": "too far forward for GPS"
+   },
+   "cutouts": "lightening cut-outs centred (0,49.73) 12.3×24.4, (±6.04,35.01), (0,27.28)"
+  }
+ },
+ "middle_plate_compare": {
+  "z": [
+   74,
+   76
+  ],
+  "rear_holes": "same Ø2.98 M3 at (±11,80.75) and (±14.6,27.88); 20×20 M2 Ø2.19 at (±10,43.5/63.5) used by camera mount v6; slots (±5.5,80.29)"
+ },
+ "bottom_plate_compare": {
+  "y_max": 24.68,
+  "note": "does not reach the rear – not relevant"
+ },
+ "m9n_5883": {
+  "source": "https://www.mateksys.com/Downloads/other/M9N-5883_step.zip (linked from mateksys.com/?portfolio=m9n-5883); saved /workspace/gps-mount/m9n/M9N-5883.step + product photos M9N-5883_0..4.jpg; analyze_step.py",
+  "pcb_outer": [
+   32.0,
+   32.0
+  ],
+  "corner_radius": 3.0,
+  "pcb_thickness_step": 0.624,
+  "pcb_thickness_note": "STEP says 0.62; assume ~1.0 when sizing screws",
+  "mount_holes": {
+   "pattern_cc": 26.0,
+   "diameter": 2.1,
+   "screw": "M2",
+   "positions_step": [
+    [
+     -13,
+     -13
+    ],
+    [
+     13,
+     -13
+    ],
+    [
+     -13,
+     13
+    ],
+    [
+     13,
+     13
+    ]
+   ]
+  },
+  "total_height_spec": 10.0,
+  "weight_g": 14.5,
+  "antenna_side": "patch 25.1×25.1, 4.5 mm high above PCB (STEP z −5.125…−0.624) – faces UP (sky)",
+  "component_side": "faces DOWN to the mount; tallest = 2× JST-GH-6P side-entry 4.35 mm, NEO-M9N 2.43, rest ≤1.8",
+  "connectors_step": {
+   "GH6P-2": "x −15.4…−10.55, y ±5.375 (ARROW edge)",
+   "GH6P-1": "x +10.55…+15.4, y ±5.375 (pad-row edge)"
+  },
+  "compass_chip_step": [
+   0.0,
+   -13.8
+  ],
+  "neo_m9n_step": "x −9.3…6.7, y 2.9…15.1",
+  "feed_via_step": [
+   2.5,
+   0.0,
+   1.1
+  ],
+  "arrow": "Silkscreen arrow on antenna side points to STEP −X edge (towards GH6P-2); derived by matching antenna feed pin (STEP +2.5,0) in the Matek antenna-side photo (pin 2.6 mm toward the pad row). Arrow is parallel to one 26 mm hole side. VERIFY on the real board.",
+  "matek_rules": "flat only, no tilt; ≥10 cm from power wires/ESC/motors/iron; INAV/BF arrow forward = CW270 flip; ArduPilot rotation None"
+ },
+ "m9n_in_frame_arrow_forward": {
+  "mapping": "STEP X→frame +Y, STEP Y→frame +X, STEP +Z(components)→frame −Z",
+  "module_centre_xy": [
+   0.0,
+   80.75
+  ],
+  "mag_xy": [
+   -13.8,
+   80.75
+  ],
+  "front_connector_xy_box": [
+   -5.375,
+   5.375,
+   65.35,
+   70.2
+  ],
+  "neo_x_y_box": [
+   2.9,
+   15.1,
+   71.45,
+   87.45
+  ],
+  "cable": "use the arrow-edge (front) JST-GH; plug enters horizontally from y≈64.75, cable goes forward/down to the stack"
+ },
+ "old_files_review": {
+  "SO1V6_M9N_gps_plate.stl (v1 mast)": "34×34×5.5, press-fit pocket 32.15, 4× Ø3.2 at 30.5 C-C for plate↔mast, cable gap 11.2 on −Y; NO M2 module holes. PARAMS assumed standoff_cc 30 (wrong, real 22) and rear 20×20 M2 (does not exist on top plate)",
+  "SO1V6_M9N_v2_gps_plate.stl": "34×34×4.2, pocket 32.2, 2× Ø3.2 at (±15.3,0), cable gap 11.6; NO M2 module holes",
+  "combo v3.x PARAMS": "already used screw_cc=22 M3 (correct) and later m2_spacing=26 (correct)"
+ },
+ "concept_v1": {
+  "H": 30.0,
+  "seat": "34×34×2.5, top at z=100+H, centred (0,80.75) – overhangs plate rear by 12.85",
+  "seat_t": 2.5,
+  "boss_h": 5.0,
+  "boss_od": 6.0,
+  "m2_cc": 26.0,
+  "ins_d": 3.2,
+  "ins_depth": 4.0,
+  "m2_tail_d": 2.2,
+  "base_w": 34.0,
+  "base_d": 14.0,
+  "floor_t": 3.0,
+  "tunnel_d": 6.4,
+  "m3_d": 3.3,
+  "flare": 10.0,
+  "yc": 80.75,
+  "description": "one-piece PETG riser: 34×14 foot over the two rear standoff holes, straight column, 45° flare to 34×34 seat, 4 bosses with M2 inserts",
+  "foot": "34 × 14 (x −17…17, y 73.75…87.75, overhangs plate edge by 2.85), 3 mm screw floor, 2× Ø3.3 through at (±11,80.75), add 1.6×4.6 slots at (±5.5,80.28)",
+  "base_fastening": "existing standoffs act as the nut: M3×10 socket head (replace the current top-plate screw; ≥5 mm thread engagement – check standoff thread depth). Heat-set inserts NOT possible/needed at the base because the holes are filled by standoffs.",
+  "driver_tunnels": "Ø6.4 from seat top to the 3 mm floor at (±11,80.75); fasten riser BEFORE mounting the GPS; needs 2.5 mm hex ≥30 mm",
+  "bosses": "4× Ø6 × 5.0 at (±13, 80.75±13); 0.65 mm clearance over 4.35 mm GH connectors",
+  "inserts": "M2×3 (OD≈3.5) heat-set, pocket Ø3.2 × 4.0, Ø2.2 tail hole below for M2×6",
+  "module_screws": "4× M2×6 from the antenna side; use low/small heads (Ø≤3.8) – patch corner sits ~0.6 mm from hole centre",
+  "print": "upright, foot on bed; flare 45° => support-free; tunnels/pockets vertical; PETG 3–4 walls, 25–40% infill",
+  "recommended_H": 30,
+  "H_range": [
+   20,
+   40
+  ]
+ },
+ "mag_distance_estimates": {
+  "assumptions": "stack box x,y ±18, z 74–92 (ESC/FC between arms and top plate); nearest rear motor (−91.92,77.14,z84). Battery/XT60 position unknown – if XT60 lead exits at the rear under the GPS it dominates.",
+  "by_H": {
+   "H0": {
+    "mag_xyz": [
+     -13.8,
+     80.75,
+     108.55
+    ],
+    "to_stack_box_mm": 64.9,
+    "to_stack_centre_mm": 85.8,
+    "to_rear_motor_mm": 82.0
+   },
+   "H20": {
+    "mag_xyz": [
+     -13.8,
+     80.75,
+     124.55
+    ],
+    "to_stack_box_mm": 70.7,
+    "to_stack_centre_mm": 91.9,
+    "to_rear_motor_mm": 88.1
+   },
+   "H30": {
+    "mag_xyz": [
+     -13.8,
+     80.75,
+     134.55
+    ],
+    "to_stack_box_mm": 75.8,
+    "to_stack_centre_mm": 96.8,
+    "to_rear_motor_mm": 93.1
+   },
+   "H40": {
+    "mag_xyz": [
+     -13.8,
+     80.75,
+     144.55
+    ],
+    "to_stack_box_mm": 81.8,
+    "to_stack_centre_mm": 102.5,
+    "to_rear_motor_mm": 98.9
+   }
+  },
+  "conclusion": "Flat pad gives ~65 mm to the stack – below Matek's 10 cm. H=30 gives ~76 mm to the stack edge / ~97 to its centre / ~93 to the rear motor; H=40 gets ~100 mm to stack centre & motor. Horizontal 78 mm to the rear motor is fixed by geometry."
+ },
+ "collision_notes": [
+  "seat front edge y=63.75, underside z=100+H−2.5 (flare starts at y=73.75, z=100+H−12.5): must clear a top-mounted battery if it reaches y>~64",
+  "rear props (inner tip x≈±27) clear seat ±17 by ~10 mm horizontally and are ~30 mm lower"
+ ],
+ "sketch_png": "/workspace/stl-preview/gps_mount_v1_sketch.png",
+ "sketch_script": "/workspace/gps-mount/gps_mount_v1_sketch.py",
+ "summary_sv": "Överplattans enda lediga fästpunkter bak är de två M3-hålen (Ø2,98 i STL, C–C 22,0 mm, i x=±11, y=80,75, 4,15 mm från bakkanten, plattans ovansida z=100) – men där sitter de 22 mm bakre distanserna, så fästet delar de befintliga skruvarna: en fot 34×14 mm med 3 mm golv läggs ovanpå plattan och dras fast med 2× M3×10 insexskruv rakt ner i distanserna (distansen blir ”muttern”, så inga inserts i foten). Från foten går en rak pelare som med 45° fasning breddas till ett plant säte 34×34×2,5 mm med fyra bossar Ø6×5 mm på 26×26 mm C–C med M2×3 heat-set-inserts (ficka Ø3,2×4,0) och M2×6 ovanifrån; 5 mm-bossarna ger fri höjd under kortets JST-GH-kontakter (4,35 mm). Modulen monteras plant med patchantennen uppåt och pilen fram (−Y, i Betaflight/INAV CW270 flip); då hamnar en JST-GH vid framkanten så kabeln går rakt fram mot stacken. Föreslagen höjd 30 mm (20–40 mm parameter) ger ca 76–97 mm till FC/ESC och ca 93 mm till bakre motorn; 40 mm når ca 100 mm. Nyckeltunnlar Ø6,4 genom sätet gör att skruvarna kan dras innan GPS:en sätts på. Allt skrivs ut stående i PETG utan support."
+}

@@ -1,0 +1,247 @@
+{
+ "camera": {
+  "origin_mm": [
+   3.17,
+   53.5,
+   56.14
+  ],
+  "optical_axis": [
+   0.3746,
+   -0.0,
+   -0.9272
+  ],
+  "axis_tilt_from_vertical_deg": 22.0,
+  "lean": "+X (höger sett bakifrån, fram=−Y)",
+  "note": "Pinhole/rect FOV, occlusion by frame parts included (z-buffer). Camera body/lens barrel not modelled. 6 mm lens on IMX477 sensor (6.29x4.71 mm) is really ~55x43 deg; diag-63 case uses 52.2x40.4."
+ },
+ "legs_unoccluded_angles": {
+  "DroneLeg_v3_armA": {
+   "slope_deg": [
+    41.1,
+    77.2
+   ],
+   "Y_deg": [
+    15.6,
+    60.4
+   ],
+   "min_off_axis_deg": 44.9,
+   "min_dist_mm": 77.1
+  },
+  "DroneLeg_v3_armD": {
+   "slope_deg": [
+    -89.6,
+    -86.4
+   ],
+   "Y_deg": [
+    80.0,
+    88.9
+   ],
+   "min_off_axis_deg": 86.6,
+   "min_dist_mm": 134.0
+  },
+  "DroneLeg_v3_armB": {
+   "slope_deg": [
+    -89.6,
+    -86.4
+   ],
+   "Y_deg": [
+    -89.6,
+    -87.0
+   ],
+   "min_off_axis_deg": 87.7,
+   "min_dist_mm": 196.6
+  },
+  "DroneLeg_v3_armC": {
+   "slope_deg": [
+    41.1,
+    77.2
+   ],
+   "Y_deg": [
+    -82.9,
+    -56.9
+   ],
+   "min_off_axis_deg": 60.9,
+   "min_dist_mm": 144.0
+  }
+ },
+ "cases": {
+  "6mm_CS_diag63": {
+   "H_along_Y": {
+    "H_deg": 52.2,
+    "V_deg": 40.4,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   },
+   "H_along_slope": {
+    "H_deg": 52.2,
+    "V_deg": 40.4,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   }
+  },
+  "mid_66x49": {
+   "H_along_Y": {
+    "H_deg": 66.0,
+    "V_deg": 49.0,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   },
+   "H_along_slope": {
+    "H_deg": 66.0,
+    "V_deg": 49.0,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   }
+  },
+  "wide_117x86_IMX477-160": {
+   "H_along_Y": {
+    "H_deg": 117.0,
+    "V_deg": 86.0,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": true,
+      "frame_pct": 0.11,
+      "min_off_axis_deg": 45.0,
+      "nearest_range_mm": 130.4,
+      "slope_deg": [
+       41.3,
+       42.8
+      ],
+      "Y_deg": [
+       23.1,
+       30.0
+      ]
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": true,
+      "frame_pct": 0.06,
+      "min_off_axis_deg": 60.9,
+      "nearest_range_mm": 194.5,
+      "slope_deg": [
+       41.3,
+       42.8
+      ],
+      "Y_deg": [
+       -58.5,
+       -57.0
+      ]
+     }
+    },
+    "other_parts_frame_pct": {}
+   },
+   "H_along_slope": {
+    "H_deg": 117.0,
+    "V_deg": 86.0,
+    "legs": {
+     "DroneLeg_v3_armA": {
+      "in_fov": true,
+      "frame_pct": 1.87,
+      "min_off_axis_deg": 45.0,
+      "nearest_range_mm": 109.3,
+      "slope_deg": [
+       41.3,
+       58.5
+      ],
+      "Y_deg": [
+       23.1,
+       38.1
+      ]
+     },
+     "DroneLeg_v3_armD": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armB": {
+      "in_fov": false
+     },
+     "DroneLeg_v3_armC": {
+      "in_fov": false
+     }
+    },
+    "other_parts_frame_pct": {}
+   }
+  }
+ },
+ "angular_margin_deg_positive_means_outside": {
+  "DroneLeg_v3_armA": {
+   "6mm_CS_diag63|H_along_slope": 15.2,
+   "6mm_CS_diag63|H_along_Y": 21.1,
+   "mid_66x49|H_along_slope": 8.3,
+   "mid_66x49|H_along_Y": 16.8,
+   "wide_117x86_IMX477-160|H_along_slope": -17.2,
+   "wide_117x86_IMX477-160|H_along_Y": -1.7
+  },
+  "DroneLeg_v3_armC": {
+   "6mm_CS_diag63|H_along_slope": 36.7,
+   "6mm_CS_diag63|H_along_Y": 30.8,
+   "mid_66x49|H_along_slope": 32.4,
+   "mid_66x49|H_along_Y": 23.9,
+   "wide_117x86_IMX477-160|H_along_slope": 13.9,
+   "wide_117x86_IMX477-160|H_along_Y": -1.0
+  }
+ },
+ "sammanfattning_sv": [
+  "Kamera: v6 bak under mellanplattan, linscentrum (3.2, 53.5, 56.1) mm, optisk axel 22° från lodrätt mot +X (ner/höger sett bakifrån).",
+  "Inga ben syns med 6 mm CS-lins (≈52×40°) eller 66×49° – oavsett hur kortet roteras. Närmaste ben (bakre höger, armA) ligger minst 15.2° utanför bildkanten för 6 mm och 8.3° för 66×49°.",
+  "Med vidvinkel IMX477-160 (117×86°) kommer foten (sulan, z 0–5 mm) på bakre höger ben (armA) in i bildkanten: ca 1.9 % av bilden om bildens långsida ligger längs lutningen, ca 0.11 % om långsidan ligger fram/bak. Närmast ca 109–130 mm bort, ~45° från axeln (hörnet mot +X/bak).",
+  "Främre höger ben (armC) tittar bara in i hörnet (≈0.06 %, ~61° från axeln, ~195 mm) i 117°-fallet med långsidan fram/bak. Vänstra benen (armB/armD) ligger bakom kameran – aldrig i bild.",
+  "Ingen ramdel eller Pi-brickan syns i något fall. Kamerahus/linsfattning är inte modellerade."
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "version": "tray_v4",
+ "orientation": {
+  "before": "v3: l\u00e5ngsida 80 mm l\u00e4ngs X (tv\u00e4rs \u00f6ver ramen)",
+  "after": "v4: l\u00e5ngsida 80 mm l\u00e4ngs Y (l\u00e4ngs ramen; FRAM=-Y)",
+  "print_outer_mm": [
+   40,
+   80,
+   17.5
+  ],
+  "world_outer_approx": "X\u00b120, Y\u00b140, under bottenplatta"
+ },
+ "screw_mounts": {
+  "pattern": "20x20 M3 \u00d83.0",
+  "print_xy": [
+   [
+    -9.82,
+    -9.977
+   ],
+   [
+    -9.82,
+    10.023
+   ],
+   [
+    10.18,
+    -9.977
+   ],
+   [
+    10.18,
+    10.023
+   ]
+  ],
+  "world_xy": [
+   [
+    9.825,
+    -9.957
+   ],
+   [
+    9.825,
+    10.043
+   ],
+   [
+    -10.175,
+    -9.957
+   ],
+   [
+    -10.175,
+    10.043
+   ]
+  ],
+  "cc_mm": 20.0,
+  "mount_resid_mm": [
+   0.025,
+   0.025,
+   0.025,
+   0.025
+  ]
+ },
+ "clearance": {
+  "tray_past_plate_mm": {
+   "x_plus": -4.24,
+   "x_minus": -4.26,
+   "y_plus": 15.34,
+   "y_minus": -42.48
+  },
+  "v3_past_plate_mm": {
+   "x_plus": 15.76,
+   "x_minus": 15.74,
+   "y_plus": -4.66,
+   "y_minus": -62.48
+  }
+ },
+ "collisions_mm3": {
+  "camera_mount_22deg_v6": 344.489
+ },
+ "aabb_gaps": {
+  "camera_mount_22deg_v6": {
+   "gap_x": -38.0,
+   "gap_y": -5.52,
+   "gap_z": -11.85,
+   "other_bounds": [
+    [
+     -19.0,
+     34.5,
+     53.65
+    ],
+    [
+     19.0,
+     72.5,
+     74.0
+    ]
+   ]
+  },
+  "ELRS_R24TD_block": {
+   "gap_x": -16.0,
+   "gap_y": 14.02,
+   "gap_z": 2.5,
+   "other_bounds": [
+    [
+     -8.0,
+     -82.0,
+     68.0
+    ],
+    [
+     8.0,
+     -54.0,
+     72.0
+    ]
+   ]
+  },
+  "ELRS_front_clip_v10": {
+   "gap_x": -40.0,
+   "gap_y": 6.46,
+   "gap_z": 6.5,
+   "other_bounds": [
+    [
+     -20.97,
+     -69.0,
+     72.0
+    ],
+    [
+     20.97,
+     -46.44,
+     98.0
+    ]
+   ]
+  },
+  "GPS_mast_rear_v4": {
+   "gap_x": -34.0,
+   "gap_y": 33.73,
+   "gap_z": 34.5,
+   "other_bounds": [
+    [
+     -17.0,
+     73.75,
+     100.0
+    ],
+    [
+     17.0,
+     130.98,
+     165.41
+    ]
+   ]
+  },
+  "Battery_CNHL_6S_1500": {
+   "gap_x": -37.0,
+   "gap_y": -77.0,
+   "gap_z": 34.5,
+   "other_bounds": [
+    [
+     -18.5,
+     -38.5,
+     100.0
+    ],
+    [
+     18.5,
+     38.5,
+     143.0
+    ]
+   ]
+  },
+  "cam-plate-1(+X)": {
+   "gap_x": -2.0,
+   "gap_y": -0.78,
+   "gap_z": 0.5,
+   "other_bounds": [
+    [
+     10.1,
+     -88.67,
+     66.0
+    ],
+    [
+     12.1,
+     -39.2,
+     100.0
+    ]
+   ]
+  },
+  "cam-plate-2(-X)": {
+   "gap_x": -2.0,
+   "gap_y": -0.78,
+   "gap_z": 0.5,
+   "other_bounds": [
+    [
+     -12.1,
+     -88.67,
+     66.0
+    ],
+    [
+     -10.1,
+     -39.2,
+     100.0
+    ]
+   ]
+  }
+ },
+ "files": {
+  "print_stl": "/workspace/so1v6-assembly/tray_40x80_v4_PRINT.stl",
+  "print_alias": "/workspace/so1v6-assembly/tray_v4_PRINT.stl",
+  "viewer": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_montage_tray_v4.html",
+  "downloads_stl": "/home/box/Downloads/tray_40x80_v4_PRINT.stl",
+  "downloads_html": "/home/box/Downloads/SO1V6_3D_montage_tray_v4.html"
+ }
+}

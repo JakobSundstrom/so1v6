@@ -1,0 +1,129 @@
+{
+ "params": {
+  "Z0": 100.0,
+  "base_t": 5.0,
+  "orig_block_t": 15.0,
+  "base_w": 32.0,
+  "base_front_y": 73.75,
+  "base_rear_y": 91.0,
+  "stem_y": 80.75,
+  "hole_x": 11.0,
+  "hole_y": 80.75,
+  "ins_d": 4.0,
+  "ins_depth": 4.0,
+  "ins_chamfer": 0.4,
+  "m3_clear": 3.3,
+  "slot_x": 5.5,
+  "slot_y": 80.28,
+  "slot_w": 1.6,
+  "slot_l": 4.6,
+  "base_ch_v": 2.0,
+  "base_ch_top": 0.6,
+  "base_ch_bot": 0.3,
+  "rho": 1.27,
+  "PLATE_ADD": 3.5,
+  "PLATE_SHIFT": 9.752,
+  "m2_ins_d": 3.2,
+  "m2_ins_depth": 4.0,
+  "m2_ins_chamfer": 0.3,
+  "m2_tail": 2.2,
+  "plate_t": 3.5,
+  "stem_axis_at_underside_local_y": 9.752,
+  "m2_local_xy": [
+   [
+    -13.0,
+    13.0
+   ],
+   [
+    13.0,
+    13.0
+   ],
+   [
+    -13.0,
+    -13.0
+   ],
+   [
+    13.0,
+    -13.0
+   ]
+  ],
+  "plate_total_t": 7.0,
+  "m2_floor_under_insert": 3.0,
+  "stem_section_under_plate_local_y": [
+   5.14,
+   14.95
+  ],
+  "plate_local_y_after_shift": [
+   -7.25,
+   26.75
+  ]
+ },
+ "bbox_frame": [
+  [
+   -17.0,
+   73.75,
+   100.0
+  ],
+  [
+   17.0,
+   130.98,
+   165.41
+  ]
+ ],
+ "height_total": 65.41,
+ "volume_mm3": 12776.1,
+ "mass_g": 16.2,
+ "mass_g_note": "100% solid PETG upper bound",
+ "insert_holes_xy": [
+  [
+   -11.0,
+   80.75
+  ],
+  [
+   11.0,
+   80.75
+  ]
+ ],
+ "stem_section_at_base_top": [
+  77.34,
+  86.65,
+  -2.5,
+  2.5
+ ],
+ "gps_plate_bbox": [
+  [
+   -17.0,
+   96.87,
+   158.26
+  ],
+  [
+   17.0,
+   130.98,
+   165.41
+  ]
+ ],
+ "gps_m2_holes_frame": [
+  [
+   -13.0,
+   100.92,
+   165.06
+  ],
+  [
+   -13.0,
+   126.91,
+   164.61
+  ],
+  [
+   13.0,
+   100.92,
+   165.06
+  ],
+  [
+   13.0,
+   126.91,
+   164.61
+  ]
+ ],
+ "valid": true,
+ "solids": 1
+}

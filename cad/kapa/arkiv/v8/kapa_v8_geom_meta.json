@@ -1,0 +1,24 @@
+{
+  "bounds": [
+    [
+      -20.0,
+      -75.0,
+      100.0
+    ],
+    [
+      20.0,
+      86.7,
+      128.0
+    ]
+  ],
+  "volume_mm3": 22824.9,
+  "watertight": true,
+  "faces": 23518,
+  "n_bodies": 2,
+  "zmax": 128.0,
+  "front_outer_at_cut": 20.0,
+  "front_inner_at_cut": 18.4,
+  "wall_inner": 18.0,
+  "wall_outer": 20.0,
+  "note": "concept viewer solid, not PRINT"
+}

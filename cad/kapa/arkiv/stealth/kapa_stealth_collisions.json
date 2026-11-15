@@ -1,0 +1,33 @@
+{
+ "collisions_mm3": {
+  "top-plate": 0.0,
+  "cam-plate-1(+X)": 0.0,
+  "cam-plate-2(-X)": 0.0,
+  "standoff1_30mm": 0.0,
+  "standoff2_30mm": 0.0,
+  "standoff4_30mm": 0.0,
+  "standoff5_30mm": 0.0,
+  "Battery_CNHL_6S_1500": 0.0,
+  "ELRS_front_clip_v10": 0.0,
+  "M3-skruvhuvud (-14.6,-52.88)": 0.0,
+  "M3-skruvhuvud (-14.6,-27.88)": 0.0,
+  "M3-skruvhuvud (+14.6,-52.88)": 0.0,
+  "M3-skruvhuvud (+14.6,-27.88)": 0.0
+ },
+ "min_gap_mm": {
+  "top-plate": 0.0,
+  "cam-plate-1(+X)": 0.03,
+  "cam-plate-2(-X)": 0.04,
+  "standoff1_30mm": 2.0,
+  "standoff2_30mm": 2.0,
+  "standoff4_30mm": 2.0,
+  "standoff5_30mm": 2.0,
+  "Battery_CNHL_6S_1500": 0.5,
+  "ELRS_front_clip_v10": 2.0,
+  "M3-skruvhuvud (-14.6,-52.88)": 0.0,
+  "M3-skruvhuvud (-14.6,-27.88)": 0.0,
+  "M3-skruvhuvud (+14.6,-52.88)": 0.0,
+  "M3-skruvhuvud (+14.6,-27.88)": 0.0
+ },
+ "prop_tip_clearance_mm": 11.4
+}

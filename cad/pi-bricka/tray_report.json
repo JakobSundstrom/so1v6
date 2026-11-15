@@ -1,0 +1,14 @@
+{
+ "rotation": "180deg about Y (flipped: floor up against plate, open side down)",
+ "t": [
+  0.005,
+  0.02,
+  65.5
+ ],
+ "resid": [
+  0.025,
+  0.025,
+  0.025,
+  0.025
+ ]
+}

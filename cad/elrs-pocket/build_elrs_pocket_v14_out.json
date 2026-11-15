@@ -1,0 +1,127 @@
+{
+ "P": {
+  "IW": 16.5,
+  "IL": 32.6,
+  "WALL": 1.6,
+  "FLOOR": 1.6,
+  "SEAT": 4.0,
+  "LED_H": 1.4,
+  "LED_W": 1.7,
+  "HX": 14.6,
+  "HY": 12.5,
+  "HOLE_D": 3.2,
+  "TAB_T": 4.0,
+  "STRIP_X": 14.5,
+  "PAD_D": 7.0,
+  "NOTCH_W": 10.0,
+  "NOTCH_D": 2.0,
+  "SLOT_W": 5.5,
+  "SLOT_D": 5.5,
+  "T_LEN": 30.0,
+  "T_W": 30.0,
+  "T_T": 5.5,
+  "T_STEM_W": 10.0,
+  "T_BAR_D": 6.0,
+  "TUBE_ID": 5.1,
+  "TUBE_WALL": 1.0,
+  "TUBE_X": 10.0,
+  "ARM_EXT_PX": 10.0,
+  "TV_LEN": 20.0,
+  "TH_REAR": -34.9,
+  "LED_ID": 5.4,
+  "LED_WALL": 1.0,
+  "LED_LEN": 20.0,
+  "LED_PITCH": 6.4,
+  "LED_AXIS_Z": -12.0,
+  "GUSSET_Y0": -30.9,
+  "GUSSET_XMAX": 18.1,
+  "GUSSET_SIDE_TOP": -12.5,
+  "GUSSET_K": 0.95,
+  "PETG": 1.27
+ },
+ "volume_mm3": 8265.5,
+ "mass_g_solid": 10.5,
+ "bbox_local": [
+  -19.85,
+  25.0,
+  -47.9,
+  16.3,
+  -19.75,
+  7.85
+ ],
+ "checks": {
+  "bores_clear": {
+   "vert": 0.0,
+   "horiz": 0.0,
+   "led": [
+    0.0,
+    0.0
+   ],
+   "behind_led_bores": [
+    0.0,
+    0.0
+   ],
+   "slot_path_x0_zm3": [],
+   "notch_path_x4_zm1": []
+  },
+  "pcb_interference_mm3": 0.0,
+  "gusset": {
+   "Y0": -30.9,
+   "vol": 2132.3,
+   "bbox": [
+    -19.85,
+    19.85,
+    -30.89,
+    -12.5,
+    -7.0,
+    7.85
+   ]
+  },
+  "tubes": {
+   "vert_centre_xy": [
+    20.0,
+    -44.35
+   ],
+   "vert_z": [
+    -19.75,
+    0.25
+   ],
+   "horiz_y": [
+    -47.900000000000006,
+    -34.9
+   ],
+   "horiz_len": 13.0,
+   "led_y": [
+    -47.900000000000006,
+    -27.900000000000006
+   ],
+   "tip_y": -47.900000000000006
+  },
+  "holes": [
+   [
+    -14.6,
+    -12.5
+   ],
+   [
+    -14.6,
+    12.5
+   ],
+   [
+    14.6,
+    -12.5
+   ],
+   [
+    14.6,
+    12.5
+   ]
+  ],
+  "interference_with_bottom_plate_mm3": 0.0,
+  "top_face_mm2": 569.5,
+  "top_face_on_carbon_pct": 88.9,
+  "print_bbox": [
+   43.1,
+   20.0,
+   64.2
+  ]
+ }
+}

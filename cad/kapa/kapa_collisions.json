@@ -1,0 +1,79 @@
+{
+ "A": {
+  "collisions_mm3": {
+   "bottom-plate": 0.0,
+   "top-plate": 0.0,
+   "armB@225": 0.0,
+   "armC@315": 0.0,
+   "cam-plate-1(+X)": 0.0,
+   "cam-plate-2(-X)": 0.0,
+   "standoff2_30mm": 0.0,
+   "standoff5_30mm": 0.0,
+   "ELRS_front_clip_v10": 0.0,
+   "ELRS_R24TD_block": 0.0,
+   "Y_antennfaste": 0.0
+  },
+  "min_surface_gap_mm": {
+   "bottom-plate": 0.05,
+   "top-plate": 0.0,
+   "armB@225": 30.11,
+   "armC@315": 30.07,
+   "cam-plate-1(+X)": 0.5,
+   "cam-plate-2(-X)": 0.5,
+   "standoff2_30mm": 2.0,
+   "standoff5_30mm": 2.0,
+   "ELRS_front_clip_v10": 2.0,
+   "ELRS_R24TD_block": 14.24,
+   "Y_antennfaste": 2.55
+  },
+  "prop_tip_clearance_mm": 8.0
+ },
+ "B": {
+  "collisions_mm3": {
+   "bottom-plate": 0.0,
+   "top-plate": 0.0,
+   "armB@225": 0.0,
+   "armC@315": 0.0,
+   "cam-plate-1(+X)": 0.0,
+   "cam-plate-2(-X)": 0.0,
+   "standoff2_30mm": 0.0,
+   "standoff5_30mm": 0.0,
+   "ELRS_front_clip_v10": 0.0,
+   "ELRS_R24TD_block": 0.0,
+   "Y_antennfaste": 0.0
+  },
+  "min_surface_gap_mm": {
+   "bottom-plate": 0.05,
+   "top-plate": 0.0,
+   "armB@225": 30.63,
+   "armC@315": 30.69,
+   "cam-plate-1(+X)": 0.5,
+   "cam-plate-2(-X)": 0.5,
+   "standoff2_30mm": 2.0,
+   "standoff5_30mm": 2.0,
+   "ELRS_front_clip_v10": 2.0,
+   "ELRS_R24TD_block": 14.24,
+   "Y_antennfaste": 2.55
+  },
+  "prop_tip_clearance_mm": 7.4
+ },
+ "C": {
+  "collisions_mm3": {
+   "bottom-plate": 0.0,
+   "armB@225": 0.0,
+   "armC@315": 0.0,
+   "cam-plate-1(+X)": 0.0,
+   "cam-plate-2(-X)": 0.0,
+   "Y_antennfaste": 0.0
+  },
+  "min_surface_gap_mm": {
+   "bottom-plate": 0.05,
+   "armB@225": 37.15,
+   "armC@315": 37.14,
+   "cam-plate-1(+X)": 0.6,
+   "cam-plate-2(-X)": 0.6,
+   "Y_antennfaste": 1.15
+  },
+  "prop_tip_clearance_mm": 9.7
+ }
+}

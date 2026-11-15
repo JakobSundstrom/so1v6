@@ -1,0 +1,12 @@
+SO1V6_assembly_with_ELRS_v5 – SO1V6_legs_pi_cam_v6 (ram + 4x DroneLeg_v3 + Pi-bricka tray_75x35 + kamerafäste 22° v6) + ELRS-ficka v5
+Bas: parts_legs_pi_cam_v6.pkl, alla delar oförändrade. Ny pkl: parts_legs_pi_cam_v6_elrs_v5.pkl. GPS-fäste v2 ingår inte (fanns inte i v6-basen).
+Koordinater: sulor z=0, FRAM=−Y, bottenplatta z 65.5–68 (undersida uppmätt 65.500).
+ELRS-ficka v5: SO1V6_ELRS_pocket_v5_mounted_local.stl, Rz=0, translation (0, −40.384, 65.500).
+  Bottenplattans främre hål uppmätta (±14.600, −27.884) / (±14.600, −52.884), Ø2.99 → C–C 29.2 × 25.0.
+  Fickans Ø3.2-hål vid plattan: hålrest 0.000 mm (alla 4). Avvikelse mot befintlig _global.stl: 0.004 mm.
+  Fickans bbox X −18.1..18.1, Y −95.28..−24.08, Z 44.5..65.5. T-spetsen/tuberna sticker 12.8 mm förbi plattnosen (Y −82.46).
+Kollision: bottenplatta 0 mm³ (endast ytkontakt, kolfibern är fickans tak). Övriga delar 0.
+Minsta avstånd: kamplattor 0.5 mm (deras flikar slutar z=66 i plattslitsarna, 0.5 över undersidan, fickan täcker slitsarna underifrån),
+  armar B/C 2.5 mm (ovanför plattan), främre 30 mm-distanser 2.5 mm, Pi-bricka 6.6 mm, ben ≥61 mm.
+Skruv: 4× M3 underifrån genom fickan (Ø3.2) och upp genom bottenplattan, inga insatser.
+Skript: elrs_v5_assembly_build.py, render_elrs_v5_assembly.py. Rapport: elrs_v5_assembly_report.json. Separat del: parts_out/SO1V6_ELRS_pocket_v5_mounted.stl.

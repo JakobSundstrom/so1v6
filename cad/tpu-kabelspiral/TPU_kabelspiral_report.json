@@ -1,0 +1,16 @@
+{
+  "watertight": true,
+  "volume_mm3": 510.9,
+  "extents_mm": [
+    6.3,
+    6.3,
+    65.56
+  ],
+  "id_mm": 3.8,
+  "od_mm": 6.199999999999999,
+  "wall_mm": 1.2,
+  "ribbon_mm": 2.8,
+  "pitch_mm": 7.0,
+  "length_mm": 65.56,
+  "turns": 9.0
+}

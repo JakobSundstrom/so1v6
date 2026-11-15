@@ -1,0 +1,11 @@
+SO1V6_assembly_with_ELRS_v7 – ELRS v6-assemblyn med ELRS-ficka v7 + batteri.
+ELRS v7 (parts_out/SO1V6_ELRS_pocket_v7_mounted.stl), translation (0, -40.384, 65.500), Rz=0. 4 hål rest 0.000 mm, krock 0 mm³.
+ Ändring mot v6: lodräta Ø3-tuben (ID 3 / OD 5 / 20 lång) centrerad på T:ets mittplan: lokal Z +1.25..-18.75 (T mitt -8.75; 8.25 mm över T-ovansida, 8.25 under T-undersida).
+ Kvar på förlängda +X-armen: X=+20, Y=-44.9 lokalt = global (20, -85.28), global Z 46.75..66.75. Ligger framför plattnosen: 7.9 mm fritt till bottenplattan, 5.4 mm till cam-plate-1, 0 mm³ krock.
+ (Centrerad i X=0 går inte: där sitter fickan ovanför och LED-tuberna X ±3 under.)
+Batteri CNHL SpeedyPizzaDrones Pro 6S 1500 150C, 77x37x43, 247 g, gult. Lång axel Y, 37 i X, 43 i Z.
+ Bounds X -18.5..18.5, Y -38.5..38.5, Z 100.0..143.0 (vilar på topplattans ovansida Z=100). Centrerat på farkostens mitt (motorcentrum X=0,Y=0); topplattan X ±21.25, Y -75.36..84.9.
+ Krock topplatta 0 mm³. XT60 = enkelt svart block på kort ledning bak (+Y) (Battery_XT60).
+Bas: parts_legs_pi_cam_v6_elrs_v6.pkl-delar. Ny pkl: parts_legs_pi_cam_v6_elrs_v7_batt.pkl.
+Skript: elrs_v7_assembly_build.py, render_elrs_v7_assembly.py, build_elrs_v7_viewer.py. Rapport: elrs_v7_assembly_report.json.
+Webb: web-viewer/SO1V6_assembly_with_ELRS_v7_viewer.html (+ .glb).

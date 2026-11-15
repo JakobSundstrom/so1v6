@@ -1,0 +1,53 @@
+{
+  "watertight": true,
+  "volume_mm3": 6593.5,
+  "volume_cm3": 6.59,
+  "mass_g_petg": 8.37,
+  "bounds_model": [
+    [
+      -29.81,
+      -26.0,
+      0.0
+    ],
+    [
+      29.81,
+      28.95,
+      7.0
+    ]
+  ],
+  "extents_mm": [
+    59.62,
+    54.95,
+    7.0
+  ],
+  "bounds_print": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      59.62,
+      54.95,
+      7.0
+    ]
+  ],
+  "faces": 2512,
+  "holes_xy": [
+    [
+      -14.6,
+      0.0
+    ],
+    [
+      14.6,
+      0.0
+    ]
+  ],
+  "hole_cc_mm": 29.2,
+  "arm_angle_deg": 55,
+  "arm_id_mm": 5.2,
+  "insert_d_mm": 4.6,
+  "insert_depth_mm": 4.0,
+  "thickness_mm": 7.0,
+  "print_file": "/workspace/antennfaste_Y.stl"
+}

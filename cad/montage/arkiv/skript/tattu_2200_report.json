@@ -1,0 +1,362 @@
+{
+  "source_viewer": "/workspace/SO1V6_3D_kamera_skydd_v1.html",
+  "source_glb": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_kamera_skydd_v1.glb",
+  "out_html": "/workspace/SO1V6_3D_tattu_2200.html",
+  "out_glb": "/workspace/so1v6-assembly/web-viewer/SO1V6_3D_tattu_2200.glb",
+  "coordinate_system": "mm; origin at craft/motor centre X=Y=0; FRONT=-Y; rear=+Y; ground Z=0; top-plate upper face Z=100",
+  "old_battery": {
+    "name": "Battery_CNHL_6S_1500",
+    "faces": 12,
+    "verts": 8,
+    "unique_verts": 8,
+    "watertight": true,
+    "is_simple_box": true,
+    "extents_xyz_mm": [
+      37.0,
+      77.0,
+      43.0
+    ],
+    "bounds": [
+      [
+        -18.5,
+        -23.5,
+        100.0
+      ],
+      [
+        18.5,
+        53.5,
+        143.0
+      ]
+    ],
+    "center": [
+      0.0,
+      15.0,
+      121.5
+    ],
+    "volume_mm3": 122507.0,
+    "axes": "long axis Y (front=-Y, rear=+Y); width X; height Z; rests on top-plate upper face z=100",
+    "shift_applied": "+15 mm in +Y (rearward) from original Y-centered 77 mm pack",
+    "original_unshifted_bounds": [
+      [
+        -18.5,
+        -38.5,
+        100.0
+      ],
+      [
+        18.5,
+        38.5,
+        143.0
+      ]
+    ]
+  },
+  "new_battery": {
+    "name": "Battery_Tattu_RLine_V5_2200_6S",
+    "label": "Tattu2200",
+    "product": "Tattu R-Line Version 5.0 2200mAh 6S 150C 22.2V LiPo XT60",
+    "mesh": "cosmetic axis-aligned box approximation of conservative retail envelope; not a detailed pack CAD (no XT60/wire/shrink sculpt)",
+    "envelope_modelled_mm": {
+      "X_width": 34.0,
+      "Y_length": 108.0,
+      "Z_height": 50.0
+    },
+    "official_mm": {
+      "L": 106.3,
+      "W": 34.17,
+      "H": 48.96,
+      "mass_g": 346,
+      "mass_tol_g": 20,
+      "source": "genstattu.com"
+    },
+    "swedish_seller_mm": {
+      "L": 108.0,
+      "W": 34.0,
+      "H": 50.0,
+      "mass_g": 358,
+      "source": "servoexperten.se approx"
+    },
+    "placement": "retained current post-+15 mm placement: center X=0 Y=15, bottom Z=100 (same as CNHL after rearward shift)",
+    "bounds": [
+      [
+        -17.0,
+        -39.0,
+        100.0
+      ],
+      [
+        17.0,
+        69.0,
+        150.0
+      ]
+    ],
+    "center": [
+      0.0,
+      15.0,
+      125.0
+    ],
+    "volume_mm3": 183600.0,
+    "faces": 12,
+    "verts": 8
+  },
+  "slot_mm": {
+    "kapa_rear_Y": -24.0,
+    "mast_front_Y": 73.75,
+    "available": 97.75,
+    "pack_length": 108.0,
+    "shortfall": 10.25
+  },
+  "initial_placement": {
+    "center_y": 15.0,
+    "bounds": [
+      [
+        -17.0,
+        -39.0,
+        100.0
+      ],
+      [
+        17.0,
+        69.0,
+        150.0
+      ]
+    ],
+    "vs_parts": {
+      "kapa_v5": {
+        "gap_mm": 0.026,
+        "intersection_mm3": 973.787,
+        "aabb_overlap": true
+      },
+      "GPS_mast_rear_v4": {
+        "gap_mm": 4.75,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_puck_v4": {
+        "gap_mm": 23.764,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "M9N_5883_module": {
+        "gap_mm": 34.118,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "kamera_skydd_v1": {
+        "gap_mm": 33.276,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "top-plate": {
+        "gap_mm": 0.001,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "camera_mount_22deg_v6": {
+        "gap_mm": 26.0,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "ELRS_front_clip_v10": {
+        "gap_mm": 10.109,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "ELRS_R24TD_block": {
+        "gap_mm": 28.0,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "user_pi_box_ny_pi_lada": {
+        "gap_mm": 34.5,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "Y_antennfaste": {
+        "gap_mm": 34.5,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "cam-plate-1(+X)": {
+        "gap_mm": 0.511,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "cam-plate-2(-X)": {
+        "gap_mm": 0.571,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_env_PCB": {
+        "gap_mm": 36.073,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_env_patch": {
+        "gap_mm": 39.22,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_env_GH_header_L": {
+        "gap_mm": 34.114,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_env_GH_header_R": {
+        "gap_mm": 57.935,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_env_GHR06_plug": {
+        "gap_mm": 59.31,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_env_cable_R3": {
+        "gap_mm": 64.736,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_env_cable_R5": {
+        "gap_mm": 64.736,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_env_M2_standoffs": {
+        "gap_mm": 33.882,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_env_M2_screw_heads": {
+        "gap_mm": 37.33,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "gps_env_cable_under_plate": {
+        "gap_mm": 51.23,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "cam_IMX477_PCB": {
+        "gap_mm": 31.227,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "cam_IRCUT_holder": {
+        "gap_mm": 35.852,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "cam_lens_M12_phi14": {
+        "gap_mm": 44.303,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "cam_FFC_connector": {
+        "gap_mm": 32.649,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "cam_JST_IRCUT": {
+        "gap_mm": 35.553,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "cam_IR_switch": {
+        "gap_mm": 41.022,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      },
+      "cam_FFC_cable": {
+        "gap_mm": 20.205,
+        "intersection_mm3": 0.0,
+        "aabb_overlap": false
+      }
+    }
+  },
+  "alternative_positions_not_applied": {
+    "current_center_Y15": {
+      "center_y": 15.0,
+      "bounds": [
+        [
+          -17.0,
+          -39.0,
+          100.0
+        ],
+        [
+          17.0,
+          69.0,
+          150.0
+        ]
+      ],
+      "kapa_inter_mm3": 973.787,
+      "kapa_gap_mm": 0.023,
+      "mast_inter_mm3": 0.0,
+      "mast_gap_mm": 4.75,
+      "puck_gap_mm": 23.775
+    },
+    "keep_kapa_gap_0.5_front_Y-23.5": {
+      "center_y": 30.5,
+      "bounds": [
+        [
+          -17.0,
+          -23.5,
+          100.0
+        ],
+        [
+          17.0,
+          84.5,
+          150.0
+        ]
+      ],
+      "kapa_inter_mm3": 0.0,
+      "kapa_gap_mm": 0.5,
+      "mast_inter_mm3": 1698.78,
+      "mast_gap_mm": 0.005,
+      "puck_gap_mm": 12.136
+    },
+    "flush_mast_front_Y73.75": {
+      "center_y": 19.75,
+      "bounds": [
+        [
+          -17.0,
+          -34.25,
+          100.0
+        ],
+        [
+          17.0,
+          73.75,
+          150.0
+        ]
+      ],
+      "kapa_inter_mm3": 704.01,
+      "kapa_gap_mm": 0.006,
+      "mast_inter_mm3": 0.0,
+      "mast_gap_mm": 0.001,
+      "puck_gap_mm": 20.165
+    }
+  },
+  "position_adjustment": "none \u2014 not feasible to clear both k\u00e5pa v5 and GPS mast while retaining those parts",
+  "decision": "Retained current placement (center X=0, Y=15, bottom Z=100). The conservative 108 mm pack is 10.25 mm longer than the 97.75 mm Y-slot between k\u00e5pa v5 rear face (Y=-24) and GPS mast front (Y=73.75). No small Y adjustment can clear both while retaining those parts. A rearward shift that keeps the old 0.5 mm kapa gap collides with the GPS mast; a forward/flush-to-mast shift still intersects the canopy. Mount was not redesigned.",
+  "final_placement": {
+    "center_y": 15.0,
+    "bounds": [
+      [
+        -17.0,
+        -39.0,
+        100.0
+      ],
+      [
+        17.0,
+        69.0,
+        150.0
+      ]
+    ],
+    "kapa_intersection_mm3": 973.787,
+    "kapa_gap_mm": 0.026,
+    "mast_intersection_mm3": 0.0,
+    "mast_gap_mm": 4.75,
+    "puck_gap_mm": 23.764
+  },
+  "collision_meshes_in_viewer": [
+    "kollision_kapa_v5"
+  ],
+  "browser_visually_checked": false,
+  "note": "HTML/GLB validated by mesh bounds, glTF magic and script structure. Not opened in a browser in this run."
+}

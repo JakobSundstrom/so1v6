@@ -1,0 +1,7 @@
+SO1V6_with_DroneLeg_v3 – Source One V6 5" + 4x DroneLeg_v3
+Koordinater (mm): mark/sulor z=0, ramens nav (stack-centrum) i x=y=0, FRAM = -Y, bak = +Y.
+Stack (z): ben 0–65.5 | bottenplatta 65.5–68 | armar+brace 68–74 | mittplatta 74–76 | 22 mm distanser bak | 30 mm distanser fram (från bottenplattan) | toppplatta 98–100
+Armar: rotrhål 20x20 + 30.5x30.5 (Ø3), wide-X, motorer i (±91.92, ±77.14) -> 240 mm diagonal (TBS-spec 240).
+Kamplattor: vertikala vid x=±(10.1–12.1), flikar i slitsarna i botten-/toppplattan.
+Distanser (Ø5) är generiska cylindrar (finns inte i filerna). Fästen (GoPro/O4/SMA/ImT/AN/skate) ej med – alternativ som krockar.
+Ben: bästa passning mot armens 4 motorhål + mitthål, restfel 0.01 mm; blocket mot armens undersida, 20° utåt, alla sulor z=0, 37.4 mm utanför motorcentrum.

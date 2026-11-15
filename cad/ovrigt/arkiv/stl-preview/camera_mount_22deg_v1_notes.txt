@@ -1,0 +1,43 @@
+Kamerafäste 22° v1 – SO1V6 (PETG)
+=================================
+Koordinater (STL): toppytan z=0 ligger mot bottenplattans undersida, fästet hänger ned i −Z.
+Hålmönster centrerat i origo. Kameraplanet lutar 22° runt Y (högt vid −X, tunt vid +X).
+
+Mått (uppmätta på STL)
+- Bbox: 40.0 × 40.0 × 22.16 mm (X × Y × Z)
+- Basfläns: 40×40 mm, 3.0 mm, hörnradie 2.5 mm, 2 lättningsurtag 19×7 mm
+- Fästhål mot drönaren: 4 st, C–C 29.200 (X) × 25.000 (Y) mm, centrerat
+- Bossar Ø9 runt varje hål, 7.0 mm djupa från toppen (vid +X smälter de ihop med kameraplattan)
+- Kameraplatta: 3.0 mm, 22.0° mot basen (uppmätt 21.98–22.03°), 40 (Y) × ~43 mm (längs lutningen)
+- Kamerahål: 4× Ø2.7 (M2.5), 30.0 × 30.0 mm C–C, vinkelräta mot kameraplanet,
+  mönstret förskjutet 3 mm mot den höga (−X) änden för att inte krocka med insatserna vid +X
+- Lättningsurtag i kameraplattan: 2 st 21×9 mm
+- Hålrum: 2 sidoväggar 2.5 mm + mittribba 2.5 mm, öppet i −X-änden
+- Tunn ände (+X) 6.0 mm hög, hög ände (−X) 22.16 mm (= 6 + 40·tan22°)
+- Volym 10.68 cm³ ≈ 13.6 g vid 100 % fyllnad (PETG 1.27 g/cm³); i praktiken ~10–12 g
+
+Insatser (värmgängade)
+- M3 värmgängad mässingsinsats, kort typ: Ø ca 4.6–5.0 utv, längd 3–4 mm (t.ex. M3×4×5)
+- Ficka: Ø5.2 × 4.0 mm djup, PRESSAS IN FRÅN TOPPEN (z=0, plattsidan) med lödkolv, plan med ytan
+- Under fickan: Ø3.2 frigång för skruvspetsen (till z=−7.0 genom bossen vid −X; blind till z=−6.5 vid +X)
+- Varför från toppen och inte underifrån: vid +X-hålen sitter kameraplattan direkt under basen
+  (bara ~1–2 mm luft) så lödkolven kommer inte åt underifrån. Insatsens fläns/topp ligger an
+  mot kolfibern när skruven dras – samma lastväg, och alla fyra går att montera.
+
+Skruv
+- M3 från ovansidan genom kolfiberplattan (2.5 mm) ned i insatsen: M3×6 (max M3×8 → spets slutar ~5.5 mm ned)
+- Kamera: M2.5, mutter/huvud inne i hålrummet nås via öppna −X-änden. Vid +X-paret är det
+  ~3 mm luft mellan kameraplattan och basen – en låg M2.5-mutter (2 mm) går in; hålen går
+  igenom till toppytan så längre skruv inte bottnar.
+
+Utskrift
+- Rekommenderat: toppytan (z=0) mot byggplattan. Basen blir plan och exakt mot kolfibern,
+  bossar/väggar/ribba växer rakt upp, insatsfickorna är öppna uppåt-nedåt utan stöd.
+  Kameraplattans insida (22° mot horisontalen) bildas som bryggor på ~16 mm mellan sidovägg
+  och mittribba – OK i PETG med bridging; ev. tree-support inne i hålrummet (öppen −X-ände = lätt att ta bort).
+- 4 perimetrar, 30–40 % gyroid, 0.2 mm lager.
+- Ej filéad (endast rundade hörn R2.5 i planvy); bryt kanter lätt med fil/kniv vid behov.
+
+Filer
+- camera_mount_22deg_v1.stl, camera_mount_22deg_v1_iso.png, camera_mount_22deg_v1_build.py (manifold3d)
+- web-viewer/camera_mount_22deg_v1.glb + camera_mount_22deg_v1_viewer.html
