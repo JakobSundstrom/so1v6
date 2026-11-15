@@ -1,0 +1,19 @@
+{
+  "namn": "aterkapad-rutt",
+  "start_tid": "2026-11-15T17:13:29+01:00",
+  "slut_tid": "2026-11-15T17:19:18+01:00",
+  "tidzon": "Europe/Stockholm",
+  "duration_s": 349.0,
+  "distance_m": 1164.4,
+  "max_alt_m": 50.0,
+  "battery_start_pct": 100.0,
+  "battery_end_pct": 57.0,
+  "mah_used": 928.1,
+  "mah_estimate": null,
+  "outcome": "landed",
+  "error": null,
+  "kalla": "återskapad från SITL-BIN",
+  "sitl_bin": "00000006.BIN",
+  "matchad_planfil": null,
+  "mapp": "2026-11-15_1713_aterkapad-rutt"
+}

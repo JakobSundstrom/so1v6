@@ -1,0 +1,278 @@
+{
+  "name": "aterkapad-rutt",
+  "saved_at": "2026-11-15T17:22:27+01:00",
+  "plan": {
+    "name": "aterkapad-rutt",
+    "mode": "ledning",
+    "home": {
+      "lat": 64.7650791,
+      "lon": 20.8413436,
+      "alt_m": 20.09000015258789
+    },
+    "params": {
+      "survey_alt_m": 50.0,
+      "speed_m_s": 5.0,
+      "rtl_at_end": true
+    },
+    "points": [
+      {
+        "seq": 1,
+        "lat": 64.7650791,
+        "lon": 20.8413436,
+        "alt_m": 20.09000015258789,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 2,
+        "lat": 64.7656784,
+        "lon": 20.8448997,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 3.0
+      },
+      {
+        "seq": 3,
+        "lat": 64.7658453,
+        "lon": 20.8447438,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 4,
+        "lat": 64.7660122,
+        "lon": 20.8445879,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 5,
+        "lat": 64.7661791,
+        "lon": 20.8444319,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 6,
+        "lat": 64.766346,
+        "lon": 20.844276,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 7,
+        "lat": 64.766513,
+        "lon": 20.8441201,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 8,
+        "lat": 64.7666799,
+        "lon": 20.8439641,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 9,
+        "lat": 64.7668468,
+        "lon": 20.8438082,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 10,
+        "lat": 64.7671878,
+        "lon": 20.84199,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 11,
+        "lat": 64.7671439,
+        "lon": 20.8415814,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 12,
+        "lat": 64.7671,
+        "lon": 20.8411727,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 13,
+        "lat": 64.7670561,
+        "lon": 20.8407641,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 14,
+        "lat": 64.7670122,
+        "lon": 20.8403554,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 15,
+        "lat": 64.7669683,
+        "lon": 20.8399467,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 16,
+        "lat": 64.7669244,
+        "lon": 20.8395381,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 17,
+        "lat": 64.7668805,
+        "lon": 20.8391294,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 18,
+        "lat": 64.7668366,
+        "lon": 20.8387207,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 19,
+        "lat": 64.7667927,
+        "lon": 20.8383121,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 20,
+        "lat": 64.7667488,
+        "lon": 20.8379034,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 21,
+        "lat": 64.7667049,
+        "lon": 20.8374948,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 22,
+        "lat": 64.766661,
+        "lon": 20.8370861,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 23,
+        "lat": 64.7666171,
+        "lon": 20.8366774,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 24,
+        "lat": 64.7658169,
+        "lon": 20.8357374,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 25,
+        "lat": 64.7656432,
+        "lon": 20.835845,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 26,
+        "lat": 64.7654694,
+        "lon": 20.8359526,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 27,
+        "lat": 64.7652957,
+        "lon": 20.8360602,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 28,
+        "lat": 64.765122,
+        "lon": 20.8361678,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 29,
+        "lat": 64.7649483,
+        "lon": 20.8362753,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 30,
+        "lat": 64.7647746,
+        "lon": 20.8363829,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 31,
+        "lat": 64.7646009,
+        "lon": 20.8364905,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 0.0
+      },
+      {
+        "seq": 32,
+        "lat": 64.7644902,
+        "lon": 20.8365591,
+        "alt_m": 50.0,
+        "is_pole": false,
+        "hold_s": 3.0
+      }
+    ],
+    "kalla": "återskapad från SITL-BIN",
+    "sitl_bin": "00000006.BIN"
+  }
+}
