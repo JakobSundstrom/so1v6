@@ -38,3 +38,14 @@ SA upp läser 999 (låg = disarm) → ingen reversering behövs.
 - FENCE_ACTION 3 (Land) → 1 (RTL)
 - FENCE_ENABLE 0 → 1 (TYPE 7, RADIUS 150, ALT_MAX 120, centrerat på home)
 Obs: kräver GPS-fix för att arma.
+
+## Kompasskontroll inomhus 2026-11-16 (inga parametrar ändrade)
+- Plant på skrivbord: roll 1,2°, pitch 0,0°, kurs 74° stabil. Mobil på drönaren visade 169° (≈95° skillnad, mobilen störd av drönaren).
+- Vriden ~90° moturs: kurs ~17° (förväntat ~344°), driftande. Rätt rotationsriktning, men fältstyrka 536→577 mG vid vridning = lokal störning inomhus.
+- COMPASS_USE 1, COMPASS_EXTERNAL 1, COMPASS_ORIENT 0, offset 93/309/49.
+
+## Att göra 2026-11-17 (utomhus, via hotspot <phone-hotspot>)
+1. Kompasskalibrering via MAVLink från Pi:n (spara bara efter Jakobs ja).
+2. Kurskontroll mot mobil 0,5 m bort.
+3. GPS 3D-fix, grön LED stadig.
+4. Balansladda 4,20 V / 2,2 A före första hovring.
