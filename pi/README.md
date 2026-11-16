@@ -26,3 +26,9 @@ Det här fanns **inte** bland boxens kopior och är inte inlagt:
 När någon av de filerna kopieras från Pi:n (USB/SD, inte över nätet mot
 flygplanet) ska de in hit, efter att hemligheter rensats. Anslut inte till
 Pi:n från det här repot.
+
+## Grön status-LED (GPIO17), från 2026-11-16
+- `bin/status_led.py` körs som user-service `status-led` (`systemd/status-led.service`, enabled, startar vid boot, Restart=always).
+- Blinkar 0,4/0,4 s så länge Pi:n är igång. Lyser stadigt vid GPS 3D-fix (fix_type ≥ 3, ≥ 4 satelliter, giltig position).
+- GPS-läget kommer från `drone_cam.py`, som skriver `/dev/shm/so1v6_gps` ("fix sats eph") en gång per sekund. Är filen äldre än 3 s räknas det som ingen fix.
+- `drone_cam.py` rör inte längre GPIO17. Röd kamera-LED (GPIO27) styrs fortfarande av `drone_cam.py`.

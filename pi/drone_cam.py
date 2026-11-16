@@ -6,6 +6,7 @@ import argparse
 import math
 import subprocess
 import sys
+import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -186,6 +187,34 @@ def read_gps(m, timeout=1.0):
     return None
 
 
+class NullLED:
+    """Grön status-LED ägs av status_led.py; här är den en no-op."""
+    def on(self): pass
+    def off(self): pass
+    def toggle(self): pass
+    def blink(self, *a, **k): pass
+
+
+GPS_STATE_FILE = "/dev/shm/so1v6_gps"
+
+
+def write_gps_state(msg) -> None:
+    """Skriv GPS-läge till status_led.py: '<fix> <sats> <eph>' (fix 0 om dålig kvalitet)."""
+    try:
+        lat, lon = msg.lat / 1e7, msg.lon / 1e7
+        fix = int(msg.fix_type)
+        sats = int(getattr(msg, "satellites_visible", 0) or 0)
+        eph = int(getattr(msg, "eph", 9999) or 9999)
+        if not (valid_ll(lat, lon) and sats >= 4 and eph < 9000):
+            fix = 0
+        tmp = GPS_STATE_FILE + ".tmp"
+        with open(tmp, "w") as f:
+            f.write(f"{fix} {sats} {eph}\n")
+        os.replace(tmp, GPS_STATE_FILE)
+    except Exception:
+        pass
+
+
 def wait_heartbeat(m, status: LED, timeout=30) -> bool:
     t0 = time.time()
     while time.time() - t0 < timeout:
@@ -212,7 +241,7 @@ def main() -> int:
     args = ap.parse_args()
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    status = LED(STATUS_GPIO)
+    status = NullLED()  # GPIO17 styrs av status_led.py
     cam_led = LED(CAMERA_GPIO)
     status.off()
     cam_led.off()
@@ -260,6 +289,7 @@ def main() -> int:
                 if sev <= 4:
                     print(f"FC sev={sev}: {text_s}", flush=True)
                 continue
+            write_gps_state(msg)
             print(format_gps_line(msg), flush=True)
             lat, lon = msg.lat / 1e7, msg.lon / 1e7
             fix = int(msg.fix_type)
@@ -322,6 +352,7 @@ def main() -> int:
                 if sev <= 4:  # notice and worse
                     print(f"FC sev={sev}: {text_s}", flush=True)
                 continue
+            write_gps_state(msg)
             if not printed:
                 print(format_gps_line(msg), flush=True)
                 printed = True

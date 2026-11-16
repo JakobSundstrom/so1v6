@@ -1,0 +1,11 @@
+[Unit]
+Description=SO1V6 green status LED (blink = Pi up, steady = GPS 3D fix)
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/jakobpi/bin/status_led.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
