@@ -27,3 +27,9 @@ Kvar: RTL på egen switch (RC8_OPTION=4) när ch8-switchen är identifierad.
 SD = ch8, växlande knapp (999/2000 per tryck).
 - RC8_OPTION 0 → 4 (RTL). Hög = RTL, låg = tillbaka till SC-läget.
 Obs: RTL kräver GPS-position; inomhus utan fix vägras lägesbytet.
+
+## 2026-11-16 21:49, arm/disarm på SA (Jakobs val)
+SA = ch5 (ELRS arm-kanal). Önskat: SA upp = disarmed, SA ner = armed.
+- RC5_OPTION 0 → 153 (ArmDisarm)
+- ARMING_RUDDER 2 → 0 (ingen arm/disarm med spak)
+SA upp läser 999 (låg = disarm) → ingen reversering behövs.
