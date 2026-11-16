@@ -33,3 +33,8 @@ SA = ch5 (ELRS arm-kanal). Önskat: SA upp = disarmed, SA ner = armed.
 - RC5_OPTION 0 → 153 (ArmDisarm)
 - ARMING_RUDDER 2 → 0 (ingen arm/disarm med spak)
 SA upp läser 999 (låg = disarm) → ingen reversering behövs.
+
+## 2026-11-16 21:56, fence (godkänt av Jakob)
+- FENCE_ACTION 3 (Land) → 1 (RTL)
+- FENCE_ENABLE 0 → 1 (TYPE 7, RADIUS 150, ALT_MAX 120, centrerat på home)
+Obs: kräver GPS-fix för att arma.
