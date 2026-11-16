@@ -22,3 +22,8 @@ Kanalkarta Radiomaster Pocket: SB=ch6 (3 lägen, röst "armed" i modellen), SC=c
 - FLTMODE1/2 = 0 Stabilize, FLTMODE3/4 = 2 AltHold, FLTMODE5/6 = 5 Loiter (före: alla 0)
 Verifierat: SC genom alla lägen gav STABILIZE → ALT_HOLD → LOITER och tillbaka.
 Kvar: RTL på egen switch (RC8_OPTION=4) när ch8-switchen är identifierad.
+
+## 2026-11-16 21:46, RTL-nödknapp (Jakobs val: SD)
+SD = ch8, växlande knapp (999/2000 per tryck).
+- RC8_OPTION 0 → 4 (RTL). Hög = RTL, låg = tillbaka till SC-läget.
+Obs: RTL kräver GPS-position; inomhus utan fix vägras lägesbytet.
