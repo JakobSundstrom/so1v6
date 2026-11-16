@@ -30,9 +30,12 @@ faktiskt är printat.
 | ELRS-ficka | v14 (senaste fickan) | `elrs-pocket/SO1V6_ELRS_pocket_v14.stl` | PETG (avsett) | ersatt som designlinje av ELRS front clip v10; om en äldre ficka sitter kvar: okänt – bekräfta med Jakob |
 | Pi-bricka / tray | v7 (senaste brickan) | `pi-bricka/tray_v7_PRINT.stl` | PETG (avsett) | ersatt som designlinje av Pi-låda v11; om en bricka sitter kvar: okänt – bekräfta med Jakob |
 
-Sammansatt visning av aktuell låda + lock + kåpa v6 finns i
-`montage/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v12.html` och det gemensamma
-FreeCAD-dokumentet `montage/SO1V6_ny_pi_lada_v11_och_lock_v12.FCStd`.
+Sammansatt visning av aktuell låda + lock + batterihållare v11 finns i
+`montage/SO1V6_3D_montage_holder_v11_lid_v12.html` (Tattu 2200 i hållarens
+sittläge; kåpa v6 är utelämnad där eftersom den överlappar hållarens främre
+ringar). Det gemensamma FreeCAD-dokumentet för låda och lock är
+`montage/SO1V6_ny_pi_lada_v11_och_lock_v12.FCStd`. Den tidigare visaren med
+kåpa v6, utan hållare, ligger i `montage/arkiv/`.
 
 Femdelsleveransen `leveranser/SO1V6_STL_delar_2026-11-11.zip` (2026-11-11)
 innehåller GPS-puck v4, kameraskydd v1, **batterihållare v9** (föråldrad –

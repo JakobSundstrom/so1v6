@@ -1,5 +1,24 @@
 # Ändringslogg
 
+## 2026-11-16 (helmontage med batterihållare v11)
+- Ny 3D-visare `cad/montage/SO1V6_3D_montage_holder_v11_lid_v12.html` (och
+  `.glb` samt iso-PNG). Den tidigare visaren med kåpa v6 och Pi-lock v12
+  innehöll ingen batterihållare — bara frontkåpan och Tattu-kuvertet liggande
+  på toppplattan. Den nya visaren tar in hållare v11 i samma läge som
+  hållarviewern, med paketet på bädden z=105,5 (centrerat i motorcentrum,
+  5,5 mm upp och 15 mm framåt mot det gamla läget). Pi-låda v11, lock v12
+  och övriga delar är oförändrade. Hållaren är fortfarande koncept /
+  provpassning, inte flygklar.
+- Kåpa v6 är utelämnad i den här visningen: hållaren har egna främre
+  Ø10,8-ringar, och kåpa v6 krockar både med hållaren (cirka 3 980 mm³) och
+  med batteriet i det nya läget (cirka 1 705 mm³). I det gamla läget på
+  toppplattan hade kåpan cirka 2 mm spel, men då skär paketet hållaren
+  (cirka 2 065 mm³). Hållaren krockar inte med toppplatta, GPS-mast,
+  ELRS-clip, Pi-låda eller lock.
+- Tidigare html/glb är flyttade till `cad/montage/arkiv/`. Byggscript:
+  `cad/montage/build_montage_holder_v11_lid_v12_viewer.py`.
+
+
 ## 2026-11-16 (checklista för Tattu 2200)
 - Ny `docs/TATTU_2200_FORSTA_ANVANDNING.md`: mottagning, första laddning,
   passning i hållaren, FC-parametrar (samma som SITL, sätts manuellt),

@@ -1,0 +1,122 @@
+{
+  "version": "montage_holder_v11_lid_v12",
+  "note": "Den tidigare visaren SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v12 innehöll ingen batterihållare (varken v9, v10 eller v11). Den hade kåpa v6 (endast frontkåpa) och Tattu-kuvertet liggande på toppplattan. Ny visare: hållare v11 + batteri i hållarens sittläge, övriga v12-delar oförändrade. Kåpa v6 utelämnad eftersom hållaren har egna främre ringar och de två volymerna överlappar.",
+  "sources": {
+    "old_montage_glb": "/workspace/so1v6/cad/montage/arkiv/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v12.glb",
+    "old_montage_html": "/workspace/so1v6/cad/montage/arkiv/SO1V6_3D_tattu_2200_kapa_v6_pi_usb_v12.html",
+    "holder_v11_glb": "/workspace/so1v6/cad/batterihallare/SO1V6_3D_kapa_batterihallare_v11.glb",
+    "holder_v11_stl": "/workspace/so1v6/cad/batterihallare/SO1V6_kapa_batterihallare_v11_concept.stl",
+    "old_montage_sha256": {
+      "glb": "b4f92e6acfcf966a838a6109427fd311411108cbc81bf87801dc861198934c7e",
+      "html": "26f81d520a8c436c87b905db943ba9872f44bb434de57d37ee549f267fa8269e"
+    },
+    "holder_v11_glb_sha256": "455cb7dd190ffceb5101330cf48926e8a7fdcb6987a2813e0d2f82e172e2bf55",
+    "holder_v11_stl_sha256": "5af3268b51ebecf9ecb1c3c0d958b0ab2dd3b430c33169d204680eebe3d2a5a3"
+  },
+  "old_montage_holder": "ingen — bara kåpa v6 (frontkåpa) och batteri på toppplattan",
+  "identical_copied_parts": [
+    "CSI_toward_plusX",
+    "DroneLeg_v3_armA",
+    "DroneLeg_v3_armB",
+    "DroneLeg_v3_armC",
+    "DroneLeg_v3_armD",
+    "ELRS_R24TD_block",
+    "ELRS_front_clip_v10",
+    "FFC_cable",
+    "FFC_connector",
+    "GHR06_plug",
+    "GH_cable_R3",
+    "GH_cable_under",
+    "GPS_mast_rear_v4",
+    "IMX477_PCB",
+    "IRCUT_holder",
+    "IR_switch",
+    "JST_IRCUT",
+    "M2.5x12_0",
+    "M2.5x12_1",
+    "M2.5x12_2",
+    "M2.5x12_3",
+    "M2_standoffs_6mm",
+    "M9N_5883_STEP",
+    "PWR_IN_housing_3p2_assumed",
+    "PiZero2W_board_v11_orient",
+    "USB_OTG_v11",
+    "Y_antennfaste",
+    "armA@45",
+    "armB@225",
+    "armC@315",
+    "armD@135",
+    "bottom-plate",
+    "brace-plate",
+    "cam-plate-1(+X)",
+    "cam-plate-2(-X)",
+    "camera_mount_22deg_v6",
+    "gps_puck_v4",
+    "kamera_skydd_v1",
+    "lens_M12_phi14",
+    "microSD_same_face",
+    "middle-plate",
+    "mini_HDMI_v11",
+    "ny_pi_lada_v11_PWR_IN",
+    "ny_pi_lock_v12",
+    "plug_straight_8mm_assumed",
+    "standoff1_30mm",
+    "standoff2_30mm",
+    "standoff3_22mm",
+    "standoff4_30mm",
+    "standoff5_30mm",
+    "standoff6_22mm",
+    "standoff7_22mm",
+    "standoff8_22mm",
+    "top-plate"
+  ],
+  "fit": {
+    "holder_vs_new_battery_intersection_mm3": -4.547473508864641e-13,
+    "holder_vs_new_battery_gap_mm": 0.19909712591274664,
+    "holder_vs_old_battery_intersection_mm3": 2065.453229876453,
+    "kapa_v6_vs_new_battery_intersection_mm3": 1704.9663890859122,
+    "kapa_v6_vs_holder_intersection_mm3": 3980.0424456362075,
+    "kapa_v6_vs_old_battery_intersection_mm3": 0.0,
+    "kapa_v6_vs_old_battery_gap_mm": 2.0039984782752094,
+    "holder_vs_top_plate_intersection_mm3": 0.0,
+    "holder_vs_gps_mast_intersection_mm3": 7.644926358629789e-15,
+    "holder_vs_elrs_clip_intersection_mm3": 0.0,
+    "holder_vs_pi_lid_intersection_mm3": 0.0,
+    "holder_vs_pi_box_intersection_mm3": 0.0,
+    "stl_vs_glb_holder_gap_mm": 0.0,
+    "old_battery_viewer_bounds": [
+      [
+        -17.0,
+        100.0,
+        -69.0
+      ],
+      [
+        17.0,
+        150.0,
+        39.0
+      ]
+    ],
+    "new_battery_viewer_bounds": [
+      [
+        -17.0,
+        105.5,
+        -54.0
+      ],
+      [
+        17.0,
+        155.5,
+        54.0
+      ]
+    ],
+    "battery_shift_viewer_mm": {
+      "Y": 5.5,
+      "Z": 15.0
+    }
+  },
+  "artifacts": {
+    "html": "/workspace/so1v6/cad/montage/SO1V6_3D_montage_holder_v11_lid_v12.html",
+    "glb": "/workspace/so1v6/cad/montage/SO1V6_3D_montage_holder_v11_lid_v12.glb",
+    "iso": "/workspace/so1v6/cad/montage/SO1V6_3D_montage_holder_v11_lid_v12_iso.png",
+    "script": "/workspace/so1v6/cad/montage/build_montage_holder_v11_lid_v12_viewer.py"
+  }
+}

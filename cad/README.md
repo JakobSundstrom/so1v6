@@ -29,7 +29,7 @@ Vad som sitter (eller ska sitta) på drönaren just nu finns i
 | `ram-plattor/` | export från montage | Topp-/mitt-/stagplattor, cam-plates, standoffs, armar. |
 | `pi-bricka/` | v7 (senaste brickan) | Äldre tray-linje, ersatt av Pi-lådan. |
 | `bottenplatta/` | tidig platta | |
-| `montage/` | senaste visare + låda/lock-FCStd | Fullständiga assembly-STL/HTML/GLB; äldre i `arkiv/`. |
+| `montage/` | hållare v11 + lock v12-visare + låda/lock-FCStd | Fullständiga assembly-STL/HTML/GLB; äldre (bl.a. kåpa v6 utan hållare) i `arkiv/`. |
 | `leveranser/` | zip-paket som de skickades | Se not om v9 vs v11 i aktiv-tabellen. |
 | `ovrigt/` | – | Okategoriserade mesh-dumpar (`arkiv/kallmesh/`), förhandsvisningar och skript. |
 | `_manifest/` | – | Listor över kopierade filer och det som hoppades över. |
