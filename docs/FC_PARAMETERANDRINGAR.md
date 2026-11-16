@@ -15,3 +15,10 @@ Oförändrat: BATT_MONITOR 4, BATT_VOLT_MULT 11, BATT_AMP_PERVLT 17.2. Spänning
 - FENCE_ENABLE 0 (TYPE 7, ACTION 3, ALT_MAX 120, RADIUS 150). GPS inomhus 0 sats.
 - FLTMODE1–6 alla 0 (Stabilize), FLTMODE_CH 5. Måste sättas före flygning.
 - Kameratjänsten drone-cam höll /dev/serial0; process stoppad tills nästa omstart (Restart=no).
+
+## 2026-11-16 21:42, flight modes (godkänt av Jakob)
+Kanalkarta Radiomaster Pocket: SB=ch6 (3 lägen, röst "armed" i modellen), SC=ch7 (3 lägen), ch8 = okänd 2-lägesswitch (stod hög), ch5 = ELRS arm.
+- FLTMODE_CH 5 → 7 (SC)
+- FLTMODE1/2 = 0 Stabilize, FLTMODE3/4 = 2 AltHold, FLTMODE5/6 = 5 Loiter (före: alla 0)
+Verifierat: SC genom alla lägen gav STABILIZE → ALT_HOLD → LOITER och tillbaka.
+Kvar: RTL på egen switch (RC8_OPTION=4) när ch8-switchen är identifierad.
