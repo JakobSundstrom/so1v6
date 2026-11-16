@@ -1,5 +1,10 @@
 # Ändringslogg
 
+## 2026-11-16 (checklista för Tattu 2200)
+- Ny `docs/TATTU_2200_FORSTA_ANVANDNING.md`: mottagning, första laddning,
+  passning i hållaren, FC-parametrar (samma som SITL, sätts manuellt),
+  bänktest utan propellrar, första hovring och kalibrering från logg.
+
 ## 2026-11-15 (SITL-omstart helt fristående)
 - `relocate_home.py` startar nu arducopter via `sim/start_sitl_only.sh`,
   som använder `sim/daemonize_exec.py` (dubbelfork + `setsid`) och väntar
