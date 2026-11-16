@@ -324,6 +324,15 @@ class BackfillTests(unittest.TestCase):
 
 
 class RelocateTests(unittest.TestCase):
+    def test_start_sitl_only_script_is_detached(self):
+        script = (REPO / "sim" / "start_sitl_only.sh").read_text(encoding="utf-8")
+        self.assertIn("daemonize_exec.py", script)
+        self.assertIn("mavproxy", script.lower())  # nämns bara som något som INTE rörs
+        self.assertIn("Rör inte MAVProxy", script)
+        helper = (REPO / "sim" / "daemonize_exec.py").read_text(encoding="utf-8")
+        self.assertIn("os.setsid", helper)
+        self.assertIn("os.fork", helper)
+
     def test_sitl_launch_uses_setsid_nohup(self):
         argv, shell = sitl_detach_command(
             bin_path="/workspace/ardupilot/build/sitl/bin/arducopter",

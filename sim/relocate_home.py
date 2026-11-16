@@ -152,52 +152,46 @@ def _pid_alive(pid: int) -> bool:
     return True
 
 
+START_SITL_ONLY = Path(__file__).resolve().parent / "start_sitl_only.sh"
+
+
 def _start_sitl(lat: float, lon: float, alt: float, hdg: float, speedup: float = 1.0) -> int:
-    """Startar arducopter fristående så den överlever att ruttplaneraren startas om."""
+    """Startar arducopter via start_sitl_only.sh (setsid+nohup).
+
+    Skriptet väntar tills 5760/5762 lyssnar och avslutas därefter, så
+    arducopter hinner bli barn till init och överlever att appen eller
+    ett agentskal går ner. MAVProxy rörs inte.
+    """
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     if not SITL_BIN.is_file():
         raise RuntimeError(f"Hittar inte SITL-binären: {SITL_BIN}")
+    if not START_SITL_ONLY.is_file():
+        raise RuntimeError(f"Hittar inte {START_SITL_ONLY}")
     home = f"{lat:.8f},{lon:.8f},{alt:.1f},{hdg:.1f}"
-    log_path = LOG_DIR / "sitl.log"
-    argv, _shell = sitl_detach_command(
-        bin_path=str(SITL_BIN),
-        model=f"bfx:{FRAME_REL}",
-        speedup=speedup,
-        home=home,
-        defaults=DEFAULTS,
-        log_path=str(log_path),
-    )
-    log.info("Startar SITL fristående (setsid nohup) med hem %s", home)
+    log.info("Startar SITL fristående (start_sitl_only.sh, setsid nohup) med hem %s", home)
     result = subprocess.run(
-        argv,
+        ["bash", str(START_SITL_ONLY), f"{lat:.8f}", f"{lon:.8f}", f"{alt:.1f}", f"{hdg:.1f}", str(speedup)],
         cwd=str(LOG_DIR),
-        check=True,
         capture_output=True,
         text=True,
     )
-    lines = [ln.strip() for ln in result.stdout.splitlines() if ln.strip()]
-    if not lines:
-        raise RuntimeError(f"SITL-start gav ingen PID. stderr={result.stderr!r}. Se logs/sim/sitl.log")
-    try:
-        pid = int(lines[-1])
-    except ValueError as exc:
-        raise RuntimeError(f"Kunde inte tolka SITL-PID ur {result.stdout!r}") from exc
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"SITL dog under omstart (kod {result.returncode}): "
+            f"{(result.stderr or result.stdout).strip() or 'se logs/sim/sitl.log'}"
+        )
+    pid = None
+    if PID_FILE.is_file():
+        try:
+            pid = int(PID_FILE.read_text().strip())
+        except ValueError:
+            pid = None
+    pid = _pid_from_port(SITL_TCP) or pid
+    if pid is None or not (_listening(SITL_TCP) and _listening(SITL_TCP2)):
+        raise RuntimeError("SITL lyssnade inte på 5760/5762 efter omstart. Se logs/sim/sitl.log")
     PID_FILE.write_text(str(pid) + "\n", encoding="utf-8")
-    t0 = time.time()
-    while time.time() - t0 < 15:
-        if _listening(SITL_TCP) and _listening(SITL_TCP2):
-            real = _pid_from_port(SITL_TCP) or pid
-            if real != pid:
-                log.info("setsid-PID %s, faktisk arducopter-PID %s", pid, real)
-                PID_FILE.write_text(str(real) + "\n", encoding="utf-8")
-                pid = real
-            log.info("SITL lyssnar på %s och %s (PID %s)", SITL_TCP, SITL_TCP2, pid)
-            return pid
-        # setsid kan ha forkat; ursprungs-PID kan vara död medan barnet lever.
-        if not _pid_alive(pid) and not _pid_from_port(SITL_TCP):
-            raise RuntimeError("SITL dog under omstart. Se logs/sim/sitl.log")
-        time.sleep(0.2)
-    raise RuntimeError("SITL lyssnade inte på 5760/5762 efter omstart. Se logs/sim/sitl.log")
+    log.info("SITL lyssnar på %s och %s (PID %s)", SITL_TCP, SITL_TCP2, pid)
+    return pid
 
 
 def relocate_sitl_home(lat: float, lon: float, alt_m: float = 20.0, hdg_deg: float = 0.0, speedup: float = 1.0) -> dict:

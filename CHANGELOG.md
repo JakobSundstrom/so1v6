@@ -1,5 +1,14 @@
 # Ändringslogg
 
+## 2026-11-15 (SITL-omstart helt fristående)
+- `relocate_home.py` startar nu arducopter via `sim/start_sitl_only.sh`,
+  som använder `sim/daemonize_exec.py` (dubbelfork + `setsid`) och väntar
+  tills portarna 5760/5762 lyssnar. SITL överlever därmed att appen eller
+  ett skal avslutas. MAVProxy, port 5770 och Tailscale rörs inte.
+- Tydligare felmeddelande om SITL dör under omstart.
+- Nytt test som kontrollerar att startskriptet är fristående.
+
+
 ## 2026-11-15 (spara och pusha simuleringar)
 - Varje **Simulera** i ruttplaneraren skapar en mapp
   `simuleringar/<ÅÅÅÅ-MM-DD_HHMM>_<namn>/` med `plan.json` (hem och
