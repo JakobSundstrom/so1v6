@@ -4,3 +4,6 @@
 - 18:41 CET: Pi nåbar via hotspot <phone-hotspot> + Tailscale. FC: 25,12 V (4,19 V/cell), 99 %. GPS fix 3, 12 sat, eph 99. Kurs 62°. PreArm-varning vid uppstart: "Check mag field (xy diff:202>100)", plus väntan på home/position.
 - 18:44 CET: Kursjämförelse FC 71° mot mobil 100° (~30° fel). Kompasskalibrering beslutad.
 - 18:47 CET: Kompasskalibrering (DO_START_MAG_CAL, autosave av) lyckades: fitness 8,08, orientering OK. Sparad efter Jakobs ja (ACCEPT_MAG_CAL). COMPASS_OFS = -11,2 / 361,1 / 7,7. Y-offset hög, trolig störning från kablage nära GPS-mast; utreds hemma.
+- 18:49 CET: Efter omstart (batteri ur/i) visar mobilen 62°. FC-kurs kunde inte läsas.
+- 18:50–19:00 CET: Ingen MAVLink-heartbeat från FC. Rå läsning av /dev/serial0 vid 57600/115200/921600 baud: 0 byte. FC har ström (lysdioder på), men det andra ESC-pipet uteblir (FC verkar inte starta firmware eller skicka till ESC). Flera kallstarter utan ändring. Kyla bedömd som osannolik orsak. Misstanke: lös ström- eller UART-kontakt efter rotationen vid kalibreringen, alternativt FC som inte bootar.
+- 19:02 CET: Flygningen avbruten. Ingen flygning genomförd. Felsöks hemma via USB.
