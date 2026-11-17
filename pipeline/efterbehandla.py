@@ -206,7 +206,12 @@ def geotag_for(name: str, path: Path, by_log: dict, track, pos_lines):
             "alt_rel_m": sc.get("alt_rel_m"),
             "groundspeed_m_s": sc.get("groundspeed_m_s"),
         }
-        return sc.get("lat"), sc.get("lon"), sc.get("alt_m"), sc.get("kurs_deg"), "sidecar", extra
+        lat, lon = sc.get("lat"), sc.get("lon")
+        fix = sc.get("fix")
+        # 0,0 eller fix < 3 betyder ingen giltig position (t.ex. bänktest inomhus)
+        if (fix is not None and int(fix) < 3) or (abs(float(lat)) < 1e-6 and abs(float(lon)) < 1e-6):
+            return None, None, None, sc.get("kurs_deg"), "ingen-fix", extra
+        return lat, lon, sc.get("alt_m"), sc.get("kurs_deg"), "sidecar", extra
     exif = read_gps(path)
     if exif is not None:
         return exif[0], exif[1], exif[2], None, "exif", extra

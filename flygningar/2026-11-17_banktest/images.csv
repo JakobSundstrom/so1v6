@@ -1,0 +1,6 @@
+filnamn,utc,lokal_tid,lat,lon,alt_m,kurs_deg,fix,sats,eph,armed,flight_mode,alt_rel_m,groundspeed_m_s,geotag_kalla,skärpa,suddig,dubblett,behall,bredd,hojd
+insp_20261117_154029_0000.jpg,2026-11-17T15:40:29+00:00,2026-11-17 16:40:29 CET,,,,63.8,1,0,9999,nej,STABILIZE,-0.66,0.02,ingen-fix,342.8,nej,nej,ja,4056,3040
+insp_20261117_154035_0001.jpg,2026-11-17T15:40:35+00:00,2026-11-17 16:40:35 CET,,,,63.8,1,0,9999,nej,STABILIZE,-0.92,0.02,ingen-fix,340.1,nej,ja (insp_20261117_154029_0000.jpg),nej,4056,3040
+insp_20261117_154040_0002.jpg,2026-11-17T15:40:40+00:00,2026-11-17 16:40:40 CET,,,,63.8,1,0,9999,nej,STABILIZE,-1.14,0.02,ingen-fix,339.0,nej,ja (insp_20261117_154029_0000.jpg),nej,4056,3040
+insp_20261117_154045_0003.jpg,2026-11-17T15:40:45+00:00,2026-11-17 16:40:45 CET,,,,63.9,1,0,9999,nej,STABILIZE,-0.88,0.03,ingen-fix,340.5,nej,ja (insp_20261117_154029_0000.jpg),nej,4056,3040
+insp_20261117_154051_0004.jpg,2026-11-17T15:40:51+00:00,2026-11-17 16:40:51 CET,,,,63.9,1,0,9999,nej,STABILIZE,-0.82,0.02,ingen-fix,330.6,nej,ja (insp_20261117_154029_0000.jpg),nej,4056,3040

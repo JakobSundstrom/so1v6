@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Efterbehandling 2026-11-17_banktest</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  #map { height: 100vh; width: 100%; }
+  .legend { position: absolute; right: 12px; bottom: 24px; z-index: 1000;
+            background: white; padding: 8px 10px; border-radius: 4px;
+            font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="legend">
+  <div><span class="sw" style="background:#1e8449"></span>behålls</div>
+  <div><span class="sw" style="background:#d68910"></span>suddig</div>
+  <div><span class="sw" style="background:#c0392b"></span>dubblett/utesluten</div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const pts = [];
+const map = L.map('map').setView([64.77478, 20.77611], 16);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+const group = L.featureGroup();
+for (const p of pts) {
+  const m = L.circleMarker([p.lat, p.lon], {
+    radius: 7, color: p.color, fillColor: p.color, fillOpacity: 0.9, weight: 1
+  }).bindPopup(p.popup);
+  group.addLayer(m);
+}
+if (pts.length) { group.addTo(map); map.fitBounds(group.getBounds().pad(0.2)); }
+</script>
+</body>
+</html>

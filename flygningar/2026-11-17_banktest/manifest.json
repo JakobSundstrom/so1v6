@@ -1,0 +1,29 @@
+{
+  "flight_id": "2026-11-17_banktest",
+  "skapad": "2026-11-17T16:43:05+01:00",
+  "tidszon": "Europe/Stockholm",
+  "kalla": "pi:jakobpi-ts",
+  "host": "jakobpi-ts",
+  "bilder_pi": "~/bilder/2026-11-17_154028",
+  "pi_mapp": "2026-11-17_154028",
+  "layout": "flygmapp",
+  "data_dir": "/home/box/so1v6-data/flygningar/2026-11-17_banktest",
+  "antal_bilder": 5,
+  "forsta_bild": "insp_20261117_154029_0000.jpg",
+  "sista_bild": "insp_20261117_154051_0004.jpg",
+  "loggar": [
+    "batteri_2026-11-16_1907.csv",
+    "batteri_2026-11-16_1911.csv",
+    "drone_cam.log"
+  ],
+  "filter": {
+    "since": null,
+    "until": null,
+    "alla_bilder": false,
+    "pi_mapp": "2026-11-17_154028",
+    "alla_flygningar": false,
+    "flat_only": false
+  },
+  "status": "hamtad",
+  "anteckning": "Bilder och råloggar ligger utanför git under SO1V6_DATA."
+}

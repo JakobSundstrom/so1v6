@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "start": "2026-11-17T15:40:28.172270+00:00",
+  "end": "2026-11-17T15:40:58.433936+00:00",
+  "count": 5,
+  "mode": "STABILIZE",
+  "open": false,
+  "bench": true
+}
