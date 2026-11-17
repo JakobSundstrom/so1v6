@@ -1,0 +1,22 @@
+{
+  "flight_id": "exempel_syntetisk_2026-11-17",
+  "skapad": "2026-11-17T13:26:38+01:00",
+  "tidszon": "Europe/Stockholm",
+  "kalla": "lokal:/home/box/so1v6-data/testdata/fejk-pi-hem",
+  "host": null,
+  "bilder_pi": "~/bilder",
+  "data_dir": "/home/box/so1v6-data/flygningar/exempel_syntetisk_2026-11-17",
+  "antal_bilder": 6,
+  "forsta_bild": "insp_20261117_120000_0000.jpg",
+  "sista_bild": "insp_20261117_120036_0005.jpg",
+  "loggar": [
+    "drone_cam.log"
+  ],
+  "filter": {
+    "since": null,
+    "until": null,
+    "alla_bilder": true
+  },
+  "status": "hamtad",
+  "anteckning": "Bilder och råloggar ligger utanför git under SO1V6_DATA."
+}

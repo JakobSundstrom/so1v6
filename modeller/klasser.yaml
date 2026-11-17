@@ -1,0 +1,7 @@
+# Låst klassordning för SO1V6, samma som colab/convert_ttpla.py.
+# Lägg nya klasser sist, ändra inte befintliga index.
+names:
+  0: cable
+  1: tower_lattice
+  2: tower_wooden
+  3: tower_tucohy

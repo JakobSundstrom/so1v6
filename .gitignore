@@ -33,3 +33,20 @@ logs/sim/dumpcore.sh_*
 app/*.pid
 logs/app/*.log
 logs/app/*.stdout.log
+
+# Efterbehandling: JPEG och modellvikter ska inte in i git.
+# Resultat (csv, geojson, html, pdf, png-kartor, metrics) får checkas in.
+flygningar/**/bilder/
+flygningar/**/*.jpg
+flygningar/**/*.jpeg
+flygningar/**/*.JPG
+modeller/**/*.pt
+modeller/**/*.pth
+modeller/**/*.onnx
+modeller/**/*.tflite
+modeller/**/*.engine
+modeller/**/*.weights
+*.pt
+*.pth
+*.onnx
+*.tflite

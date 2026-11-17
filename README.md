@@ -6,7 +6,11 @@ Raspberry Pi Zero 2 W + IMX477-kamera ombord, ArduPilot-flygkontroller, styrs vi
 ## Struktur
 | Mapp | Innehåll |
 |---|---|
-| `docs/` | Status och beslut ([docs/STATUS.md](docs/STATUS.md)). Kommandolista och checklistor byggs ut här senare. |
+| `docs/` | Status och beslut ([docs/STATUS.md](docs/STATUS.md)). Efterbehandling och träning: [docs/PIPELINE.md](docs/PIPELINE.md). |
+| `pipeline/` | Hämta, efterbehandla och rapportera en flygning (på boxen, inte på Pi:n). |
+| `colab/` | Detektion och träning med YOLO, körs efter landning (lokal CPU eller Colab). |
+| `flygningar/` | Manifest och resultat per flygning. JPEG ligger utanför git. |
+| `modeller/` | Klasslista, mått och pekare till befordrad modell. Vikter utanför git. |
 | `app/` | Ruttplanerare (webb, v1). Se [app/README.md](app/README.md). |
 | `missions/` | Sparade rutter och exporterade QGC-planer. |
 | `rutter/` | Flygbara fältrutter, senast `rutter/2026-11-17_ledningsgata/` längs 150 kV-ledningen norr om Medle. |
@@ -31,4 +35,5 @@ Raspberry Pi Zero 2 W + IMX477-kamera ombord, ArduPilot-flygkontroller, styrs vi
 Läget mer i detalj: [docs/STATUS.md](docs/STATUS.md).
 Vad som sitter på drönaren: [cad/AKTIVT_PA_DRONAREN.md](cad/AKTIVT_PA_DRONAREN.md).
 Ruttplaneraren: [app/README.md](app/README.md) — öppnas på http://<app-tailscale-ip>:8080 när appen kör.
+Efterbehandling och träning: [docs/PIPELINE.md](docs/PIPELINE.md).
 Se `CHANGELOG.md` för vad som ändrats och varför.

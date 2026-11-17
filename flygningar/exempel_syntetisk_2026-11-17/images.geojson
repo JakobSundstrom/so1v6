@@ -1,0 +1,161 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.7761139,
+          64.7747806
+        ]
+      },
+      "properties": {
+        "filnamn": "insp_20261117_120000_0000.jpg",
+        "utc": "2026-11-17T12:00:00+00:00",
+        "lokal_tid": "2026-11-17 13:00:00 CET",
+        "alt_m": "118.00",
+        "kurs_deg": "",
+        "geotag_kalla": "exif",
+        "skärpa": "2010.7",
+        "suddig": "nej",
+        "dubblett": "nej",
+        "behall": "ja",
+        "bredd": 640,
+        "hojd": 480,
+        "lat": 64.7747806,
+        "lon": 20.7761139
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.7765361,
+          64.7747806
+        ]
+      },
+      "properties": {
+        "filnamn": "insp_20261117_120008_0001.jpg",
+        "utc": "2026-11-17T12:00:08+00:00",
+        "lokal_tid": "2026-11-17 13:00:08 CET",
+        "alt_m": "119.00",
+        "kurs_deg": "",
+        "geotag_kalla": "exif",
+        "skärpa": "1975.1",
+        "suddig": "nej",
+        "dubblett": "nej",
+        "behall": "ja",
+        "bredd": 640,
+        "hojd": 480,
+        "lat": 64.7747806,
+        "lon": 20.7765361
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.7769583,
+          64.7747806
+        ]
+      },
+      "properties": {
+        "filnamn": "insp_20261117_120016_0002.jpg",
+        "utc": "2026-11-17T12:00:16+00:00",
+        "lokal_tid": "2026-11-17 13:00:16 CET",
+        "alt_m": "120.00",
+        "kurs_deg": "",
+        "geotag_kalla": "exif",
+        "skärpa": "0.7",
+        "suddig": "ja",
+        "dubblett": "nej",
+        "behall": "nej",
+        "bredd": 640,
+        "hojd": 480,
+        "lat": 64.7747806,
+        "lon": 20.7769583
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.7765361,
+          64.7747806
+        ]
+      },
+      "properties": {
+        "filnamn": "insp_20261117_120020_0003.jpg",
+        "utc": "2026-11-17T12:00:20+00:00",
+        "lokal_tid": "2026-11-17 13:00:20 CET",
+        "alt_m": "119.00",
+        "kurs_deg": "",
+        "geotag_kalla": "exif",
+        "skärpa": "1975.1",
+        "suddig": "nej",
+        "dubblett": "ja (insp_20261117_120008_0001.jpg)",
+        "behall": "nej",
+        "bredd": 640,
+        "hojd": 480,
+        "lat": 64.7747806,
+        "lon": 20.7765361
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.7773792,
+          64.7747811
+        ]
+      },
+      "properties": {
+        "filnamn": "insp_20261117_120028_0004.jpg",
+        "utc": "2026-11-17T12:00:28+00:00",
+        "lokal_tid": "2026-11-17 13:00:28 CET",
+        "alt_m": "121.00",
+        "kurs_deg": "",
+        "geotag_kalla": "drone_cam.log",
+        "skärpa": "1702.6",
+        "suddig": "nej",
+        "dubblett": "nej",
+        "behall": "ja",
+        "bredd": 640,
+        "hojd": 480,
+        "lat": 64.7747811,
+        "lon": 20.7773792
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.7778,
+          64.7747806
+        ]
+      },
+      "properties": {
+        "filnamn": "insp_20261117_120036_0005.jpg",
+        "utc": "2026-11-17T12:00:36+00:00",
+        "lokal_tid": "2026-11-17 13:00:36 CET",
+        "alt_m": "122.00",
+        "kurs_deg": "",
+        "geotag_kalla": "exif",
+        "skärpa": "1643.8",
+        "suddig": "nej",
+        "dubblett": "nej",
+        "behall": "ja",
+        "bredd": 640,
+        "hojd": 480,
+        "lat": 64.7747806,
+        "lon": 20.7778
+      }
+    }
+  ]
+}

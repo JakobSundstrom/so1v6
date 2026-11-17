@@ -1,5 +1,19 @@
 # Ändringslogg
 
+## 2026-11-17 (efterbehandlings- och träningspipeline)
+- Ny kedja för analys efter landning, utan AI ombord: `pipeline/` (hämta,
+  efterbehandla, rapport), `colab/` (detektion och träning med YOLO),
+  `flygningar/` (manifest och resultat) och `modeller/` (mått, inte vikter).
+  Beskrivning i `docs/PIPELINE.md`. Bilder och vikter ligger i
+  `/home/box/so1v6-data/` och checkas inte in.
+- `drone_cam.py` skriver redan geotaggade JPEG i `~/bilder` på Pi:n
+  (`insp_UTC-tid_löpnummer.jpg`, GPS-EXIF, logg i `~/logs/drone_cam.log`).
+  Hämtningen är skrivskyddad via rsync mot `jakobpi-ts`.
+- Steg 3 och 7 är körda mot en syntetisk exempelflygning
+  (`flygningar/exempel_syntetisk_2026-11-17/`). Detektion, träning och
+  hämtning över SSH är inte testade. Ingen Colab-GPU har startats.
+
+
 ## 2026-11-17 (rutter längs ledningsgata norr om Medle)
 - Ny mapp `rutter/2026-11-17_ledningsgata/`: tolv flygbara inspektionsrutter
   längs 150 kV-ledningen vid 64.774781, 20.776114. Varje rutt täcker 250 m

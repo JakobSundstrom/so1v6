@@ -1,0 +1,33 @@
+{
+  "modell": "ingen (syntetisk stub)",
+  "version": "testdata",
+  "syntetisk": true,
+  "conf": 0.25,
+  "bilder": [
+    {
+      "fil": "insp_20261117_120000_0000.jpg",
+      "detektioner": [
+        {
+          "klass": "tower_lattice",
+          "conf": 0.88,
+          "xyxy": [
+            40,
+            40,
+            120,
+            440
+          ]
+        },
+        {
+          "klass": "cable",
+          "conf": 0.71,
+          "xyxy": [
+            120,
+            60,
+            600,
+            90
+          ]
+        }
+      ]
+    }
+  ]
+}

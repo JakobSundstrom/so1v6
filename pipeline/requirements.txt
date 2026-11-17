@@ -1,0 +1,6 @@
+# Redan typiskt installerat på boxen: opencv-python, pillow, numpy, matplotlib.
+# piexif behövs inte för att läsa EXIF (Pillow räcker).
+# För detektion och träning, i Colab eller en venv:
+# ultralytics
+# För att hämta TTPLA från Drive när det fungerar utan manuell bekräftelse:
+# gdown

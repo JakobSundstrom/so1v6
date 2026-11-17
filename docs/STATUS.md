@@ -93,3 +93,9 @@ flygkontrollen eller Pi-nätet från de här verktygen.
 ## Ruttplanerare
 
 Webbappen i `app/` (v1) ritar rutter och simulerar dem i SITL eller exporterar till QGC. Den skickar aldrig något till en riktig farkost.
+
+## Efterbehandling och AI
+
+Beslut: ingen objektdetektion ombord på Pi Zero. Bilderna tas under
+flygningen och analyseras efteråt på boxen och i Colab. Pipelinen finns
+i [PIPELINE.md](PIPELINE.md). Ingen riktig flygning är körd ännu.

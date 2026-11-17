@@ -1,0 +1,20 @@
+{
+  "flight_id": "ÅÅÅÅ-MM-DD_rutt-namn",
+  "skapad": "2026-11-17T00:00:00+01:00",
+  "tidszon": "Europe/Stockholm",
+  "kalla": "pi:jakobpi-ts",
+  "host": "jakobpi-ts",
+  "bilder_pi": "~/bilder",
+  "data_dir": "/home/box/so1v6-data/flygningar/ÅÅÅÅ-MM-DD_rutt-namn",
+  "antal_bilder": 0,
+  "forsta_bild": null,
+  "sista_bild": null,
+  "loggar": ["drone_cam.log"],
+  "filter": {
+    "since": null,
+    "until": null,
+    "alla_bilder": false
+  },
+  "status": "hamtad",
+  "anteckning": ""
+}
