@@ -6,6 +6,7 @@ Startar ingen Colab-session och rör inte Pi:n.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -30,6 +31,8 @@ def main() -> int:
     errors = []
 
     run([PY, "pipeline/skapa_testdata.py", "--flight-id", FLIGHT, "--som-pi-hem", str(FAKE_PI)])
+    # Rensa dest så att skapade arbetsfiler inte blandas med hämtningen.
+    shutil.rmtree(flight_data_dir(FLIGHT) / "bilder", ignore_errors=True)
     run(
         [
             PY,
@@ -37,7 +40,8 @@ def main() -> int:
             FLIGHT,
             "--kalla-dir",
             str(FAKE_PI),
-            "--alla-bilder",
+            "--pi-mapp",
+            "2026-11-17_120000",
         ]
     )
     data = flight_data_dir(FLIGHT)
@@ -47,6 +51,11 @@ def main() -> int:
     sides = list((data / "bilder").glob("insp_*.json"))
     if len(sides) != 5:
         errors.append(f"förväntade 5 sidecar-json, fick {len(sides)}")
+    leftover = data / "bilder" / "insp_20261116_100000_9999.jpg"
+    if leftover.exists():
+        errors.append("gammal platt fil följde med flygmappen, den ska lämnas kvar på Pi-källan")
+    if not (data / "flight.json").is_file() and not (data / "bilder" / "flight.json").is_file():
+        errors.append("flight.json saknas efter hämtning")
 
     run([PY, "pipeline/efterbehandla.py", FLIGHT, "--publicera"])
     import csv
@@ -70,6 +79,8 @@ def main() -> int:
         errors.append(f"bild 0000 skulle ha sidecar, fick {first}")
     elif not first.get("kurs_deg"):
         errors.append("bild 0000 saknar kurs från sidecar")
+    if first and first.get("flight_mode") != "LOITER":
+        errors.append(f"bild 0000 skulle ha flygläge LOITER, fick {first}")
 
     # Ingen EXIF, men sidecar.
     only_sc = by.get("insp_20261117_120036_0005.jpg")
@@ -112,9 +123,17 @@ def main() -> int:
         errors.append("rapport.html eller rapport.pdf saknas")
 
     repo_dir = flight_repo_dir(FLIGHT)
-    for name in ("manifest.json", "images.csv", "karta.png", "rapport.pdf", "detections.json"):
+    for name in ("manifest.json", "flight.json", "images.csv", "karta.png", "rapport.pdf", "detections.json"):
         if not (repo_dir / name).is_file():
             errors.append(f"publicera missade {name}")
+
+    from pipeline.hamta import choose_flight_dirs
+    src_bilder = FAKE_PI / "bilder"
+    chosen = choose_flight_dirs(src_bilder, pi_mapp=None, since=None, until=None, alla_flygningar=False, flat_only=False)
+    if not chosen or chosen[0].name != "2026-11-17_120000":
+        errors.append(f"senaste flygmapp skulle väljas, fick {chosen}")
+    if choose_flight_dirs(src_bilder, pi_mapp=None, since=None, until=None, alla_flygningar=False, flat_only=True):
+        errors.append("--flat-only skulle hoppa över flygmappar")
 
     # Konvertering LabelMe -> YOLO på en minisynth.
     mini = DATA_ROOT / "testdata" / "ttpla-mini"

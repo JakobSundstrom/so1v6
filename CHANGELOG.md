@@ -1,5 +1,22 @@
 # Ändringslogg
 
+## 2026-11-17 (flygmappar, auto-foto-grind och inställbart avstånd)
+
+- `drone_cam.py` skapar `~/bilder/<YYYY-MM-DD_HHMMSS UTC>/` vid arm, med
+  `flight.json` (start, end, count, mode), och stänger mappen vid disarm.
+  Gamla platta filer i `~/bilder` lämnas orörda.
+- Auto-foto tas bara när farkosten är armed och GPS-fix är minst 3.
+  `--bench` / `SO1V6_BENCH` tillåter olarmad bänk. Inomhus: även
+  `--allow-no-gps`. Avståndet är 5 m som standard och styrs med
+  `--distance` eller `SO1V6_PHOTO_DISTANCE_M` (dokumenterat i
+  `drone-cam.service` och `pi/README.md`).
+- Sidecar version 2 lägger till armed, flygläge, relativ höjd och
+  markhastighet.
+- `hamta.py` och `efterbehandla.py` läser flygmappar, med fallback till
+  platta filer (`--flat-only`). Inte installerat på Pi:n ännu. Publicering
+  när den är på: `pi/deploy_drone_cam.sh --ja`. Kör inte skriptet mot en
+  avstängd Pi.
+
 ## 2026-11-17 (sidecar-JSON och deployskript för drone_cam)
 - `drone_cam.py` skriver en sidecar (`insp_....json`) bredvid varje bild,
   med position, GPS-kvalitet och farkostens kurs. EXIF är oförändrad.

@@ -118,14 +118,50 @@ def valid_ll(lat: float, lon: float) -> bool:
 
 
 NAV_MSG_TYPES = [
+    "HEARTBEAT",
     "GPS_RAW_INT",
     "STATUSTEXT",
     "ATTITUDE",
     "GLOBAL_POSITION_INT",
     "VFR_HUD",
 ]
-SIDECAR_VERSION = 1
+SIDECAR_VERSION = 2
 NAV_MAX_AGE_S = 3.0
+PHOTO_MIN_FIX = 3
+ENV_DISTANCE = "SO1V6_PHOTO_DISTANCE_M"
+ENV_BENCH = "SO1V6_BENCH"
+ENV_INTERVAL = "SO1V6_PHOTO_INTERVAL_S"
+ENV_ALLOW_NO_GPS = "SO1V6_ALLOW_NO_GPS"
+FLIGHT_DIR_FMT = "%Y-%m-%d_%H%M%S"
+
+# ArduCopter custom_mode (MAV_AUTOPILOT_ARDUPILOTMEGA).
+COPTER_MODES = {
+    0: "STABILIZE",
+    1: "ACRO",
+    2: "ALT_HOLD",
+    3: "AUTO",
+    4: "GUIDED",
+    5: "LOITER",
+    6: "RTL",
+    7: "CIRCLE",
+    9: "LAND",
+    11: "DRIFT",
+    13: "SPORT",
+    14: "FLIP",
+    15: "AUTOTUNE",
+    16: "POSHOLD",
+    17: "BRAKE",
+    18: "THROW",
+    19: "AVOID_ADSB",
+    20: "GUIDED_NOGPS",
+    21: "SMART_RTL",
+    22: "FLOWHOLD",
+    23: "FOLLOW",
+    24: "ZIGZAG",
+    25: "SYSTEMID",
+    26: "AUTOROTATE",
+    27: "AUTO_RTL",
+}
 
 
 def deg360(value: float) -> float:
@@ -176,7 +212,9 @@ def parse_gps_raw(msg) -> dict:
     sats = int(getattr(msg, "satellites_visible", 0) or 0)
     eph = int(getattr(msg, "eph", 9999) or 9999)
     alt_m = msg.alt / 1000.0
-    good = fix >= MIN_GPS_FIX and valid_ll(lat, lon) and sats >= 4 and eph < 9000
+    quality = valid_ll(lat, lon) and sats >= 4 and eph < 9000
+    good = fix >= MIN_GPS_FIX and quality
+    photo_ok = fix >= PHOTO_MIN_FIX and quality
     return {
         "lat": lat,
         "lon": lon,
@@ -185,7 +223,197 @@ def parse_gps_raw(msg) -> dict:
         "sats": sats,
         "eph": eph,
         "good": good,
+        "photo_ok": photo_ok,
     }
+
+
+
+def copter_mode_name(custom_mode) -> str | None:
+    if custom_mode is None:
+        return None
+    try:
+        mode = int(custom_mode)
+    except (TypeError, ValueError):
+        return None
+    return COPTER_MODES.get(mode, f"mode_{mode}")
+
+
+def is_armed(heartbeat) -> bool | None:
+    if heartbeat is None:
+        return None
+    base = int(getattr(heartbeat, "base_mode", 0) or 0)
+    flag = int(getattr(mavutil.mavlink, "MAV_MODE_FLAG_SAFETY_ARMED", 128))
+    return bool(base & flag)
+
+
+def accept_fc_heartbeat(msg, target_system=None) -> bool:
+    """Hoppa över heartbeat från GCS eller andra system."""
+    if msg.get_type() != "HEARTBEAT":
+        return True
+    typ = int(getattr(msg, "type", 0) or 0)
+    if typ == int(getattr(mavutil.mavlink, "MAV_TYPE_GCS", 6)):
+        return False
+    if hasattr(msg, "get_srcSystem"):
+        src = msg.get_srcSystem()
+        if src and target_system is not None and src != target_system:
+            return False
+    return True
+
+
+def alt_rel_m_from_gpi(gpi) -> float | None:
+    if gpi is None:
+        return None
+    rel = getattr(gpi, "relative_alt", None)
+    if rel is None:
+        return None
+    return float(rel) / 1000.0
+
+
+def groundspeed_m_s(vfr=None, gpi=None) -> float | None:
+    if vfr is not None:
+        gs = getattr(vfr, "groundspeed", None)
+        if gs is not None:
+            return float(gs)
+    if gpi is not None:
+        vx = getattr(gpi, "vx", None)
+        vy = getattr(gpi, "vy", None)
+        if vx is not None and vy is not None:
+            return math.hypot(float(vx), float(vy)) / 100.0
+    return None
+
+
+def _env_flag(name: str, env=None) -> bool:
+    raw = str((env or os.environ).get(name, "")).strip().lower()
+    return raw in {"1", "true", "yes", "ja", "on"}
+
+
+def resolve_distance_m(cli_value=None, env=None) -> float:
+    if cli_value is not None:
+        return float(cli_value)
+    env = env or os.environ
+    raw = env.get(ENV_DISTANCE)
+    if raw:
+        return float(raw)
+    return float(DISTANCE_M)
+
+
+def resolve_interval_s(cli_value=None, env=None) -> float:
+    if cli_value is not None:
+        return float(cli_value)
+    env = env or os.environ
+    raw = env.get(ENV_INTERVAL)
+    if raw:
+        return float(raw)
+    return 5.0
+
+
+def resolve_bench(cli_bench: bool = False, env=None) -> bool:
+    return bool(cli_bench) or _env_flag(ENV_BENCH, env)
+
+
+def resolve_allow_no_gps(cli_flag: bool = False, env=None) -> bool:
+    return bool(cli_flag) or _env_flag(ENV_ALLOW_NO_GPS, env)
+
+
+def may_auto_photo(*, armed: bool | None, fix: int | None, bench: bool, allow_no_gps: bool = False) -> bool:
+    """Auto-foto kräver arm och 3D-fix, utom i bänk (--bench / SO1V6_BENCH)."""
+    if not (bench or armed):
+        return False
+    if fix is not None and int(fix) >= PHOTO_MIN_FIX:
+        return True
+    return bool(bench and allow_no_gps)
+
+
+class ArmWatch:
+    """Första armed=True räknas som arm (tjänsten startade redan armed)."""
+
+    def __init__(self):
+        self.prev = None
+
+    def step(self, armed: bool | None) -> str | None:
+        if armed is None:
+            return None
+        ev = None
+        if armed and self.prev is not True:
+            ev = "arm"
+        elif (not armed) and self.prev is True:
+            ev = "disarm"
+        self.prev = bool(armed)
+        return ev
+
+
+class FlightSession:
+    """En mapp ~/bilder/<YYYY-MM-DD_HHMMSS>/ med flight.json. Rör inte gamla platta filer."""
+
+    def __init__(self, out_dir: Path, clock=None):
+        self.out_dir = Path(out_dir)
+        self._clock = clock or (lambda: datetime.now(timezone.utc))
+        self.path: Path | None = None
+        self.meta: dict | None = None
+        self.count = 0
+
+    @property
+    def is_open(self) -> bool:
+        return bool(self.path is not None and self.meta and self.meta.get("open"))
+
+    def open(self, mode: str | None = None, *, bench: bool = False) -> Path:
+        if self.is_open:
+            return self.path
+        self.out_dir.mkdir(parents=True, exist_ok=True)
+        stamp = self._clock().strftime(FLIGHT_DIR_FMT)
+        path = self.out_dir / stamp
+        n = 2
+        while path.exists():
+            path = self.out_dir / f"{stamp}_{n}"
+            n += 1
+        path.mkdir(parents=True, exist_ok=False)
+        now = self._clock()
+        self.path = path
+        self.count = 0
+        self.meta = {
+            "version": 1,
+            "start": now.isoformat(),
+            "end": None,
+            "count": 0,
+            "mode": mode,
+            "open": True,
+            "bench": bench,
+        }
+        self._write()
+        return path
+
+    def set_mode(self, mode: str | None) -> None:
+        if not self.is_open or mode is None:
+            return
+        if self.meta.get("mode") != mode:
+            self.meta["mode"] = mode
+            self._write()
+
+    def add_photo(self) -> int:
+        if not self.is_open:
+            raise RuntimeError("ingen öppen flygning")
+        self.count += 1
+        self.meta["count"] = self.count
+        self._write()
+        return self.count
+
+    def close(self, mode: str | None = None) -> dict | None:
+        if not self.is_open:
+            return self.meta
+        if mode is not None:
+            self.meta["mode"] = mode
+        self.meta["end"] = self._clock().isoformat()
+        self.meta["count"] = self.count
+        self.meta["open"] = False
+        self._write()
+        self.path = None
+        return self.meta
+
+    def _write(self) -> None:
+        dest = self.path / "flight.json"
+        tmp = dest.with_name("flight.json.tmp")
+        tmp.write_text(json.dumps(self.meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        os.replace(tmp, dest)
 
 
 class NavState:
@@ -201,6 +429,10 @@ class NavState:
         self._gpi_t = None
         self._vfr = None
         self._vfr_t = None
+        self._hb = None
+        self._hb_t = None
+        self.armed = None
+        self.flight_mode = None
 
     def _fresh(self, ts, max_age_s: float = NAV_MAX_AGE_S) -> bool:
         return ts is not None and (self._now() - ts) <= max_age_s
@@ -220,6 +452,11 @@ class NavState:
         elif typ == "VFR_HUD":
             self._vfr = msg
             self._vfr_t = t
+        elif typ == "HEARTBEAT":
+            self._hb = msg
+            self._hb_t = t
+            self.armed = is_armed(msg)
+            self.flight_mode = copter_mode_name(getattr(msg, "custom_mode", None))
         return typ
 
     def snapshot(self, max_age_s: float = NAV_MAX_AGE_S) -> dict:
@@ -228,6 +465,7 @@ class NavState:
         gpi = self._gpi if self._fresh(self._gpi_t, max_age_s) else None
         vfr = self._vfr if self._fresh(self._vfr_t, max_age_s) else None
         roll, pitch, yaw = attitude_deg(att)
+        hb = self._hb if self._fresh(self._hb_t, max_age_s) else None
         snap = {
             "lat": None,
             "lon": None,
@@ -236,10 +474,15 @@ class NavState:
             "sats": None,
             "eph": None,
             "good": False,
+            "photo_ok": False,
             "kurs_deg": kurs_from_messages(gpi=gpi, vfr=vfr, attitude=att),
             "roll_deg": roll,
             "pitch_deg": pitch,
             "yaw_deg": yaw,
+            "armed": is_armed(hb) if hb is not None else self.armed,
+            "flight_mode": copter_mode_name(getattr(hb, "custom_mode", None)) if hb is not None else self.flight_mode,
+            "alt_rel_m": alt_rel_m_from_gpi(gpi),
+            "groundspeed_m_s": groundspeed_m_s(vfr=vfr, gpi=gpi),
         }
         if gps:
             snap.update(gps)
@@ -273,6 +516,10 @@ def build_sidecar(
     pitch_deg=None,
     yaw_deg=None,
     soc_temp_c=None,
+    armed=None,
+    flight_mode=None,
+    alt_rel_m=None,
+    groundspeed_m_s=None,
 ) -> dict:
     if hasattr(utc, "isoformat"):
         utc_s = utc.isoformat()
@@ -293,9 +540,14 @@ def build_sidecar(
         "pitch_deg": _round(pitch_deg, 2),
         "yaw_deg": _round(yaw_deg, 1),
         "soc_temp_c": _round(soc_temp_c, 1),
+        "armed": None if armed is None else bool(armed),
+        "flight_mode": flight_mode,
+        "alt_rel_m": _round(alt_rel_m, 2),
+        "groundspeed_m_s": _round(groundspeed_m_s, 2),
         "anmarkning": (
             "kurs_deg är farkostens kurs (0=norr, medurs), "
-            "inte kamerans sidoriktning (cirka 30° åt sidan)."
+            "inte kamerans sidoriktning (cirka 30° åt sidan). "
+            "alt_rel_m är relativ höjd, groundspeed_m_s markhastighet."
         ),
     }
 
@@ -362,7 +614,7 @@ def format_gps_line(msg) -> str:
     )
 
 
-def read_gps(m, timeout=1.0):
+def read_gps(m, timeout=1.0, min_fix: int = MIN_GPS_FIX):
     """Return (lat, lon, alt_m, fix_type) or None. Endast GPS_RAW_INT med riktig fix."""
     deadline = time.time() + timeout
     while time.time() < deadline:
@@ -373,8 +625,8 @@ def read_gps(m, timeout=1.0):
         fix = int(msg.fix_type)
         sats = int(getattr(msg, "satellites_visible", 0) or 0)
         eph = int(getattr(msg, "eph", 9999) or 9999)
-        # Kräv 2D/3D, rimliga koordinater, minst 4 satelliter, ej ogiltig HDOP
-        if fix < MIN_GPS_FIX or not valid_ll(lat, lon):
+        # Kräv min_fix (auto-foto: 3), rimliga koordinater, minst 4 satelliter, ej ogiltig HDOP
+        if fix < min_fix or not valid_ll(lat, lon):
             continue
         if sats < 4:
             continue
@@ -428,14 +680,34 @@ def wait_heartbeat(m, status: LED, timeout=30) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true", help="Ta en bild och avsluta")
-    ap.add_argument("--distance", type=float, default=DISTANCE_M)
+    ap.add_argument(
+        "--distance",
+        type=float,
+        default=None,
+        help="Avstånd mellan auto-foton i meter (standard 5, eller SO1V6_PHOTO_DISTANCE_M)",
+    )
+    ap.add_argument(
+        "--interval",
+        type=float,
+        default=None,
+        help="Sekunder mellan bänkfoton utan GPS (standard 5, eller SO1V6_PHOTO_INTERVAL_S)",
+    )
     ap.add_argument("--allow-no-gps", action="store_true", help="Tillåt bild utan GPS-fix")
+    ap.add_argument(
+        "--bench",
+        action="store_true",
+        help="Bänk: auto-foto även olarmad (också SO1V6_BENCH=1). Kräver fortfarande 3D-fix om inte --allow-no-gps.",
+    )
     ap.add_argument(
         "--auto-photo",
         action="store_true",
-        help="Ta geotaggad bild var --distance meter (av som standard)",
+        help="Ta geotaggad bild var --distance meter när farkosten är armed och fix>=3",
     )
     args = ap.parse_args()
+    bench = resolve_bench(args.bench)
+    allow_no_gps = resolve_allow_no_gps(args.allow_no_gps)
+    distance = resolve_distance_m(args.distance)
+    interval = resolve_interval_s(args.interval)
 
     if LED is None:
         print("FAIL: gpiozero saknas", flush=True)
@@ -446,6 +718,8 @@ def main() -> int:
     status.off()
     cam_led.off()
     nav = NavState()
+    session = FlightSession(OUT_DIR)
+    watch = ArmWatch()
 
     print("Ansluter MAVLink…", flush=True)
     m = mavutil.mavlink_connection(SERIAL, baud=BAUD)
@@ -456,13 +730,19 @@ def main() -> int:
     print(f"Heartbeat OK system={m.target_system}", flush=True)
     request_data(m)
 
+    def on_message(msg) -> str:
+        typ = msg.get_type()
+        if typ == "HEARTBEAT" and not accept_fc_heartbeat(msg, m.target_system):
+            return typ
+        return nav.update(msg)
+
     last = None
     print("Väntar GPS-fix…", flush=True)
-    if args.once and args.allow_no_gps:
+    if args.once and allow_no_gps:
         deadline = time.time() + 8
         while time.time() < deadline:
             status.toggle()
-            gps = read_gps(m, timeout=0.5)
+            gps = read_gps(m, timeout=0.5, min_fix=PHOTO_MIN_FIX)
             if gps:
                 last = (gps[0], gps[1])
                 print(f"GPS OK fix={gps[3]} lat={gps[0]:.6f} lon={gps[1]:.6f}", flush=True)
@@ -479,12 +759,9 @@ def main() -> int:
                 return 2
             msg = m.recv_match(type=NAV_MSG_TYPES, blocking=True, timeout=0.5)
             if msg is None:
-                if args.once:
-                    # keep trying briefly via read_gps path below
-                    pass
                 continue
-            typ = nav.update(msg)
-            if typ == "STATUSTEXT" or msg.get_type() == "STATUSTEXT":
+            typ = on_message(msg)
+            if typ == "STATUSTEXT":
                 sev = int(getattr(msg, "severity", 0))
                 text_s = msg.text if isinstance(msg.text, str) else bytes(msg.text).decode("utf-8", "replace")
                 text_s = text_s.rstrip("\x00").strip()
@@ -495,25 +772,22 @@ def main() -> int:
                 continue
             write_gps_state(msg)
             print(format_gps_line(msg), flush=True)
-            lat, lon = msg.lat / 1e7, msg.lon / 1e7
-            fix = int(msg.fix_type)
-            sats = int(getattr(msg, "satellites_visible", 0) or 0)
-            eph = int(getattr(msg, "eph", 9999) or 9999)
-            if fix >= MIN_GPS_FIX and valid_ll(lat, lon) and sats >= 4 and eph < 9000:
-                last = (lat, lon)
-                print(f"GPS OK fix={fix} lat={lat:.6f} lon={lon:.6f}", flush=True)
+            parsed = parse_gps_raw(msg)
+            if parsed["photo_ok"]:
+                last = (parsed["lat"], parsed["lon"])
+                print(f"GPS OK fix={parsed['fix']} lat={parsed['lat']:.6f} lon={parsed['lon']:.6f}", flush=True)
                 break
 
     status.on()
-    count = 0
 
-    def shoot(snap: dict):
-        nonlocal count
+    def shoot(snap: dict) -> bool:
+        if not session.is_open:
+            print("Hoppar bild: ingen öppen flygning", flush=True)
+            return False
         taken = datetime.now(timezone.utc)
         ts = taken.strftime("%Y%m%d_%H%M%S")
-        path = OUT_DIR / f"insp_{ts}_{count:04d}.jpg"
+        path = session.path / f"insp_{ts}_{session.count:04d}.jpg"
         lat, lon, alt = snap.get("lat"), snap.get("lon"), snap.get("alt_m")
-        # Snabb blink bara, lyser inte under hela rpicam-still
         camera_led_blink(cam_led, flashes=1, on_s=0.12, off_s=0.0)
         try:
             capture(path)
@@ -535,97 +809,157 @@ def main() -> int:
                     pitch_deg=snap.get("pitch_deg"),
                     yaw_deg=snap.get("yaw_deg"),
                     soc_temp_c=cpu_temp_c(),
+                    armed=snap.get("armed"),
+                    flight_mode=snap.get("flight_mode"),
+                    alt_rel_m=snap.get("alt_rel_m"),
+                    groundspeed_m_s=snap.get("groundspeed_m_s"),
                 ),
             )
-            count += 1
-            print(f"Bild {count}: {path.name} lat={lat} lon={lon}", flush=True)
+            n = session.add_photo()
+            print(f"Bild {n}: {path} lat={lat} lon={lon}", flush=True)
+            return True
         finally:
             cam_led.off()
+
+    def apply_arm_events() -> None:
+        ev = watch.step(nav.armed)
+        if ev == "arm" and not bench:
+            session.open(nav.flight_mode, bench=False)
+            nonlocal_reset()
+            print(f"Arm: ny flygning {session.path} läge={nav.flight_mode}", flush=True)
+        elif ev == "disarm" and not bench:
+            print(f"Disarm: stänger {session.path} antal={session.count}", flush=True)
+            session.close(nav.flight_mode)
+            nonlocal_reset()
+        if session.is_open:
+            session.set_mode(nav.flight_mode)
+
+    last_holder = {"last": last, "shot_t": 0.0}
+
+    def nonlocal_reset() -> None:
+        last_holder["last"] = None
 
     t0 = cpu_temp_c()
     if t0 is not None:
         print(f"SoC-temp: {t0:.1f}°C", flush=True)
 
-    if args.once:
-        if not thermal_ok_for_shot(status):
-            print("FAIL: för varmt för bild", flush=True)
-            return 4
-        gps = read_gps(m, timeout=2.0)
-        if gps:
-            snap = nav.snapshot()
-            snap.update({"lat": gps[0], "lon": gps[1], "alt_m": gps[2], "fix": gps[3], "good": True})
-            shoot(snap)
-        elif args.allow_no_gps:
-            shoot(nav.snapshot())
-        else:
-            print("FAIL: ingen GPS vid --once", flush=True)
-            return 3
-        return 0
+    try:
+        if args.once:
+            if not thermal_ok_for_shot(status):
+                print("FAIL: för varmt för bild", flush=True)
+                return 4
+            session.open(nav.flight_mode, bench=bench or not nav.armed)
+            gps = read_gps(m, timeout=2.0, min_fix=PHOTO_MIN_FIX)
+            if gps:
+                snap = nav.snapshot()
+                snap.update({"lat": gps[0], "lon": gps[1], "alt_m": gps[2], "fix": gps[3], "good": True, "photo_ok": gps[3] >= PHOTO_MIN_FIX})
+                shoot(snap)
+            elif allow_no_gps:
+                shoot(nav.snapshot())
+            else:
+                print("FAIL: ingen GPS vid --once", flush=True)
+                return 3
+            session.close(nav.flight_mode)
+            return 0
 
-    def poll_and_print(timeout=1.0):
-        """Return good gps tuple or None; always try to print raw POS ~1 Hz."""
-        deadline = time.time() + timeout
-        printed = False
-        good = None
-        while time.time() < deadline:
-            msg = m.recv_match(type=NAV_MSG_TYPES, blocking=True, timeout=0.3)
-            if msg is None:
-                continue
-            typ = nav.update(msg)
-            if typ == "STATUSTEXT" or msg.get_type() == "STATUSTEXT":
-                sev = int(getattr(msg, "severity", 0))
-                text_s = msg.text if isinstance(msg.text, str) else bytes(msg.text).decode("utf-8", "replace")
-                text_s = text_s.rstrip("\x00").strip()
-                if sev <= 4:  # notice and worse
-                    print(f"FC sev={sev}: {text_s}", flush=True)
-                continue
-            if typ != "GPS_RAW_INT":
-                continue
-            write_gps_state(msg)
-            if not printed:
-                print(format_gps_line(msg), flush=True)
-                printed = True
-            parsed = parse_gps_raw(msg)
-            if parsed["good"]:
-                good = (parsed["lat"], parsed["lon"], parsed["alt_m"], parsed["fix"])
-        return good
+        def poll_and_print(timeout=1.0):
+            """Return 3D-fix-tuple or None; skriv POS ~1 Hz. Uppdaterar nav inklusive arm."""
+            deadline = time.time() + timeout
+            printed = False
+            photo = None
+            while time.time() < deadline:
+                msg = m.recv_match(type=NAV_MSG_TYPES, blocking=True, timeout=0.3)
+                if msg is None:
+                    continue
+                typ = on_message(msg)
+                if typ == "STATUSTEXT":
+                    sev = int(getattr(msg, "severity", 0))
+                    text_s = msg.text if isinstance(msg.text, str) else bytes(msg.text).decode("utf-8", "replace")
+                    text_s = text_s.rstrip("\x00").strip()
+                    if sev <= 4:
+                        print(f"FC sev={sev}: {text_s}", flush=True)
+                    continue
+                if typ != "GPS_RAW_INT":
+                    continue
+                write_gps_state(msg)
+                if not printed:
+                    print(format_gps_line(msg), flush=True)
+                    printed = True
+                parsed = parse_gps_raw(msg)
+                if parsed["photo_ok"]:
+                    photo = (parsed["lat"], parsed["lon"], parsed["alt_m"], parsed["fix"])
+            return photo
 
-    if not args.auto_photo:
-        print("Standby: heartbeat/GPS-LED aktiv, auto-foto AV (starta med --auto-photo senare)", flush=True)
+        if not args.auto_photo:
+            print("Standby: heartbeat/GPS-LED aktiv, auto-foto AV (starta med --auto-photo senare)", flush=True)
+            print("Live POS/FC-text → stdout (tail loggen från Mac)", flush=True)
+            while True:
+                gps = poll_and_print(1.0)
+                if not gps:
+                    status.blink(on_time=0.4, off_time=0.4, background=True)
+                    continue
+                try:
+                    status.on()
+                except Exception:
+                    pass
+            return 0
+
+        if bench:
+            session.open(nav.flight_mode or "bench", bench=True)
+            print(
+                f"Bänk: auto-foto utan arm-krav, mapp {session.path}. "
+                f"Avsluta med Ctrl-C och starta tjänsten utan --bench efteråt.",
+                flush=True,
+            )
+        print(
+            f"Kör: bild var {distance} m när armed och fix>={PHOTO_MIN_FIX}"
+            f"{' (bänk: arm krävs inte)' if bench else ''} → underkataloger i {OUT_DIR}",
+            flush=True,
+        )
         print("Live POS/FC-text → stdout (tail loggen från Mac)", flush=True)
         while True:
             gps = poll_and_print(1.0)
-            if not gps:
-                status.blink(on_time=0.4, off_time=0.4, background=True)
-                continue
-            try:
-                status.on()
-            except Exception:
-                pass
-        return 0
+            apply_arm_events()
+            if gps:
+                try:
+                    status.on()
+                except Exception:
+                    pass
+            else:
+                status.blink(on_time=0.25, off_time=0.25, background=True)
 
-    print(f"Kör: bild var {args.distance} m → {OUT_DIR}", flush=True)
-    print("Live POS/FC-text → stdout (tail loggen från Mac)", flush=True)
-    while True:
-        gps = poll_and_print(1.0)
-        if not gps:
-            status.blink(on_time=0.25, off_time=0.25, background=True)
-            continue
-        try:
-            status.on()
-        except Exception:
-            pass
-        lat, lon, alt, _fix = gps
-        if last is None:
-            last = (lat, lon)
-            continue
-        if haversine_m(last[0], last[1], lat, lon) >= args.distance:
-            if not thermal_ok_for_shot(status):
+            if not session.is_open:
                 continue
             snap = nav.snapshot()
-            snap.update({"lat": lat, "lon": lon, "alt_m": alt, "good": True})
-            shoot(snap)
-            last = (lat, lon)
+            fix = snap.get("fix") if snap.get("photo_ok") else (gps[3] if gps else None)
+            if gps:
+                fix = gps[3]
+            if not may_auto_photo(armed=nav.armed, fix=fix, bench=bench, allow_no_gps=allow_no_gps):
+                continue
+            if gps:
+                lat, lon, alt, _fix = gps
+                last = last_holder["last"]
+                if last is None:
+                    last_holder["last"] = (lat, lon)
+                    continue
+                if haversine_m(last[0], last[1], lat, lon) >= distance:
+                    if not thermal_ok_for_shot(status):
+                        continue
+                    snap.update({"lat": lat, "lon": lon, "alt_m": alt, "fix": _fix, "good": True, "photo_ok": True})
+                    if shoot(snap):
+                        last_holder["last"] = (lat, lon)
+            elif bench and allow_no_gps:
+                now = time.time()
+                if now - last_holder["shot_t"] >= interval:
+                    if not thermal_ok_for_shot(status):
+                        continue
+                    if shoot(nav.snapshot()):
+                        last_holder["shot_t"] = now
+    finally:
+        if session.is_open:
+            session.close(nav.flight_mode)
+            print(f"Stängde flygning vid avslut, antal={session.count}", flush=True)
+
 
 
 if __name__ == "__main__":

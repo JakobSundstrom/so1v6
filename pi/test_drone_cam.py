@@ -47,7 +47,7 @@ class TestSidecar(unittest.TestCase):
             yaw_deg=47.2,
             soc_temp_c=51.3,
         )
-        self.assertEqual(payload["version"], 1)
+        self.assertEqual(payload["version"], 2)
         self.assertEqual(payload["fix"], 3)
         self.assertEqual(payload["kurs_deg"], 47.2)
         self.assertIn("30", payload["anmarkning"])
@@ -177,8 +177,112 @@ class TestParseGps(unittest.TestCase):
         )
         parsed = drone_cam.parse_gps_raw(msg)
         self.assertTrue(parsed["good"])
+        self.assertTrue(parsed["photo_ok"])
         self.assertEqual(parsed["fix"], 3)
         self.assertAlmostEqual(parsed["alt_m"], 121.5)
+
+    def test_2d_fix_is_not_photo_ok(self):
+        msg = FakeMsg(
+            "GPS_RAW_INT",
+            lat=647747810,
+            lon=207761144,
+            alt=121500,
+            fix_type=2,
+            satellites_visible=11,
+            eph=70,
+        )
+        parsed = drone_cam.parse_gps_raw(msg)
+        self.assertTrue(parsed["good"])
+        self.assertFalse(parsed["photo_ok"])
+
+
+class TestArmAndPhotoGate(unittest.TestCase):
+    def test_auto_photo_requires_arm_and_3d(self):
+        self.assertFalse(drone_cam.may_auto_photo(armed=False, fix=3, bench=False))
+        self.assertFalse(drone_cam.may_auto_photo(armed=True, fix=2, bench=False))
+        self.assertTrue(drone_cam.may_auto_photo(armed=True, fix=3, bench=False))
+        self.assertTrue(drone_cam.may_auto_photo(armed=False, fix=3, bench=True))
+        self.assertFalse(drone_cam.may_auto_photo(armed=False, fix=None, bench=True))
+        self.assertTrue(drone_cam.may_auto_photo(armed=False, fix=None, bench=True, allow_no_gps=True))
+
+    def test_distance_cli_over_env(self):
+        env = {drone_cam.ENV_DISTANCE: "8"}
+        self.assertEqual(drone_cam.resolve_distance_m(None, env=env), 8.0)
+        self.assertEqual(drone_cam.resolve_distance_m(12.0, env=env), 12.0)
+        self.assertEqual(drone_cam.resolve_distance_m(None, env={}), 5.0)
+
+    def test_bench_env(self):
+        self.assertTrue(drone_cam.resolve_bench(False, env={drone_cam.ENV_BENCH: "ja"}))
+        self.assertFalse(drone_cam.resolve_bench(False, env={}))
+        self.assertTrue(drone_cam.resolve_bench(True, env={}))
+
+    def test_arm_watch_first_true_is_arm(self):
+        w = drone_cam.ArmWatch()
+        self.assertEqual(w.step(True), "arm")
+        self.assertIsNone(w.step(True))
+        self.assertEqual(w.step(False), "disarm")
+        self.assertEqual(w.step(True), "arm")
+
+
+class TestFlightSession(unittest.TestCase):
+    def test_open_close_and_leave_flat_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            flat = root / "insp_old_0000.jpg"
+            flat.write_text("old", encoding="utf-8")
+            clock = {"t": datetime(2026, 11, 17, 12, 0, 0, tzinfo=timezone.utc)}
+
+            def now():
+                return clock["t"]
+
+            ses = drone_cam.FlightSession(root, clock=now)
+            path = ses.open("LOITER")
+            self.assertEqual(path.name, "2026-11-17_120000")
+            self.assertTrue((path / "flight.json").is_file())
+            meta = json.loads((path / "flight.json").read_text(encoding="utf-8"))
+            self.assertTrue(meta["open"])
+            self.assertEqual(meta["count"], 0)
+            self.assertEqual(meta["mode"], "LOITER")
+            self.assertEqual(ses.add_photo(), 1)
+            clock["t"] = datetime(2026, 11, 17, 12, 10, 0, tzinfo=timezone.utc)
+            closed = ses.close("RTL")
+            self.assertFalse(closed["open"])
+            self.assertEqual(closed["count"], 1)
+            self.assertEqual(closed["mode"], "RTL")
+            self.assertEqual(closed["end"], "2026-11-17T12:10:00+00:00")
+            self.assertTrue(flat.exists())
+            self.assertEqual(flat.read_text(encoding="utf-8"), "old")
+            self.assertFalse(ses.is_open)
+
+
+class TestSidecarExtras(unittest.TestCase):
+    def test_new_fields_and_nav_heartbeat(self):
+        payload = drone_cam.build_sidecar(
+            fil="insp_x.jpg",
+            utc="2026-11-17T12:00:00+00:00",
+            lat=64.7,
+            lon=20.7,
+            alt_m=100,
+            armed=True,
+            flight_mode="AUTO",
+            alt_rel_m=15.25,
+            groundspeed_m_s=6.5,
+        )
+        self.assertEqual(payload["version"], 2)
+        self.assertTrue(payload["armed"])
+        self.assertEqual(payload["flight_mode"], "AUTO")
+        self.assertEqual(payload["alt_rel_m"], 15.25)
+        self.assertEqual(payload["groundspeed_m_s"], 6.5)
+
+        nav = drone_cam.NavState()
+        nav.update(FakeMsg("HEARTBEAT", base_mode=128, custom_mode=5, type=2))
+        nav.update(FakeMsg("GLOBAL_POSITION_INT", hdg=9000, relative_alt=12500, vx=300, vy=400, lat=0, lon=0, alt=0))
+        snap = nav.snapshot()
+        self.assertTrue(snap["armed"])
+        self.assertEqual(snap["flight_mode"], "LOITER")
+        self.assertAlmostEqual(snap["alt_rel_m"], 12.5)
+        self.assertAlmostEqual(snap["groundspeed_m_s"], 5.0)
+        self.assertEqual(snap["kurs_deg"], 90.0)
 
 
 if __name__ == "__main__":

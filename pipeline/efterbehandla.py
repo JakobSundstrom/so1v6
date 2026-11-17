@@ -27,6 +27,7 @@ if __name__ == "__main__" and __package__ is None:
 
 from pipeline.exifgps import read_gps
 from pipeline.paths import flight_data_dir, flight_repo_dir
+from pipeline.flygmapp import find_flight_json, iter_jpegs
 
 TZ = ZoneInfo("Europe/Stockholm")
 INSP_RE = re.compile(r"^insp_(\d{8})_(\d{6})_(\d{4})\.jpe?g$", re.IGNORECASE)
@@ -200,6 +201,10 @@ def geotag_for(name: str, path: Path, by_log: dict, track, pos_lines):
             "roll_deg": sc.get("roll_deg"),
             "pitch_deg": sc.get("pitch_deg"),
             "yaw_deg": sc.get("yaw_deg"),
+            "armed": sc.get("armed"),
+            "flight_mode": sc.get("flight_mode"),
+            "alt_rel_m": sc.get("alt_rel_m"),
+            "groundspeed_m_s": sc.get("groundspeed_m_s"),
         }
         return sc.get("lat"), sc.get("lon"), sc.get("alt_m"), sc.get("kurs_deg"), "sidecar", extra
     exif = read_gps(path)
@@ -372,6 +377,10 @@ FIELDS = [
     "fix",
     "sats",
     "eph",
+    "armed",
+    "flight_mode",
+    "alt_rel_m",
+    "groundspeed_m_s",
     "geotag_kalla",
     "skärpa",
     "suddig",
@@ -406,10 +415,18 @@ def main() -> int:
     out = data_dir / "efterbehandling"
     out.mkdir(parents=True, exist_ok=True)
 
-    photos = sorted([p for p in bilder.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg"}])
+    photos = iter_jpegs(bilder)
     if not photos:
         print(f"Inga JPEG i {bilder}", file=sys.stderr)
         return 2
+
+    flight_meta = find_flight_json(data_dir)
+    if flight_meta:
+        print(
+            f"flight.json: start={flight_meta.get('start')} end={flight_meta.get('end')} "
+            f"count={flight_meta.get('count')} mode={flight_meta.get('mode')}",
+            flush=True,
+        )
 
     log_file = find_log_file(loggar) if loggar.is_dir() else None
     by_log, pos_lines = parse_drone_cam_log(log_file) if log_file else ({}, [])
@@ -440,6 +457,10 @@ def main() -> int:
                 "fix": extra.get("fix"),
                 "sats": extra.get("sats"),
                 "eph": extra.get("eph"),
+                "armed": extra.get("armed"),
+                "flight_mode": extra.get("flight_mode"),
+                "alt_rel_m": extra.get("alt_rel_m"),
+                "groundspeed_m_s": extra.get("groundspeed_m_s"),
                 "geotag_kalla": kalla,
                 "skärpa": score,
                 "suddig": "ja" if score < args.blur_min else "nej",
@@ -481,6 +502,10 @@ def main() -> int:
                 "fix": rec.get("fix") if rec.get("fix") is not None else "",
                 "sats": rec.get("sats") if rec.get("sats") is not None else "",
                 "eph": rec.get("eph") if rec.get("eph") is not None else "",
+                "armed": "" if rec.get("armed") is None else ("ja" if rec.get("armed") else "nej"),
+                "flight_mode": rec.get("flight_mode") or "",
+                "alt_rel_m": fmt(rec.get("alt_rel_m"), 2),
+                "groundspeed_m_s": fmt(rec.get("groundspeed_m_s"), 2),
                 "geotag_kalla": rec["geotag_kalla"],
                 "skärpa": f"{rec['skärpa']:.1f}",
                 "suddig": rec["suddig"],

@@ -9,6 +9,15 @@ ExecStart=/usr/bin/python3 /home/jakobpi/bin/drone_cam.py --auto-photo
 Restart=on-failure
 RestartSec=5
 Environment=PYTHONUNBUFFERED=1
+# Avstånd mellan auto-foton i meter. Standard är 5 om variabeln saknas.
+# Ändra här och kör: systemctl --user daemon-reload && systemctl --user restart drone-cam
+# (deployskriptet kopierar inte den här enhetsfilen; redigera på Pi:n eller lägg en drop-in).
+# Environment=SO1V6_PHOTO_DISTANCE_M=5
+# Lämna inte SO1V6_BENCH=1 i tjänsten. För bänk: stoppa drone-cam, kör
+# python3 /home/jakobpi/bin/drone_cam.py --auto-photo --bench
+# (inomhus även --allow-no-gps), avbryt med Ctrl-C och starta tjänsten igen.
+# Environment=SO1V6_PHOTO_INTERVAL_S=5
+# Environment=SO1V6_ALLOW_NO_GPS=0
 StandardOutput=append:/home/jakobpi/logs/drone_cam.log
 StandardError=append:/home/jakobpi/logs/drone_cam.log
 

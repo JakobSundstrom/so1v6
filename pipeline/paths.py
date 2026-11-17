@@ -15,6 +15,7 @@ PI_DRONE_CAM_LOG = "logs/drone_cam.log"
 
 PUBLICERA_FILER = (
     "manifest.json",
+    "flight.json",
     "images.csv",
     "images.geojson",
     "karta.html",

@@ -8,12 +8,15 @@ försöket kan komma under helgen 21-22 november 2026.
 
 ## Kedjan
 
-1. **Flyg.** `drone_cam.py` på Pi:n tar en JPEG var femte meter (standard)
-   när GPS-kvaliteten räcker. Bilderna hamnar i `~/bilder` med GPS i EXIF.
-2. **Hämta.** `pipeline/hamta.py` läser hem bilder och loggar från Pi:n
-   via `ssh jakobpi-ts` (rsync, endast läsning) till
-   `/home/box/so1v6-data/flygningar/<datum>_<rutt>/`. Ett manifest checkas
-   in under `flygningar/` i git.
+1. **Flyg.** `drone_cam.py` på Pi:n tar en JPEG var femte meter (standard,
+   styrs med `--distance` eller `SO1V6_PHOTO_DISTANCE_M`) när farkosten är
+   armed och GPS-fix är minst 3. Bilderna hamnar i
+   `~/bilder/<YYYY-MM-DD_HHMMSS UTC>/` med GPS i EXIF och en sidecar.
+2. **Hämta.** `pipeline/hamta.py` läser hem den senaste flygmappen och
+   loggar från Pi:n via `ssh jakobpi-ts` (rsync, endast läsning) till
+   `/home/box/so1v6-data/flygningar/<datum>_<rutt>/`. `--flat-only` hämtar
+   äldre platta filer i `~/bilder`. Ett manifest checkas in under
+   `flygningar/` i git.
 3. **Efterbehandla.** `pipeline/efterbehandla.py` sätter position på varje
    bild, räknar skärpa (Laplacian-varians), markerar dubbletter och skriver
    `images.csv`, `images.geojson`, `karta.html` och `karta.png`.
@@ -38,21 +41,29 @@ måste köras efter varje landning.
 Gäller `pi/drone_cam.py` som den ser ut i repot:
 
 - Katalog på Pi:n: `~/bilder` (alltså `/home/jakobpi/bilder`). Inte `~/photos`.
+  Nya bilder skrivs i `~/bilder/<YYYY-MM-DD_HHMMSS>/` (UTC-tid vid arm)
+  tillsammans med `flight.json` (start, end, count, mode). Mappen stängs
+  vid disarm. Äldre platta filer i `~/bilder`-roten lämnas orörda.
 - Filnamn: `insp_YYYYMMDD_HHMMSS_NNNN.jpg`. Tiden är UTC. NNNN är ett
-  löpnummer som nollställs när tjänsten startar.
+  löpnummer som nollställs när en ny flygmapp öppnas.
 - EXIF via piexif, efter `rpicam-still`: latitud, longitud och höjd
   (GPSAltitude i meter, från `GPS_RAW_INT.alt`, typiskt höjd över
   ellipsoid/geoid enligt mottagaren). EXIF innehåller inte kurs.
-- Sidecar: samma stam som JPEG, `insp_....json` i `~/bilder`. Version 1
-  med lat, lon, alt, utc, fix, sats, eph, kurs_deg, roll/pitch/yaw och
-  ev. SoC-temperatur. `kurs_deg` är farkostens kurs (0 = norr, medurs),
-  inte kamerans sidoriktning (cirka 30° åt sidan). Prioritet för kurs:
+- Sidecar: samma stam som JPEG, `insp_....json` i flygmappen. Version 2
+  med lat, lon, alt, utc, fix, sats, eph, kurs_deg, roll/pitch/yaw,
+  ev. SoC-temperatur, armed, flight_mode, alt_rel_m och groundspeed_m_s.
+  `kurs_deg` är farkostens kurs (0 = norr, medurs), inte kamerans
+  sidoriktning (cirka 30° åt sidan). Prioritet för kurs:
   `GLOBAL_POSITION_INT.hdg`, sedan `VFR_HUD.heading`, sedan
   `ATTITUDE.yaw`.
+- Auto-foto tas bara när farkosten är armed och GPS-fix är minst 3.
+  `--bench` eller `SO1V6_BENCH` tillåter olarmad bänk (fortfarande fix>=3
+  om inte `--allow-no-gps` / `SO1V6_ALLOW_NO_GPS`). Se `pi/README.md`.
 - Logg: stdout till `/home/jakobpi/logs/drone_cam.log`. Vid varje bild
   skrivs `Bild N: insp_....jpg lat=... lon=...`. Ungefär en gång per
   sekund skrivs `POS fix=... sats=... lat=... lon=... alt=...m eph=...`.
-- Upplösning: 4056 x 3040. Avståndsstandard: 5 m (`DISTANCE_M`).
+- Upplösning: 4056 x 3040. Avståndsstandard: 5 m, ändras med `--distance`
+  eller `SO1V6_PHOTO_DISTANCE_M` (dokumenterat i `drone-cam.service`).
 - `MAV_DATA_STREAM_EXTRA1` begärs och används nu för attityd/kurs i
   sidecarn.
 
@@ -149,8 +160,8 @@ Pay As You Go) och går ut efter 90 dagar.
 - Skärpegränsen (standard 40 i Laplacian-varians) är satt efter de
   syntetiska testbilderna. Riktiga 4056 x 3040-bilder från IMX477 får
   andra värden och gränsen måste kalibreras.
-- Sidecar och kurs finns i den nya `drone_cam.py`, men den är inte deployad ännu.
-  Kartan visar kurs i tabellen när sidecar finns. Kamerans sidoriktning justeras inte.
+- Sidecar v2, flygmappar, arm+fix-grind och inställbart avstånd finns i `drone_cam.py`, men är inte deployat ännu.
+  Kartan visar kurs och flygläge när sidecar finns. Kamerans sidoriktning justeras inte.
 - POS-raderna i `drone_cam.log` saknar tidsstämpel, så de används inte
   för interpolering. Bildraden och EXIF räcker i normalfallet.
 - FC-logg som reserv för geotagg och kurs är implementerad men **inte

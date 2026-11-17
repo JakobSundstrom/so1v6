@@ -55,7 +55,8 @@ def main() -> int:
     args = ap.parse_args()
 
     data_dir = flight_data_dir(args.flight_id)
-    bilder = data_dir / "bilder"
+    flyg = "2026-11-17_120000"
+    bilder = data_dir / "bilder" / flyg
     loggar = data_dir / "loggar"
     bilder.mkdir(parents=True, exist_ok=True)
     loggar.mkdir(parents=True, exist_ok=True)
@@ -112,6 +113,10 @@ def main() -> int:
                     roll_deg=0.4,
                     pitch_deg=-1.2,
                     yaw_deg=30.0 + step * 5,
+                    armed=True,
+                    flight_mode="LOITER",
+                    alt_rel_m=12.5,
+                    groundspeed_m_s=4.2,
                 ),
             )
         log_lines.append(
@@ -122,12 +127,33 @@ def main() -> int:
     log_path = loggar / "drone_cam.log"
     log_path.write_text("\n".join(log_lines) + "\n", encoding="utf-8")
 
+    flight_json = {
+        "version": 1,
+        "start": "2026-11-17T12:00:00+00:00",
+        "end": "2026-11-17T12:01:00+00:00",
+        "count": len(names),
+        "mode": "LOITER",
+        "open": False,
+        "bench": False,
+    }
+    (bilder / "flight.json").write_text(
+        __import__("json").dumps(flight_json, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    # En gammal platt fil som inte ska följa med när vi hämtar flygmappen.
+    leftover = data_dir / "bilder" / "insp_20261116_100000_9999.jpg"
+    leftover.write_bytes((bilder / names[0]).read_bytes())
+
     if args.som_pi_hem:
+        import shutil
         home = args.som_pi_hem
-        (home / "bilder").mkdir(parents=True, exist_ok=True)
+        if home.exists():
+            shutil.rmtree(home)
+        (home / "bilder" / flyg).mkdir(parents=True, exist_ok=True)
         (home / "logs").mkdir(parents=True, exist_ok=True)
-        for p in list(bilder.glob("*.jpg")) + list(bilder.glob("*.json")):
-            (home / "bilder" / p.name).write_bytes(p.read_bytes())
+        for pth in list(bilder.glob("*.jpg")) + list(bilder.glob("*.json")):
+            (home / "bilder" / flyg / pth.name).write_bytes(pth.read_bytes())
+        shutil.copy2(leftover, home / "bilder" / leftover.name)
         (home / "logs" / "drone_cam.log").write_text(log_path.read_text(encoding="utf-8"), encoding="utf-8")
         print(f"Fejkad Pi-hemkatalog: {home}")
 
