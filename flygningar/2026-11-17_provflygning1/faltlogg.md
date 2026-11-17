@@ -15,3 +15,10 @@
 - Flashat ArduCopter V4.7.2 (fb773567) via uploader.py, verifiering 100 %. FC startar normalt igen.
 - Alla 1183 parametrar kvar, inklusive kompassoffseten. Backup: `fc/param_backups/2026-11-17_efter_omflashning/`.
 - Grundorsak okänd (korrupt eller kraschande firmware efter omstart). Håll koll på om det händer igen.
+
+## Hemma, kväll: kontroller efter omflashning (propellrar av)
+- Pi får heartbeat över UART (SERIAL4) igen.
+- Kurs inomhus: FC 30°, mobil ca 10° (en annan mobil 16°). Inomhusstörningar; behåller fältkalibreringen. Krav: kurskontroll ute på A3-platsen före flygning, max ca 15° skillnad.
+- Switchtest: kanal 1–4 988/990–2011, kanal 5–8 999–2000. Lägen Stabilize, Alt Hold, Loiter, RTL. Arm nekas korrekt utan GPS-fix.
+- Motortest (2 %, MAV_CMD_DO_MOTOR_TEST): A höger fram moturs, B höger bak medurs, C vänster bak moturs, D vänster fram medurs. Godkänt.
+- Notering: Pi startade om flera gånger vid byte mellan batteri och micro-USB (väntat).
