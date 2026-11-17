@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
 """Skapa en liten syntetisk flygning för att testa efterbehandling och rapport.
 
-Bilderna följer drone_cam.py: insp_YYYYMMDD_HHMMSS_NNNN.jpg, GPS-EXIF, och en
-drone_cam.log. En bild saknar EXIF och geotaggas från loggen. En är suddig,
-en är en dubblett. Inga riktiga flygbilder.
+Bilderna följer drone_cam.py: insp_YYYYMMDD_HHMMSS_NNNN.jpg, GPS-EXIF,
+sidecar-JSON och en drone_cam.log. En bild saknar EXIF och sidecar och
+geotaggas från loggen. En saknar EXIF men har sidecar. En är suddig, en är
+en dubblett. Inga riktiga flygbilder.
 """
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import math
 import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-if __name__ == "__main__" and __package__ is None:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(ROOT / "pi") not in sys.path:
+    sys.path.insert(0, str(ROOT / "pi"))
 
 from pipeline.exifgps import write_gps_jpeg
 from pipeline.paths import DATA_ROOT, flight_data_dir
+import drone_cam
 
 # Ungefär vid 150 kV-ledningen norr om Medle, samma område som rutt 10.
 LAT0 = 64.77478106
@@ -61,8 +67,8 @@ def main() -> int:
         ("skarp", "120008", 1, 1, True, False),
         ("suddig", "120016", 2, 2, True, True),
         ("dublett", "120020", 3, 1, True, False),  # samma plats och nästan samma bild som index 1
-        ("logg", "120028", 4, 3, False, False),  # ingen EXIF, bara logg
-        ("skarp", "120036", 5, 4, True, False),
+        ("logg", "120028", 4, 3, False, False),  # ingen EXIF, ingen sidecar, bara logg
+        ("sidecar", "120036", 5, 4, False, False),  # ingen EXIF, bara sidecar
     ]
 
     log_lines = [
@@ -89,6 +95,25 @@ def main() -> int:
             write_gps_jpeg(path, lat, lon, ALT + step, img)
         else:
             img.save(path, "JPEG", quality=92)
+        if typ != "logg":
+            utc = datetime.strptime(f"20261117{hhmmss}", "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+            drone_cam.write_sidecar(
+                path,
+                drone_cam.build_sidecar(
+                    fil=name,
+                    utc=utc,
+                    lat=lat,
+                    lon=lon,
+                    alt_m=ALT + step,
+                    fix=3,
+                    sats=12,
+                    eph=80,
+                    kurs_deg=30.0 + step * 5,
+                    roll_deg=0.4,
+                    pitch_deg=-1.2,
+                    yaw_deg=30.0 + step * 5,
+                ),
+            )
         log_lines.append(
             f"POS fix=3 sats=12 lat={lat:.7f} lon={lon:.7f} alt={ALT + step:.1f}m eph=80"
         )
@@ -101,7 +126,7 @@ def main() -> int:
         home = args.som_pi_hem
         (home / "bilder").mkdir(parents=True, exist_ok=True)
         (home / "logs").mkdir(parents=True, exist_ok=True)
-        for p in bilder.glob("*.jpg"):
+        for p in list(bilder.glob("*.jpg")) + list(bilder.glob("*.json")):
             (home / "bilder" / p.name).write_bytes(p.read_bytes())
         (home / "logs" / "drone_cam.log").write_text(log_path.read_text(encoding="utf-8"), encoding="utf-8")
         print(f"Fejkad Pi-hemkatalog: {home}")

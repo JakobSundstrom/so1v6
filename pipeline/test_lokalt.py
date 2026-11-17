@@ -44,6 +44,9 @@ def main() -> int:
     photos = list((data / "bilder").glob("insp_*.jpg"))
     if len(photos) != 6:
         errors.append(f"förväntade 6 bilder, fick {len(photos)}")
+    sides = list((data / "bilder").glob("insp_*.json"))
+    if len(sides) != 5:
+        errors.append(f"förväntade 5 sidecar-json, fick {len(sides)}")
 
     run([PY, "pipeline/efterbehandla.py", FLIGHT, "--publicera"])
     import csv
@@ -54,17 +57,24 @@ def main() -> int:
         errors.append(f"images.csv har {len(rows)} rader, förväntat 6")
     by = {r["filnamn"]: r for r in rows}
 
-    # Bild utan EXIF ska ha geotagg från loggen.
+    # Bild utan EXIF och sidecar ska ha geotagg från loggen.
     logg = by.get("insp_20261117_120028_0004.jpg")
     if not logg or logg.get("geotag_kalla") != "drone_cam.log":
         errors.append(f"bild 0004 skulle geotaggas från loggen, fick {logg}")
     elif not logg.get("lat"):
         errors.append("bild 0004 saknar lat efter logg-geotagg")
 
-    # EXIF på första bilden.
+    # Sidecar går före EXIF och ska ge kurs.
     first = by.get("insp_20261117_120000_0000.jpg")
-    if not first or first.get("geotag_kalla") != "exif":
-        errors.append(f"bild 0000 skulle ha EXIF, fick {first}")
+    if not first or first.get("geotag_kalla") != "sidecar":
+        errors.append(f"bild 0000 skulle ha sidecar, fick {first}")
+    elif not first.get("kurs_deg"):
+        errors.append("bild 0000 saknar kurs från sidecar")
+
+    # Ingen EXIF, men sidecar.
+    only_sc = by.get("insp_20261117_120036_0005.jpg")
+    if not only_sc or only_sc.get("geotag_kalla") != "sidecar":
+        errors.append(f"bild 0005 skulle geotaggas från sidecar, fick {only_sc}")
 
     suddig = [r for r in rows if r.get("suddig") == "ja"]
     if len(suddig) < 1:
@@ -181,7 +191,7 @@ def main() -> int:
         for e in errors:
             print(" -", e)
         return 1
-    print("Lokal röktest OK: hamta (lokal källa), efterbehandla, rapport, konvertering, CLI-hjälp.")
+    print("Lokal röktest OK: hamta (lokal källa + sidecar), efterbehandla, rapport, konvertering, CLI-hjälp.")
     print(f"Resultat i {data} och {repo_dir}")
     return 0
 

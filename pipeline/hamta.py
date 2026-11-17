@@ -32,7 +32,7 @@ from pipeline.paths import (
 )
 
 TZ = ZoneInfo("Europe/Stockholm")
-INSP_RE = re.compile(r"^insp_(\d{8})_(\d{6})_(\d{4})\.jpe?g$", re.IGNORECASE)
+INSP_RE = re.compile(r"^insp_(\d{8})_(\d{6})_(\d{4})\.(jpe?g|json)$", re.IGNORECASE)
 
 
 def parse_insp_utc(name: str) -> datetime | None:
@@ -167,7 +167,8 @@ def main() -> int:
             if args.alla_bilder or (since is None and until is None):
                 return True
             return in_window(name, since, until)
-        copied_photos = copy_local(src_bilder, bilder_dest, want, args.dry_run)
+        copied_all = copy_local(src_bilder, bilder_dest, want, args.dry_run)
+        copied_photos = [n for n in copied_all if n.lower().endswith((".jpg", ".jpeg"))]
         src_logs = kalla / "logs" if (kalla / "logs").is_dir() else kalla / "loggar"
         if src_logs.is_dir():
             for p in sorted(src_logs.iterdir()):
@@ -183,7 +184,7 @@ def main() -> int:
         # rsync från Pi. Filter: hämta insp_*.jpg och gallra efteråt efter tid,
         # eller bygg include-filer. Vi hämtar bara insp_*.jpg, aldrig radera på Pi.
         remote_bilder = f"{args.host}:{PI_BILDER}/"
-        extra = ["--include=insp_*.jpg", "--include=insp_*.JPG", "--exclude=*"]
+        extra = ["--include=insp_*.jpg", "--include=insp_*.JPG", "--include=insp_*.json", "--exclude=*"]
         rc = rsync_pull(remote_bilder, bilder_dest, args.dry_run, extra=extra)
         if rc != 0:
             print(f"rsync bilder misslyckades med kod {rc}", file=sys.stderr)
@@ -195,6 +196,16 @@ def main() -> int:
                     keep.append(p.name)
                 else:
                     p.unlink()
+                    side = p.with_suffix(".json")
+                    if side.exists():
+                        side.unlink()
+            # Ta bort sidecars som inte längre har en JPEG i tidsfönstret.
+            for side in list(bilder_dest.glob("insp_*.json")):
+                if side.with_suffix(".jpg").name not in keep and side.with_suffix(".JPG").name not in keep:
+                    # insp_..._0001.json -> insp_..._0001.jpg, already handled if we unlinked
+                    stem_jpg = side.stem + ".jpg"
+                    if stem_jpg not in keep:
+                        side.unlink()
             copied_photos = keep
         remote_log = f"{args.host}:{PI_DRONE_CAM_LOG}"
         rc = run(

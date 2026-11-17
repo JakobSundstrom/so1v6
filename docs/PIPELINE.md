@@ -42,20 +42,28 @@ Gäller `pi/drone_cam.py` som den ser ut i repot:
   löpnummer som nollställs när tjänsten startar.
 - EXIF via piexif, efter `rpicam-still`: latitud, longitud och höjd
   (GPSAltitude i meter, från `GPS_RAW_INT.alt`, typiskt höjd över
-  ellipsoid/geoid enligt mottagaren). Ingen kurs, ingen
-  kamerariktning, inget antal satelliter, ingen fix-typ och ingen
-  sidovagn (JSON) skrivs i bilden.
+  ellipsoid/geoid enligt mottagaren). EXIF innehåller inte kurs.
+- Sidecar: samma stam som JPEG, `insp_....json` i `~/bilder`. Version 1
+  med lat, lon, alt, utc, fix, sats, eph, kurs_deg, roll/pitch/yaw och
+  ev. SoC-temperatur. `kurs_deg` är farkostens kurs (0 = norr, medurs),
+  inte kamerans sidoriktning (cirka 30° åt sidan). Prioritet för kurs:
+  `GLOBAL_POSITION_INT.hdg`, sedan `VFR_HUD.heading`, sedan
+  `ATTITUDE.yaw`.
 - Logg: stdout till `/home/jakobpi/logs/drone_cam.log`. Vid varje bild
   skrivs `Bild N: insp_....jpg lat=... lon=...`. Ungefär en gång per
   sekund skrivs `POS fix=... sats=... lat=... lon=... alt=...m eph=...`.
 - Upplösning: 4056 x 3040. Avståndsstandard: 5 m (`DISTANCE_M`).
-- `MAV_DATA_STREAM_EXTRA1` begärs (där attityd/kurs kan finnas) men
-  används inte vid taggningen.
+- `MAV_DATA_STREAM_EXTRA1` begärs och används nu för attityd/kurs i
+  sidecarn.
 
-Efterbehandlingen läser position i ordningen EXIF, bildraden i
-`drone_cam.log`, därefter valfri FC-logg (`.tlog` eller `.BIN`) om någon
-har lagts i flygningsmappen. Kurs saknas tills en FC-logg kan ge den.
-Det senare steget är skrivet men inte testat mot en riktig FC-logg.
+Efterbehandlingen läser position i ordningen sidecar-JSON, EXIF,
+bildraden i `drone_cam.log`, därefter valfri FC-logg (`.tlog` eller
+`.BIN`) om någon har lagts i flygningsmappen. FC-loggen som reserv är
+skriven men inte testad mot en riktig logg.
+
+Ny `drone_cam.py` är inte installerad på Pi:n ännu (Pi:n var avstängd när
+ändringen skrevs). Publicering: `pi/deploy_drone_cam.sh --ja`, se
+`pi/README.md`. Kör inte skriptet när Pi:n är avstängd.
 
 Flygkontrollens dataflash ligger på FC:n, inte på Pi:n, om den inte
 kopieras dit för hand.
@@ -141,7 +149,8 @@ Pay As You Go) och går ut efter 90 dagar.
 - Skärpegränsen (standard 40 i Laplacian-varians) är satt efter de
   syntetiska testbilderna. Riktiga 4056 x 3040-bilder från IMX477 får
   andra värden och gränsen måste kalibreras.
-- `drone_cam.py` skriver inte kurs. Kartan visar därför bara position.
+- Sidecar och kurs finns i den nya `drone_cam.py`, men den är inte deployad ännu.
+  Kartan visar kurs i tabellen när sidecar finns. Kamerans sidoriktning justeras inte.
 - POS-raderna i `drone_cam.log` saknar tidsstämpel, så de används inte
   för interpolering. Bildraden och EXIF räcker i normalfallet.
 - FC-logg som reserv för geotagg och kurs är implementerad men **inte
@@ -165,6 +174,7 @@ Första gången (redan gjort i repot, kvar för nästa miljö):
 - [ ] Ladda ner TTPLA och konvertera hela setet
 - [ ] Första träningen (Colab T4 eller lokal GPU), spara mått, ev. befordra
 - [ ] Kalibrera skärpegränsen mot en riktig IMX477-serie
+- [ ] När Pi:n är på: `pi/deploy_drone_cam.sh --ja` (se pi/README.md), sedan en stillbildstest
 
 Efter en riktig flygning:
 

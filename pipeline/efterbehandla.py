@@ -2,12 +2,10 @@
 """Efterbehandla en flygning: geotagga, skärpa, dubbletter, karta och tabell.
 
 Geotagg läses i denna ordning:
-1. GPS-EXIF (det drone_cam.py skriver med piexif)
-2. Raden 'Bild N: filnamn lat=... lon=...' i drone_cam.log
-3. Närmaste POS-rad i samma logg, matchad mot UTC-tiden i filnamnet
+1. Sidecar-JSON bredvid bilden (insp_....json), med kurs och GPS-kvalitet
+2. GPS-EXIF (det drone_cam.py skriver med piexif)
+3. Raden 'Bild N: filnamn lat=... lon=...' i drone_cam.log
 4. Valfri FC-logg (.tlog / .BIN) om en sådan har lagts i loggar/
-
-Kurs/yaw skrivs inte av drone_cam.py och saknas därför tills en FC-logg kan ge den.
 """
 from __future__ import annotations
 
@@ -179,20 +177,44 @@ def find_log_file(log_dir: Path) -> Path | None:
     return logs[0] if logs else None
 
 
+def las_sidecar(path: Path) -> dict | None:
+    side = path.with_suffix(".json")
+    if not side.is_file():
+        return None
+    try:
+        data = json.loads(side.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return data if isinstance(data, dict) else None
+
+
 def geotag_for(name: str, path: Path, by_log: dict, track, pos_lines):
+    """Returnera (lat, lon, alt, kurs, kalla, extra)."""
+    extra: dict = {}
+    sc = las_sidecar(path)
+    if sc and sc.get("lat") is not None and sc.get("lon") is not None:
+        extra = {
+            "fix": sc.get("fix"),
+            "sats": sc.get("sats"),
+            "eph": sc.get("eph"),
+            "roll_deg": sc.get("roll_deg"),
+            "pitch_deg": sc.get("pitch_deg"),
+            "yaw_deg": sc.get("yaw_deg"),
+        }
+        return sc.get("lat"), sc.get("lon"), sc.get("alt_m"), sc.get("kurs_deg"), "sidecar", extra
     exif = read_gps(path)
     if exif is not None:
-        return exif[0], exif[1], exif[2], None, "exif"
+        return exif[0], exif[1], exif[2], None, "exif", extra
     if name in by_log:
         lat, lon, alt = by_log[name]
-        return lat, lon, alt, None, "drone_cam.log"
+        return lat, lon, alt, None, "drone_cam.log", extra
     utc = parse_insp_utc(name)
     hit = nearest_track(track, utc) if utc else None
     if hit is not None:
-        return hit[1], hit[2], hit[3], hit[4], "fc-logg"
+        return hit[1], hit[2], hit[3], hit[4], "fc-logg", extra
     # Sista utväg: ingen tidsstämpel på POS-rader i drone_cam.log, så vi kan inte
     # matcha säkert. Lämna tomt.
-    return None, None, None, None, "saknas"
+    return None, None, None, None, "saknas", extra
 
 
 def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
@@ -347,6 +369,9 @@ FIELDS = [
     "lon",
     "alt_m",
     "kurs_deg",
+    "fix",
+    "sats",
+    "eph",
     "geotag_kalla",
     "skärpa",
     "suddig",
@@ -401,7 +426,7 @@ def main() -> int:
         digest = dhash64(bgr)
         utc = parse_insp_utc(path.name)
         lokal = utc.astimezone(TZ) if utc else None
-        lat, lon, alt, yaw, kalla = geotag_for(path.name, path, by_log, track, pos_lines)
+        lat, lon, alt, yaw, kalla, extra = geotag_for(path.name, path, by_log, track, pos_lines)
         records.append(
             {
                 "filnamn": path.name,
@@ -412,6 +437,9 @@ def main() -> int:
                 "lon": lon,
                 "alt_m": alt,
                 "kurs_deg": yaw,
+                "fix": extra.get("fix"),
+                "sats": extra.get("sats"),
+                "eph": extra.get("eph"),
                 "geotag_kalla": kalla,
                 "skärpa": score,
                 "suddig": "ja" if score < args.blur_min else "nej",
@@ -450,6 +478,9 @@ def main() -> int:
                 "lon": fmt(rec["lon"], 7),
                 "alt_m": fmt(rec["alt_m"], 2),
                 "kurs_deg": fmt(rec["kurs_deg"], 1),
+                "fix": rec.get("fix") if rec.get("fix") is not None else "",
+                "sats": rec.get("sats") if rec.get("sats") is not None else "",
+                "eph": rec.get("eph") if rec.get("eph") is not None else "",
                 "geotag_kalla": rec["geotag_kalla"],
                 "skärpa": f"{rec['skärpa']:.1f}",
                 "suddig": rec["suddig"],

@@ -1,5 +1,16 @@
 # Ändringslogg
 
+## 2026-11-17 (sidecar-JSON och deployskript för drone_cam)
+- `drone_cam.py` skriver en sidecar (`insp_....json`) bredvid varje bild,
+  med position, GPS-kvalitet och farkostens kurs. EXIF är oförändrad.
+  Inte installerat på Pi:n ännu (Pi:n var avstängd). Publicering när den
+  är på: `pi/deploy_drone_cam.sh --ja`, med säkerhetskopia och automatisk
+  återställning vid fel. Kör inte skriptet mot en avstängd Pi.
+- Efterbehandling och hämtning tar med sidecar. Geotaggordning: sidecar,
+  EXIF, drone_cam.log, ev. FC-logg. Syntetisk röktest uppdaterad.
+- Enhetstester med fejkade MAVLink-meddelanden: `pi/test_drone_cam.py`.
+
+
 ## 2026-11-17 (efterbehandlings- och träningspipeline)
 - Ny kedja för analys efter landning, utan AI ombord: `pipeline/` (hämta,
   efterbehandla, rapport), `colab/` (detektion och träning med YOLO),
