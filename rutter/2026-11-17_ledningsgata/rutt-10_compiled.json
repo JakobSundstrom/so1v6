@@ -1,0 +1,344 @@
+{
+  "ok": true,
+  "mode": "ledning",
+  "reasons": [],
+  "home": {
+    "lat": 64.77376211902096,
+    "lon": 20.79438788053172,
+    "alt_m": 47.0,
+    "source": "user",
+    "set": true
+  },
+  "params": {
+    "survey_alt_m": 30.0,
+    "offset_m": 25.0,
+    "offset_side": "left",
+    "speed_m_s": 5.0,
+    "photo_spacing_m": 20.0,
+    "pole_hover_s": 3.0,
+    "camera_yaw_deg": -30.0,
+    "aircraft_yaw_deg": 218.19518813716786,
+    "bearing_to_line_deg": 188.19518813716786,
+    "line_heading_deg": 98.19518813716786,
+    "geofence_radius_m": 150.0,
+    "geofence_alt_max_m": 120.0,
+    "rtl_at_end": true
+  },
+  "poles": [
+    {
+      "id": 1,
+      "lat": 64.77369991587081,
+      "lon": 20.791704690725435,
+      "height_m": 12.0
+    },
+    {
+      "id": 2,
+      "lat": 64.77337975321446,
+      "lon": 20.796920846713764,
+      "height_m": 12.0
+    }
+  ],
+  "points": [
+    {
+      "seq": 1,
+      "lat": 64.77392220032235,
+      "lon": 20.79177980341938,
+      "alt_m": 30.0,
+      "is_pole": true,
+      "pole_id": 1,
+      "station_m": 0.0,
+      "hold_s": 3.0,
+      "dist_to_line_m": 24.999998829661184,
+      "dist_to_nearest_pole_m": 24.999995817153383,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 2,
+      "lat": 64.77389659022371,
+      "lon": 20.79219704835368,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 20.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.99999834749223,
+      "dist_to_nearest_pole_m": 32.01549454076377,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 3,
+      "lat": 64.77387098012508,
+      "lon": 20.79261429328798,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 40.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.99999786529925,
+      "dist_to_nearest_pole_m": 47.16964926565893,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 4,
+      "lat": 64.77384537002645,
+      "lon": 20.793031538222284,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 60.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.999997383154323,
+      "dist_to_nearest_pole_m": 64.99966165927883,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 5,
+      "lat": 64.77381975992783,
+      "lon": 20.79344878315658,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 80.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.999996902527137,
+      "dist_to_nearest_pole_m": 83.81489702938156,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 6,
+      "lat": 64.7737941498292,
+      "lon": 20.793866028090882,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 100.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.999996420358187,
+      "dist_to_nearest_pole_m": 103.07726770707784,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 7,
+      "lat": 64.77376853973057,
+      "lon": 20.794283273025183,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 120.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.999995938189233,
+      "dist_to_nearest_pole_m": 122.57617606637662,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 8,
+      "lat": 64.77374292963194,
+      "lon": 20.794700517959484,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 140.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.99999545602028,
+      "dist_to_nearest_pole_m": 112.83274456765884,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 9,
+      "lat": 64.7737173195333,
+      "lon": 20.79511776289379,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 160.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.99999497387535,
+      "dist_to_nearest_pole_m": 93.43508993940694,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 10,
+      "lat": 64.77369170943467,
+      "lon": 20.795535007828086,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 180.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.99999449168237,
+      "dist_to_nearest_pole_m": 74.35717642457266,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 11,
+      "lat": 64.77366609933604,
+      "lon": 20.79595225276239,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 200.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.999994009537446,
+      "dist_to_nearest_pole_m": 55.927217609818115,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 12,
+      "lat": 64.77364048923742,
+      "lon": 20.796369497696688,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 220.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.99999352891026,
+      "dist_to_nearest_pole_m": 39.07316783726502,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 13,
+      "lat": 64.77361487913879,
+      "lon": 20.796786742630992,
+      "alt_m": 30.0,
+      "is_pole": false,
+      "pole_id": null,
+      "station_m": 240.0,
+      "hold_s": 0.0,
+      "dist_to_line_m": 24.999993046765333,
+      "dist_to_nearest_pole_m": 26.93641536756149,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    },
+    {
+      "seq": 14,
+      "lat": 64.77360203823534,
+      "lon": 20.79699594924105,
+      "alt_m": 30.0,
+      "is_pole": true,
+      "pole_id": 2,
+      "station_m": 250.028,
+      "hold_s": 3.0,
+      "dist_to_line_m": 24.9999928052746,
+      "dist_to_nearest_pole_m": 24.999995822031167,
+      "aircraft_yaw_deg": 218.19518813716786,
+      "heading_deg": 98.19518813716786
+    }
+  ],
+  "distances": {
+    "home_to_start_m": 125.0138982486773,
+    "survey_line_m": 250.02844462028173,
+    "track_m": 250.0272798368401,
+    "end_to_home_m": 125.01422177553133,
+    "total_m": 500.0553998610487,
+    "max_home_dist_m": 127.4892133892354
+  },
+  "battery": {
+    "takeoff_mah": 55.10204081632652,
+    "to_start_mah": 91.84694565208943,
+    "survey_cruise_mah": 183.6935117168621,
+    "hover_mah": 18.36734693877551,
+    "rtl_mah": 91.84718334528831,
+    "descent_mah": 61.22448979591835,
+    "raw_total_mah": 455.5924887962547,
+    "correction": 1.1020408163265305,
+    "total_mah": 502.08151826526023,
+    "reserve_mah": 550.0,
+    "remaining_after_mah": 1147.9184817347398,
+    "remaining_mah": 2200.0,
+    "ok": true,
+    "reason": "OK: beräknad förbrukning 502 mAh (kalkyl 456 mAh × 1.102 = 502 mAh, korrektion från SITL-inspektion 594/539), 25 % reserv 550 mAh, kvar efter uppdrag 1148 mAh av 2200 mAh.",
+    "time_s": 138.01107997220976
+  },
+  "legs": [
+    {
+      "id": "takeoff",
+      "label": "Stigning vid hem",
+      "distance_m": 0.0,
+      "time_s": 12.0,
+      "mah": 55.10204081632652
+    },
+    {
+      "id": "outbound",
+      "label": "Ut till rutten",
+      "distance_m": 125.0138982486773,
+      "time_s": 25.00277964973546,
+      "mah": 91.84694565208943
+    },
+    {
+      "id": "route",
+      "label": "Rutt",
+      "distance_m": 250.0272798368401,
+      "time_s": 56.00545596736802,
+      "mah": 202.06085865563762
+    },
+    {
+      "id": "return",
+      "label": "Tillbaka till hem",
+      "distance_m": 125.01422177553133,
+      "time_s": 25.002844355106266,
+      "mah": 91.84718334528831
+    },
+    {
+      "id": "land",
+      "label": "Landning vid hem",
+      "distance_m": 0.0,
+      "time_s": 20.0,
+      "mah": 61.22448979591835
+    }
+  ],
+  "preflight": {
+    "ok": true,
+    "time_s": 138.01107997220976,
+    "distance_m": 500.0553998610487,
+    "checks": [
+      {
+        "id": "alt",
+        "ok": true,
+        "label": "Maxhöjd 120 m (öppen kategori)",
+        "detail": "Uppdragshöjd 30.0 m AGL är inom taket 120 m.",
+        "short": "Uppdragshöjd 30.0 m AGL är inom taket 120 m."
+      },
+      {
+        "id": "fence_alt",
+        "ok": true,
+        "label": "Geofence-tak 120 m",
+        "detail": "Höjden ryms under geofence-taket 120 m.",
+        "short": "Höjden ryms under geofence-taket 120 m."
+      },
+      {
+        "id": "fence_r",
+        "ok": true,
+        "label": "Avstånd från hem (geofence 150 m)",
+        "detail": "Längst bort är stolpe 2 på 127 m, inom 150 m.",
+        "short": "Längst 127 m från hem, inom 150 m"
+      },
+      {
+        "id": "battery",
+        "ok": true,
+        "label": "Batteri (all-or-nothing, 25 % reserv)",
+        "detail": "OK: beräknad förbrukning 502 mAh (kalkyl 456 mAh × 1.102 = 502 mAh, korrektion från SITL-inspektion 594/539), 25 % reserv 550 mAh, kvar efter uppdrag 1148 mAh av 2200 mAh.",
+        "short": "Batteri OK, 502 mAh av 2 200 mAh"
+      },
+      {
+        "id": "points",
+        "ok": true,
+        "label": "Minst en flygpunkt",
+        "detail": "Spåret har punkter.",
+        "short": "Spåret har punkter."
+      }
+    ],
+    "reasons": []
+  }
+}

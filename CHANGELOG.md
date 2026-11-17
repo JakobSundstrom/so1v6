@@ -1,5 +1,15 @@
 # Ändringslogg
 
+## 2026-11-17 (rutter längs ledningsgata norr om Medle)
+- Ny mapp `rutter/2026-11-17_ledningsgata/`: tolv flygbara inspektionsrutter
+  längs 150 kV-ledningen vid 64.774781, 20.776114. Varje rutt täcker 250 m
+  ledning så att den ryms inom den befintliga FC-fencen på 150 m runt hem
+  (längsta avstånd 127,5 m). Inga FC-parametrar är ändrade.
+- Kartor (översikt + en per rutt), QGC `.plan` / `.waypoints`, JSON till
+  ruttplaneraren och en README med batterikalkyl, A3-avstånd och antaganden.
+  OSM saknar stolppositioner på sträckan; foto är lagt var 20:e meter.
+
+
 ## 2026-11-16 (helmontage med batterihållare v11)
 - Ny 3D-visare `cad/montage/SO1V6_3D_montage_holder_v11_lid_v12.html` (och
   `.glb` samt iso-PNG). Den tidigare visaren med kåpa v6 och Pi-lock v12

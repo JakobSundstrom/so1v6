@@ -1,0 +1,590 @@
+{
+  "generated_at": "2026-11-17",
+  "timezone": "Europe/Stockholm",
+  "user_coordinate": {
+    "lat": 64.77478106474878,
+    "lon": 20.776114451876122
+  },
+  "closest_point_on_line": {
+    "lat": 64.77466040383985,
+    "lon": 20.776056222760456,
+    "distance_m": 13.713108540249175,
+    "station_m": 14310.0
+  },
+  "osm_power_line": {
+    "way_id": 150607912,
+    "tags": {
+      "cables": "3",
+      "power": "line",
+      "voltage": "150000"
+    },
+    "vertices_in_extract": 20,
+    "note": "OSM innehåller inga power=tower eller power=pole längs den här sträckan. Hörnpunkterna ligger 1–3 km isär och är inte stolpar."
+  },
+  "window": {
+    "along_line_m": 3000.0,
+    "station_start_m": 12810.0,
+    "station_end_m": 15810.0,
+    "n_routes": 12,
+    "segment_length_m": 250.0
+  },
+  "assumptions": {
+    "offset_m": 25.0,
+    "offset_side": "left",
+    "offset_side_meaning": "vänster om kursen väst→öst (~98°), dvs. norr om ledningen",
+    "survey_alt_m": 30.0,
+    "speed_m_s": 5.0,
+    "photo_spacing_m": 20.0,
+    "pole_hover_s": 3.0,
+    "camera_yaw_deg": -30.0,
+    "fence_radius_m_fc": 150.0,
+    "planned_max_home_dist_m": 140.0,
+    "budget_frac": 0.6,
+    "cold_factor": 1.25,
+    "battery_capacity_mah": 2200.0,
+    "sitl_correction": 1.1020408163265305,
+    "sitl_reference": {
+      "folder": "simuleringar/2026-11-15_1713_aterkapad-rutt",
+      "distance_m": 1164.4,
+      "duration_s": 349.0,
+      "mah_used": 928.1,
+      "alt_m": 50.0,
+      "note": "SITL, inte riktig flygning. 797 mAh/km och 159 mAh/min som grov referens."
+    }
+  },
+  "a3": {
+    "nearest_building_m": 1916,
+    "nearest_residential_m": null,
+    "nearest_piste_m": 1107,
+    "nearest_primary_road_m": 1056,
+    "buildings_within_150_m": 0,
+    "note": "Inga OSM-byggnader eller landuse=residential/industrial/commercial eller leisure/piste inom 150 m av den planerade sträckan. Närmaste byggnad ~1,9 km (Strandgårdarna/sydöst). OSM kan sakna byggnader; kontrollera på plats.",
+    "nearest_residential_landuse_m": 2854,
+    "nearest_industrial_landuse_m": 3125,
+    "nearest_park_m": 2767,
+    "nearest_named_place": {
+      "name": "Strandgårdarna",
+      "type": "hamlet",
+      "distance_m": 1707
+    },
+    "medle_village_distance_m": 3370
+  },
+  "routes": [
+    {
+      "name": "rutt-01",
+      "launch": {
+        "lat": 64.77664358244587,
+        "lon": 20.747442492512317,
+        "alt_m_amsL": 74.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.77658137977794,
+        "lon": 20.744759286830497,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.77626121712159,
+        "lon": 20.749975442818826,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 12810.0,
+      "station_end_m": 13060.0,
+      "line_length_m": 250.0022969511352,
+      "track_length_m": 250.00127980585935,
+      "total_flight_m": 500.00339982974583,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.00067996594916,
+      "est_mah_sitl": 502.0433141606296,
+      "est_mah_cold": 627.554142700787,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.47639341902924,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19605116393194,
+      "nearest_osm_track_m": 180.8
+    },
+    {
+      "name": "rutt-02",
+      "launch": {
+        "lat": 64.77632341984311,
+        "lon": 20.75265864673643,
+        "alt_m_amsL": 72.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.77626121712159,
+        "lon": 20.749975442818826,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.77594105446524,
+        "lon": 20.75519159880715,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 13060.0,
+      "station_end_m": 13310.0,
+      "line_length_m": 250.00520227533045,
+      "track_length_m": 250.00427980949652,
+      "total_flight_m": 500.0093998343091,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.00187996686182,
+      "est_mah_sitl": 502.04772232724747,
+      "est_mah_cold": 627.5596529090593,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.47781787125004,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19595526215016,
+      "nearest_osm_track_m": 202.6
+    },
+    {
+      "name": "rutt-03",
+      "launch": {
+        "lat": 64.77600325724035,
+        "lon": 20.75787480096057,
+        "alt_m_amsL": 70.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.77594105446524,
+        "lon": 20.75519159880715,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.7756208918089,
+        "lon": 20.760407754795477,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 13310.0,
+      "station_end_m": 13560.0,
+      "line_length_m": 250.00810759251962,
+      "track_length_m": 250.00727981333247,
+      "total_flight_m": 500.01539983927046,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.0030799678541,
+      "est_mah_sitl": 502.0521304941579,
+      "est_mah_cold": 627.5651631176974,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.4792423219541,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19585936248541,
+      "nearest_osm_track_m": 276.8
+    },
+    {
+      "name": "rutt-04",
+      "launch": {
+        "lat": 64.77568309463759,
+        "lon": 20.763090955184854,
+        "alt_m_amsL": 65.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.7756208918089,
+        "lon": 20.760407754795477,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.77530072915255,
+        "lon": 20.765623910783805,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 13560.0,
+      "station_end_m": 13810.0,
+      "line_length_m": 250.01101290337928,
+      "track_length_m": 250.01027981693468,
+      "total_flight_m": 500.0213998437648,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.00427996875294,
+      "est_mah_sitl": 502.0565386607251,
+      "est_mah_cold": 627.5706733259063,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.48066676711386,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19576346601411,
+      "nearest_osm_track_m": 360.2
+    },
+    {
+      "name": "rutt-05",
+      "launch": {
+        "lat": 64.77536293203482,
+        "lon": 20.768307109409164,
+        "alt_m_amsL": 70.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.77530072915255,
+        "lon": 20.765623910783805,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.7749805664962,
+        "lon": 20.77084006677213,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 13810.0,
+      "station_end_m": 14060.0,
+      "line_length_m": 250.01391820673226,
+      "track_length_m": 250.01319802742984,
+      "total_flight_m": 500.02723626153215,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.00544725230642,
+      "est_mah_sitl": 502.0608266411257,
+      "est_mah_cold": 627.576033301407,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.4820912112846,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19566757167615,
+      "nearest_osm_track_m": 446.5
+    },
+    {
+      "name": "rutt-06",
+      "launch": {
+        "lat": 64.77504276943205,
+        "lon": 20.773523263633543,
+        "alt_m_amsL": 65.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.7749805664962,
+        "lon": 20.77084006677213,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.77466040383985,
+        "lon": 20.776056222760456,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 14060.0,
+      "station_end_m": 14310.0,
+      "line_length_m": 250.01682350330447,
+      "track_length_m": 250.0161033275941,
+      "total_flight_m": 500.03304685855727,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.00660937171145,
+      "est_mah_sitl": 502.0650956511849,
+      "est_mah_cold": 627.5813695639811,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.48351565219045,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19557167981378,
+      "nearest_osm_track_m": 572.0
+    },
+    {
+      "name": "rutt-07",
+      "launch": {
+        "lat": 64.77472260682927,
+        "lon": 20.778739417857945,
+        "alt_m_amsL": 60.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.77466040383985,
+        "lon": 20.776056222760456,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.77434024118351,
+        "lon": 20.781272378748785,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 14310.0,
+      "station_end_m": 14560.0,
+      "line_length_m": 250.01972879287035,
+      "track_length_m": 250.019008620418,
+      "total_flight_m": 500.03885744090195,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.0077714881804,
+      "est_mah_sitl": 502.06936465045857,
+      "est_mah_cold": 627.5867058130732,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.48494009189642,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19547579006803,
+      "nearest_osm_track_m": 500.2
+    },
+    {
+      "name": "rutt-08",
+      "launch": {
+        "lat": 64.77440244422651,
+        "lon": 20.783955572082498,
+        "alt_m_amsL": 56.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.77434024118351,
+        "lon": 20.781272378748785,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.77402007852716,
+        "lon": 20.78648853473711,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 14560.0,
+      "station_end_m": 14810.0,
+      "line_length_m": 250.0226340756056,
+      "track_length_m": 250.0219139069115,
+      "total_flight_m": 500.0446680105862,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.00893360211722,
+      "est_mah_sitl": 502.07363364043067,
+      "est_mah_cold": 627.5920420505383,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.48636452610846,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19537990353194,
+      "nearest_osm_track_m": 336.0
+    },
+    {
+      "name": "rutt-09",
+      "launch": {
+        "lat": 64.77408228162373,
+        "lon": 20.789171726307078,
+        "alt_m_amsL": 59.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.77402007852716,
+        "lon": 20.78648853473711,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.77369991587081,
+        "lon": 20.791704690725435,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 14810.0,
+      "station_end_m": 15060.0,
+      "line_length_m": 250.02553935133434,
+      "track_length_m": 250.02481918606446,
+      "total_flight_m": 500.05047856558986,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.01009571311795,
+      "est_mah_sitl": 502.0779026196169,
+      "est_mah_cold": 627.5973782745211,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.48778895880245,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19528401911231,
+      "nearest_osm_track_m": 163.8
+    },
+    {
+      "name": "rutt-10",
+      "launch": {
+        "lat": 64.77376211902096,
+        "lon": 20.79438788053172,
+        "alt_m_amsL": 47.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.77369991587081,
+        "lon": 20.791704690725435,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.77337975321446,
+        "lon": 20.796920846713764,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 15060.0,
+      "station_end_m": 15310.0,
+      "line_length_m": 250.02844462028173,
+      "track_length_m": 250.0272798368401,
+      "total_flight_m": 500.0553998610487,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.01107997220976,
+      "est_mah_sitl": 502.08151826526023,
+      "est_mah_cold": 627.6018978315753,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.4892133892354,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19518813716786,
+      "nearest_osm_track_m": 43.5
+    },
+    {
+      "name": "rutt-11",
+      "launch": {
+        "lat": 64.77344195641818,
+        "lon": 20.79960403475643,
+        "alt_m_amsL": 45.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.77337975321446,
+        "lon": 20.796920846713764,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.77305959055812,
+        "lon": 20.80213700270209,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 15310.0,
+      "station_end_m": 15560.0,
+      "line_length_m": 250.03134988172172,
+      "track_length_m": 250.0302798405876,
+      "total_flight_m": 500.06139986583673,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.01227997316735,
+      "est_mah_sitl": 502.08592643204327,
+      "est_mah_cold": 627.6074080400541,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.4906378160844,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 98.19509225735624,
+      "nearest_osm_track_m": 91.1
+    },
+    {
+      "name": "rutt-12",
+      "launch": {
+        "lat": 64.77312790169515,
+        "lon": 20.80481448234847,
+        "alt_m_amsL": 42.0
+      },
+      "segment_start": {
+        "id": 1,
+        "lat": 64.77305959055812,
+        "lon": 20.80213700270209,
+        "height_m": 12,
+        "role": "segment_start"
+      },
+      "segment_end": {
+        "id": 2,
+        "lat": 64.7727608841378,
+        "lon": 20.807359536208597,
+        "height_m": 12,
+        "role": "segment_end"
+      },
+      "station_start_m": 15560.0,
+      "station_end_m": 15810.0,
+      "line_length_m": 250.00487322405846,
+      "track_length_m": 250.0040640239492,
+      "total_flight_m": 500.01150998289324,
+      "photo_points": 14,
+      "photo_holds_3s": 2,
+      "mission_items": 32,
+      "est_time_s": 138.00230199657867,
+      "est_mah_sitl": 502.0492726404929,
+      "est_mah_cold": 627.5615908006162,
+      "budget_mah": 1320.0,
+      "max_home_dist_m": 127.47477597782841,
+      "preflight_ok": true,
+      "fence_140_ok": true,
+      "budget_ok": true,
+      "launch_snapped_to_track": false,
+      "track_way_id": null,
+      "offset_side": "left",
+      "heading_deg": 97.64329773706237,
+      "nearest_osm_track_m": 254.7
+    }
+  ]
+}
