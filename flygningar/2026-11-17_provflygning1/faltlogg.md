@@ -9,3 +9,9 @@
 - 19:02 CET: Flygningen avbruten. Ingen flygning genomförd. Felsöks hemma via USB.
 - 19:03 CET: FC-lysdiod fast grön (troligen bara strömindikering); ingen blinkande statuslampa observerad. Tyder på att firmware inte startat. USB-felsökning hemma.
 - 19:07 CET: Test med GPS/kompass urkopplad: fortfarande inget andra pip. Kringenhet utesluten. Felet bedöms sitta i FC:n (ström finns, ArduPilot startar inte). BOOT-knappen fri. Felsökning via USB hemma.
+
+## Hemma, kväll: omflashning
+- USB visade "SequreH743_BL": startladdaren levde, ArduPilot startade inte.
+- Flashat ArduCopter V4.7.2 (fb773567) via uploader.py, verifiering 100 %. FC startar normalt igen.
+- Alla 1183 parametrar kvar, inklusive kompassoffseten. Backup: `fc/param_backups/2026-11-17_efter_omflashning/`.
+- Grundorsak okänd (korrupt eller kraschande firmware efter omstart). Håll koll på om det händer igen.
