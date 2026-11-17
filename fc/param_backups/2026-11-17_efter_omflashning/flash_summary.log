@@ -1,0 +1,23 @@
+Loaded firmware for 4ab,0, size: 1403664 bytes, waiting for the bootloader...
+If the board does not respond within 1-2 seconds, unplug and re-plug the USB connector.
+Found board 4ab,0 bootloader rev 5 on /dev/cu.usbmodem21201
+Bootloader Protocol: 5
+OTP:
+  type: 
+  idtype: =00
+  vid: 00000000
+  pid: 00000000
+  coa: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+  sn: 002900383430510531333934
+ChipDes:
+  family: STM32H743/753/750
+  revision: V
+Chip:
+  STM32H74x_75x 20036450
+Info:
+  flash size: 1703936
+  ext flash size: 0
+  board_type: 1195
+  board_rev: 0
+Identification complete
+Rebooting.
