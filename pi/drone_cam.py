@@ -738,7 +738,8 @@ def main() -> int:
 
     last = None
     print("Väntar GPS-fix…", flush=True)
-    if args.once and allow_no_gps:
+    if allow_no_gps:
+        # Inomhus/bänk: vänta max 8 s på fix, fortsätt sedan ändå (även utan --once)
         deadline = time.time() + 8
         while time.time() < deadline:
             status.toggle()
