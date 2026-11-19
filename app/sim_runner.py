@@ -145,6 +145,7 @@ class SimRunner:
             _assert_sitl_conn(SITL_CONN)
             log.info("Ansluter till SITL %s", SITL_CONN)
             self._master = connect(SITL_CONN)
+            _raise_on_eof(self._master)
             with self._lock:
                 self.telemetry["conn_state"] = "connected"
                 self.telemetry["connected"] = True
@@ -463,6 +464,25 @@ class SimRunner:
                 outcome=outcome,
                 error=error_text,
             )
+
+
+def _raise_on_eof(master) -> None:
+    """Gör att en stängd SITL-socket kastar i stället för att spinna.
+
+    pymavlinks mavtcp (autoreconnect=False) skriver bara "EOF on TCP socket"
+    till stdout och returnerar b"" när SITL stänger anslutningen. recv_match
+    loopar då tight och fyllde planner.stdout.log (116 GB, 2026-11-17/18)
+    utan att _poll någonsin såg ett fel. Med detta stängs anslutningen och
+    _loop återansluter var 2:a sekund med en varning i planner.log.
+    """
+
+    def _lost(*_args, **_kwargs):
+        raise ConnectionError("SITL stängde TCP-anslutningen (EOF)")
+
+    if hasattr(master, "handle_eof"):
+        master.handle_eof = _lost
+    if hasattr(master, "handle_disconnect"):
+        master.handle_disconnect = _lost
 
 
 def _fin(v):
