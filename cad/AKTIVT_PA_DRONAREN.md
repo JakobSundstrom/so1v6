@@ -19,7 +19,7 @@ faktiskt är printat.
 | Kåpa | v6 | `kapa/SO1V6_kapa_v6_tattu2200_PRINT.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
 | ELRS front clip | v10 | `elrs-front-clip/ELRS_front_clip_v10_print.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
 | GPS-puck | v4 | `gps-puck/SO1V6_gps_puck_v4_PRINT.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
-| GPS-mast bak | v4 | `gps-mast/SO1V6_GPS_mast_rear_v4_print.stl` (även `.FCStd` / `.step`) | PETG (avsett) | okänt – bekräfta med Jakob |
+| GPS-mast bak | v5 | `gps-mast/v5/SO1V6_GPS_mast_rear_v5_print.stl` (utskriftsorienterad, liggande; även `.FCStd` / `.step` / `_mounted.stl`), slicad: `gps-mast/v5/slice/out/SO1V6_GPS_mast_rear_v5_P2S_PETG_styrka.3mf` | PETG (avsett) | aktiv – godkänd av Jakob 2026-11-21, ej printad än. v4 ligger kvar i `gps-mast/` som underlag för v5-skriptet |
 | GPS/ELRS-kombo | senaste (osignerad) | `gps-elrs-combo/SO1V6_GPS_ELRS_combo_full.stl` + `gps_elrs.FCStd` | PETG (avsett) | okänt – bekräfta med Jakob. Kan vara ett tidigare kombinat; separat puck v4 + mast v4 + front clip v10 är den senare uppdelade linjen. |
 | Kamerafäste | 22° v6 | `kamera-faste/camera_mount_22deg_v6_PRINT.stl` | PETG (avsett) | okänt – bekräfta med Jakob |
 | Kameraskydd | v1 | `kamera-skydd/SO1V6_kamera_skydd_v1_PRINT.stl` | PETG (avsett) | okänt – bekräfta med Jakob |

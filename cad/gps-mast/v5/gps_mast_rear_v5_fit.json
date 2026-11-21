@@ -1,0 +1,113 @@
+{
+ "watertight": true,
+ "winding": true,
+ "print_watertight": true,
+ "volume_mm3": 20194.8,
+ "euler": -14,
+ "bodies": 1,
+ "print_bounds": [
+  [
+   0.0,
+   0.14,
+   0.0
+  ],
+  [
+   65.38,
+   57.37,
+   34.0
+  ]
+ ],
+ "fit": {
+  "holder_v11_repo_stl": {
+   "intersect_mm3": 0.0,
+   "min_dist_mm": 0.0,
+   "at": [
+    -7.7,
+    80.6,
+    105.0
+   ]
+  },
+  "Battery_Tattu_RLine_V5_2200_6S": {
+   "intersect_mm3": 0.0,
+   "min_dist_mm": 19.81,
+   "at": [
+    -2.0,
+    73.8,
+    104.0
+   ]
+  },
+  "top-plate": {
+   "intersect_mm3": 0.0,
+   "min_dist_mm": 0.0,
+   "at": [
+    -7.3,
+    80.4,
+    100.0
+   ]
+  },
+  "gps_puck_v4": {
+   "intersect_mm3": 0.0,
+   "min_dist_mm": 0.05,
+   "at": [
+    -16.1,
+    113.4,
+    165.1
+   ]
+  },
+  "standoff7_22mm": {
+   "intersect_mm3": 0.0,
+   "min_dist_mm": 2.0,
+   "at": [
+    13.1,
+    80.3,
+    100.0
+   ]
+  },
+  "standoff8_22mm": {
+   "intersect_mm3": 0.0,
+   "min_dist_mm": 2.0,
+   "at": [
+    -11.7,
+    83.1,
+    100.0
+   ]
+  },
+  "ELRS_front_clip_v10": {
+   "intersect_mm3": 0.0,
+   "min_dist_mm": 999.0,
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  "ny_pi_lada_v11_PWR_IN": {
+   "intersect_mm3": 0.0,
+   "min_dist_mm": 999.0,
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  "ny_pi_lock_v12": {
+   "intersect_mm3": 0.0,
+   "min_dist_mm": 999.0,
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  "holder_v11_excl_clamp_face": {
+   "min_dist_mm": 0.9,
+   "at": [
+    -5.7,
+    76.9,
+    107.7
+   ],
+   "note": "punktsampling, ca 0,1-0,2 mm uppl\u00f6sning"
+  },
+  "motor_axis_min_xy_mm": 75.48
+ }
+}

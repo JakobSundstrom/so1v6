@@ -1,0 +1,7 @@
+[2026-11-21 14:29:38.985506] [0x00007f97637f46c0] [warning] [BambuStudio.cpp:1845 run] cli mode, Current BambuStudio Version 02.09.01.70
+[2026-11-21 14:29:39.025961] [0x00007f97637f46c0] [warning] [BambuStudio.cpp:4326 run] no filament colors found in projects
+[2026-11-21 14:29:39.255007] [0x00007f97637f46c0] [warning] [SupportParameters.hpp:204 SupportParameters] tree support default to organic support
+[2026-11-21 14:29:39.367284] [0x00007f97637f46c0] [warning] [SupportParameters.hpp:204 SupportParameters] tree support default to organic support
+[2026-11-21 14:29:40.503955] [0x00007f97637f46c0] [error]   [GCodeProcessor.cpp:5973 process_T] Invalid T command (T65535).
+[2026-11-21 14:29:40.711190] [0x00007f97637f46c0] [error]   [BambuStudio.cpp:681 glfw_callback] error_code 65544, description: Wayland: Failed to connect to display
+[2026-11-21 14:29:40.711267] [0x00007f97637f46c0] [error]   [BambuStudio.cpp:6667 operator()] glfwInit return error, code 65544
