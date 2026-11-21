@@ -1,0 +1,86 @@
+{
+ "params": {
+  "stem_w": 8.0,
+  "stem_d": 10.0,
+  "plinth_half_w": 5.7,
+  "plinth_top": 110.0,
+  "rear_y1": 100.0,
+  "rear_top": 112.0,
+  "rear_half_w": 15.0,
+  "rear_y0": 87.5,
+  "base_rear_new": 100.0,
+  "fillet_front": 4.0,
+  "gusset_top_z": 124.0
+ },
+ "vol_v4": 12776.6,
+ "vol_v5": 20038.9,
+ "mass_v4_g": 16.2,
+ "mass_v5_g": 25.4,
+ "delta_g": 9.2,
+ "bounds_v5": [
+  [
+   -17.0,
+   73.16,
+   100.0
+  ],
+  [
+   17.0,
+   130.98,
+   165.41
+  ]
+ ],
+ "fit": {
+  "kapa_batterihallare_v11_koncept": {
+   "intersect_mm3": -0.0,
+   "min_dist_all": 0.0,
+   "min_dist_new_geometry": 0.9
+  },
+  "Battery_Tattu_RLine_V5_2200_6S": {
+   "intersect_mm3": 0.0,
+   "min_dist_all": 19.78,
+   "min_dist_new_geometry": 19.93
+  },
+  "top-plate": {
+   "intersect_mm3": 0.0,
+   "min_dist_all": 0.0,
+   "min_dist_new_geometry": 0.0
+  },
+  "gps_puck_v4": {
+   "intersect_mm3": 0.0,
+   "min_dist_all": 0.05,
+   "min_dist_new_geometry": 8.6
+  },
+  "M9N_5883_STEP": {
+   "intersect_mm3": null,
+   "min_dist_all": 1.65,
+   "min_dist_new_geometry": 10.37
+  },
+  "standoff7_22mm": {
+   "intersect_mm3": 0.0,
+   "min_dist_all": 2.0,
+   "min_dist_new_geometry": 7.29
+  },
+  "standoff8_22mm": {
+   "intersect_mm3": 0.0,
+   "min_dist_all": 2.0,
+   "min_dist_new_geometry": 7.32
+  },
+  "DroneLeg_v3_armA": {
+   "intersect_mm3": 0.0,
+   "min_dist_all": 68.3,
+   "min_dist_new_geometry": 68.3
+  },
+  "armA@45": {
+   "intersect_mm3": 0.0,
+   "min_dist_all": 47.56,
+   "min_dist_new_geometry": 51.96
+  },
+  "armD@135": {
+   "intersect_mm3": 0.0,
+   "min_dist_all": 47.56,
+   "min_dist_new_geometry": 51.96
+  }
+ },
+ "motor_axis_min_xy_mm_v4": 75.91,
+ "motor_axis_min_xy_mm_v5": 75.91
+}
