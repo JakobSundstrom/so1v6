@@ -50,3 +50,11 @@ modeller/**/*.weights
 *.pth
 *.onnx
 *.tflite
+
+# Slicer-utskrift, CAD-cache och firmware ska inte checkas in.
+# Redan trackade FreeCAD-backuper (*.FCBak) lämnas orörda i git.
+*.gcode
+*.pkl
+*.apj
+*.FCBak
+*.FCStd1
