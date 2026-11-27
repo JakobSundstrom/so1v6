@@ -1,5 +1,70 @@
 # Ändringslogg
 
+## 2026-11-28 (arbetsflöde, Pilotbotten och GPS-mast v5)
+
+- `TEAM_ARBETSFLODE.md` beskriver roller, vem som frågar vem, grindar
+  och lean. Frågor och godkännanden till Jakob går via Drönarbotten;
+  övriga bottar vänder sig inte direkt till Jakob.
+- Pilotbotten tillagd: uppdragsplanering, waypoints, autonom flygstyrning,
+  SITL och filer under `pilot/`. Ny grind 6 innan en uppdragsfil eller ett
+  autonomt skript körs på riktig drönare. Pilotbotten nås via Drönarbotten.
+- GPS-mast bak v5: grind 3 JA av Rättaren med villkor (`555b98b`).
+  Rättelse från Jakob, dokumenterad i `cad/AKTIVT_PA_DRONAREN.md`
+  (`8a2bf9c`) och `HANDOFF.md` (`ac97974`): v5 är redan printad och
+  monterad, och kompasskalibreringen 24 nov gjordes med v5. Kvar att
+  kontrollera före flygning: insertfästen och stamrot.
+
+## 2026-11-27 (HANDOFF)
+
+- Ny `HANDOFF.md`: överlämning för ny chat (regler, åtkomst, hårdvara
+  och öppna punkter). Ägs av Drönarbotten.
+
+## 2026-11-24 (kompasskalibrering och FC-verktyg)
+
+- Onboard-kompasskalibrering utomhus nära hemmet, sparad efter Jakobs
+  godkännande. Resultat i `loggbok/2026-11-24_kompass.md`: fitness 6,98,
+  COMPASS_OFS −20,9 / 357,6 / 17,8, COMPASS_SCALE 0,80. Kurskontroll i
+  fyra riktningar inom 15° mot sann nord (norr +11°). Kompassen godkänd
+  för delmål 1. Enligt senare rättelse (28 nov) gjordes kalibreringen
+  med GPS-mast v5 monterad.
+- Nya läs-verktyg i `tools/`: `fc_kurs.py` (kursavläsning) och
+  `fc_magcal.py` (onboard mag cal utan autosave).
+
+## 2026-11-22 (FC-hälsokoll)
+
+- `tools/fc_halsokoll.py`: läs-bar hälsokoll av FC via MAVLink på Pi:n
+  (skriver inga parametrar).
+
+## 2026-11-21 (GPS-mast bak v5)
+
+- Skissförslag (tjockare stam, sockel, bakre block, kil) först inte
+  godkänt; v4 förblev aktiv.
+- Därefter FreeCAD-bygge (stam 8×10, sockel, block, kil, fillets),
+  frigångskontroll och slicad 3mf för P2S PETG styrka i
+  `cad/gps-mast/v5/`. `cad/AKTIVT_PA_DRONAREN.md` pekade då på v5 som
+  aktiv (då noterad som ej printad). Print- och monteringsstatus
+  rättades 28 nov, se ovan.
+
+## 2026-11-19 (SITL-socket i ruttplaneraren)
+
+- Stängd SITL-socket kastar nu i stället för att spamma EOF (orsaken
+  till en 116 GB stdout-logg).
+
+## 2026-11-17 (provflygning 1, omflashning och bänktest)
+
+- Fältlogg i `flygningar/2026-11-17_provflygning1/faltlogg.md`: batteri
+  25,12 V (99 %), GPS 3D-fix, PreArm mag-varning. Kompasskalibrering
+  sparad (fitness 8,08). Därefter tappade FC kontakten; ingen flygning
+  genomförd. GPS urkopplad uteslöts, felet bedömdes sitta i FC:n.
+- Hemma: omflashad ArduCopter 4.7.2, FC startar igen. Full
+  parameterbackup (1183 st) i `fc/param_backups/2026-11-17_efter_omflashning/`.
+- Efter omflashning (propellrar av): switchtest av flyglägen godkänt
+  (Stabilize, Alt Hold, Loiter, RTL; arm nekas utan GPS-fix). Motortest
+  2 % godkänt.
+- Bänktest kört genom efterbehandlingspipelinen
+  (`flygningar/2026-11-17_banktest/`). Position 0,0 eller fix under 3
+  räknas som saknad. `drone_cam --allow-no-gps` väntar max 8 s på fix
+  även i kontinuerligt läge (bänktestet fastnade annars).
 ## 2026-11-17 (flygmappar, auto-foto-grind och inställbart avstånd)
 
 - `drone_cam.py` skapar `~/bilder/<YYYY-MM-DD_HHMMSS UTC>/` vid arm, med
