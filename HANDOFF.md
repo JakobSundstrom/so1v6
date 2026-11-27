@@ -41,7 +41,7 @@ Pilotbotten (agent-id a73b6f15-30e8-4e5b-b3d6-ba65d2c65c7e) äger uppdragsplaner
 - Prognos: lördag 28/11 förmiddag nästan vindstilla, −7 °C. Dagsljus ca 09:30–14:00.
 
 ## Öppna punkter
-- GPS-mast v5 (`cad/gps-mast/v5/`) ej printad/provpassad.
+- GPS-mast v5 (`cad/gps-mast/v5/`) printad och monterad på drönaren; kompasskalibreringen 2026-11-24 gjordes med v5 (bekräftat av Jakob 2026-11-28).
 - Kamerabilder mörka/röda/suddiga – kolla om något täcker linsen.
 - Radiotest (sändare på, batteri, utan props) när Jakob vill.
 - Skiss för videoström från Pi via hotspot/Tailscale erbjuden, inget svar.
