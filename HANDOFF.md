@@ -1,6 +1,13 @@
-# SO1V6 – överlämning (2026-11-27)
+# SO1V6 – överlämning (2026-11-28)
 
 Läs denna fil först i en ny chat och fortsätt därifrån. Svara Jakob på svenska, utan tankstreck i löptext.
+
+## Teamet
+Jakob pratar bara med Drönarbotten (projektledare). Drönarbotten delegerar specifika uppgifter till specialistbottarna när det passar och rapporterar tillbaka. Bottarna vänder sig inte direkt till Jakob; allt som behöver Jakobs svar eller godkännande går via Drönarbotten.
+
+Kanal SO1V6-teamet (max 6 medlemmar): Drönarbotten, CAD-botten, Elektronikbotten, AI-botten, GitHub-botten, Rättaren. Roller, grindar och vem som frågar vem står i TEAM_ARBETSFLODE.md.
+
+Pilotbotten (agent-id a73b6f15-30e8-4e5b-b3d6-ba65d2c65c7e) äger uppdragsplanering, waypoints, autonom flygstyrning och SITL-simuleringar under pilot/. Den sitter inte i kanalen utan nås via Drönarbotten. Den skickar aldrig flygpåverkande MAVLink-kommandon (arm, lägesbyte, takeoff, waypoints, RC override, motortest) och skriver aldrig FC-parametrar utan Jakobs uttryckliga ja via Drönarbotten plus Rättarens godkännande. Den frågar Elektronikbotten innan /dev/serial0 används, simulerar i SITL och låter Rättaren granska uppdragsfilen innan något körs på riktig drönare, och planerar bara inom A3.
 
 ## Fasta regler
 - Allt vi gör och skapar läggs i detta repo; boten ansvarar för ordningen. Alla simuleringar pushas hit.
