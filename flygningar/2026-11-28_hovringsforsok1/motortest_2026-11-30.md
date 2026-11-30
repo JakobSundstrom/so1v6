@@ -12,3 +12,13 @@ Parametrar lästa live före test: SERVO_BLH_RVMASK 14, SERVO_BLH_AUTO 1, MOT_PW
 | D | fram vänster | medurs | medurs ✅ |
 
 Slutsats: motorriktningarna är rätt. Felet vid hovringsförsök 1 låg i propellrarna (fel motor och sannolikt upp och ner eller fel typ på C). Nästa: montera rätt propeller per motor (moturs-prop på A och C, medurs-prop på B och D, text uppåt, framkanten lägst i rotationsriktningen), sedan nytt hovringsförsök.
+
+## Del 2: motortest med propellrar (samma kväll)
+Jakobs uttryckliga ja och startsignal per körning, drönaren hållen, handskar.
+- 1 % och 2 % gav för lite kraft att känna. 3 % användes sedan.
+- Sekvenstest (A–D, 3 %, 5 s/motor) visade först luft UPPÅT på alla fyra.
+- Orsak: felaktig kantregel i instruktionen (Drönarbotten sa "tunna kanten först"). Rätt: den tjocka, rundade framkanten går först i rotationsriktningen.
+- Propellrarna monterades om enligt rätt regel (text uppåt, tjock kant först; A och C samma typ, B och D den andra).
+- Nytt sekvenstest 3 %, 5 s/motor: luft NEDÅT på alla fyra. Korrekt.
+
+Slutsats: motorer och propellrar rätt. Nästa: fulladdat varmt batteri, nytt hovringsförsök i dagsljus på A3-plats.
