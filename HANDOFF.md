@@ -42,7 +42,7 @@ Pilotbotten (agent-id a73b6f15-30e8-4e5b-b3d6-ba65d2c65c7e) äger uppdragsplaner
 
 ## Öppna punkter
 - GPS-mast v5 (`cad/gps-mast/v5/`) printad och monterad på drönaren; kompasskalibreringen 2026-11-24 gjordes med v5 (bekräftat av Jakob 2026-11-28).
-- 2026-11-28: hovringsförsök 1 avbrutet utan lyftning (propellrar på fel motorer, C blåser fortfarande uppåt). Se `flygningar/2026-11-28_hovringsforsok1/faltlogg.md`. Nästa: motortest hemma.
+- 2026-11-28: hovringsförsök 1 avbrutet utan lyftning (propellrar på fel motorer, C blåser fortfarande uppåt). Se `flygningar/2026-11-28_hovringsforsok1/faltlogg.md`. Motortest 2026-11-30: alla fyra motorer rätt riktning (se motortest_2026-11-30.md). Nästa: rätt propeller per motor, sedan nytt hovringsförsök.
 - Kamerabilder mörka/röda/suddiga – kolla om något täcker linsen.
 - Radiotest (sändare på, batteri, utan props) när Jakob vill.
 - Skiss för videoström från Pi via hotspot/Tailscale erbjuden, inget svar.

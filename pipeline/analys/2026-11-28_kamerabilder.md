@@ -10,7 +10,10 @@ Underlag: bara befintliga bilder på boxen, Pi och kamera orörda. Kontaktark: `
 | syscheck.jpg | 19/11 | 32/8/4 | 32 | Jämn rödbrun yta med textur, ljusfläck i hörnet |
 | syscheck2.jpg | 22/11 | 128/31/10 | 45 | Samma rödbruna yta, ljusare, ljuskälla nere till höger |
 
-## Slutsats
+## Uppdatering 2026-11-28 efter CAD-botten
+Skydd v1 och fäste v6 ligger utanför synfältet (`cad/kamera-skydd/kamera_skydd_v1_report.json`, `cad/kamera-faste/fov/`). Kameran pekar 22° från lodrätt nedåt, så på bänken ser den underlaget några cm bort. Huvudhypotesen är nu att bilderna visar bord/golv ofokuserat, inte något som täcker linsen. Testbild tas med drönaren ≥1 m över ljust golv eller under hovringen.
+
+## Ursprunglig slutsats
 Kedja: lins → bild → analys. Kameran och sensorn fungerar (26/10-bilden visar en riktig scen). Alla bilder efter monteringen på drönaren visar ingen scen alls, bara en rödbrun, ofokuserad yta som fyller hela bilden och ljusreflexer i ett hörn. Det tyder starkt på att något sitter några mm framför linsen: troligast kameraskyddet v1 eller fästet (22° v6) som skymmer, alternativt att drönaren stod med kameran mot en yta (bord, låda) vid alla tester.
 
 Att det är rött och inte bara mörkt pekar på ljus som går igenom eller reflekteras i ett färgat/halvgenomskinligt material nära linsen. Mörkret är inte i första hand ett exponeringsfel.
