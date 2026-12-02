@@ -46,5 +46,6 @@ Pilotbotten (agent-id a73b6f15-30e8-4e5b-b3d6-ba65d2c65c7e) äger uppdragsplaner
 - Kamerabilder mörka/röda/suddiga – kolla om något täcker linsen.
 - Radiotest (sändare på, batteri, utan props) när Jakob vill.
 - Skiss för videoström från Pi via hotspot/Tailscale erbjuden, inget svar.
+- Webhook från Pi (Jakob sa ja 2026-12-01): skissa nästa gång Pi:n är igång. Pi gör utgående HTTPS POST till en webhook-rutin bara vid tillståndsändring (uppstart/online med status, disarm efter flygning så loggar/bilder kan analyseras, larm som överhettning/fullt SD/kraschad drone-cam). Ingen tät heartbeat. Rör inte wifi/Tailscale, och webhooken får aldrig skicka FC-kommandon eller skriva parametrar.
 - Senare: batteri till storage efter flygning, BATT_AMP_PERVLT-kalibrering, orsak firmwarekrasch, TTPLA + Colab-träning, blur-tröskel, USB-backfeed-diod, rött LED-test, städa ~/fcflash på Mac, FreeCAD på Lars Mac, Skellefteå Kraft RFI.
 - Rutin: veckocheck måndagar 09:00 om delmål.
