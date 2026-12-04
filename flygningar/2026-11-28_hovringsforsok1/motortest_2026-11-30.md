@@ -11,7 +11,7 @@ Parametrar lästa live före test: SERVO_BLH_RVMASK 14, SERVO_BLH_AUTO 1, MOT_PW
 | C | bak vänster | moturs | moturs ✅ |
 | D | fram vänster | medurs | medurs ✅ |
 
-Slutsats: motorriktningarna är rätt. Felet vid hovringsförsök 1 låg i propellrarna (fel motor och sannolikt upp och ner eller fel typ på C). Nästa: montera rätt propeller per motor (moturs-prop på A och C, medurs-prop på B och D, text uppåt, framkanten lägst i rotationsriktningen), sedan nytt hovringsförsök.
+Slutsats: motorriktningarna är rätt. Felet vid hovringsförsök 1 låg i propellrarna (fel motor och sannolikt upp och ner eller fel typ på C). Nästa: montera rätt propeller per motor (moturs-prop på A och C, medurs-prop på B och D, text uppåt, ~~framkanten lägst i rotationsriktningen~~ [rättat 2026-12-04: den tjocka, rundade framkanten går först i rotationsriktningen och ligger högre än den tunna bakkanten, se granskning/2026-12-04_antaganden.md]), sedan nytt hovringsförsök.
 
 ## Del 2: motortest med propellrar (samma kväll)
 Jakobs uttryckliga ja och startsignal per körning, drönaren hållen, handskar.

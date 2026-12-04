@@ -25,6 +25,6 @@ Avbrutet 17:11 av Jakob. Ingen lyftning, inga skador.
 
 ## Nästa steg
 1. Hemma utan propellrar: motortest 2 % en motor åt gången (kräver Jakobs ja) och verifiera att C snurrar moturs.
-2. Kontrollera att varje propeller matchar sin motor (framkant lägst i rotationsriktningen), text uppåt.
+2. Kontrollera att varje propeller matchar sin motor (~~framkant lägst i rotationsriktningen~~ [rättat 2026-12-04: tjocka, rundade framkanten först i rotationsriktningen, den ligger högre än bakkanten; se granskning/2026-12-04_antaganden.md]), text uppåt.
 3. Läs live SERVO_BLH_RVMASK (läsning misslyckades 16:13 p.g.a. serieport upptagen).
 4. Balansladda till 25,2 V, förvara varmt. Nästa försök i dagsljus, ≥20 m från metall.

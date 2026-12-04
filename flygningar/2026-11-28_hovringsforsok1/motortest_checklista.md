@@ -5,7 +5,9 @@ Syfte: ta reda på varför vänster bak (C) fortfarande blåser uppåt efter pro
 ## Kedja
 Motorns rotationsriktning (ESC/DShot, SERVO_BLH_RVMASK) → rätt propellertyp på rätt motor → propellern rättvänd (text uppåt) → luft blåser nedåt → lyft.
 
-## Förväntat (ArduCopter Quad X, motortestets bokstäver medurs från höger fram)
+## Förväntat (motortestets bokstäver medurs från höger fram)
+
+[Rättat 2026-12-04: FC har FRAME_TYPE 12 = Quad X (BetaFlight), inte vanlig Quad X. Motornumren nedan var Quad X-numrering. Med FRAME_TYPE 12 gäller motor 1 = höger bak (B), 2 = höger fram (A), 3 = vänster bak (C), 4 = vänster fram (D). Riktningarna är desamma. Källa: ArduPilot connect-escs-and-motors, diagram QUAD X (BETAFLIGHT).]
 | Test | Plats | Motor nr | Ska snurra | Propeller |
 |---|---|---|---|---|
 | A | höger fram | 1 | moturs (CCW) | CCW-prop |
