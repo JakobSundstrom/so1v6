@@ -1,5 +1,12 @@
 # Ändringslogg
 
+## 2026-12-04 (dokumentation efter fredagsgranskning)
+
+- Dokumentationsrättelser efter granskning av antaganden, godkända av
+  Jakob. Propellrar, batterihållare v11 och GPS-mast v5 bekräftade som
+  monterade. Dagsljusregel och varning i `fc_magcal.py` tillagda. Se
+  `granskning/2026-12-04_antaganden.md`.
+
 ## 2026-11-28 (arbetsflöde, Pilotbotten och GPS-mast v5)
 
 - `TEAM_ARBETSFLODE.md` beskriver roller, vem som frågar vem, grindar

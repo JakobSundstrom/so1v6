@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Startar onboard-kompasskalibrering UTAN autosave och loggar progress/rapport.
-Sparar inget. Acceptera separat med MAV_CMD_DO_ACCEPT_MAG_CAL efter godkännande."""
+Sparar inget. Acceptera separat med MAV_CMD_DO_ACCEPT_MAG_CAL efter godkännande.
+
+VARNING: Skriptet skickar MAV_CMD_DO_START_MAG_CAL till FC, alltså ett
+skrivande kommando, inte bara läsning. Får bara köras efter Jakobs
+uttryckliga ja. Skriptet skickar inte MAV_CMD_DO_CANCEL_MAG_CAL.
+"""
 import time
 from pymavlink import mavutil
 m = mavutil.mavlink_connection('/dev/serial0', baud=115200)

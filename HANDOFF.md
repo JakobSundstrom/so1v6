@@ -1,4 +1,4 @@
-# SO1V6 – överlämning (2026-11-28)
+# SO1V6 – överlämning (2026-12-04)
 
 Läs denna fil först i en ny chat och fortsätt därifrån. Svara Jakob på svenska, utan tankstreck i löptext.
 
@@ -18,6 +18,7 @@ Pilotbotten (agent-id a73b6f15-30e8-4e5b-b3d6-ba65d2c65c7e) äger uppdragsplaner
 - Installera inget på Jakobs Mac. Ingen AI ombord; träning på Colab.
 - Förklaringar: kedja → delar → undantag → checklista.
 - Certifikat A1/A3: utomhus bara i A3 (~850 g AUW, ≥150 m från bebyggelse, inga oinblandade).
+- Ingen flygning efter civil skymning utan grön blinkande lampa (UAS.OPEN.060(2)(g)). I Skellefteå slutar civil skymning ca 15:00 i december.
 
 ## Åtkomst
 - Pi Zero 2 W `jakobpi`, Tailscale <pi-tailscale-ip>, `ssh jakobpi-ts` från boxen (nyckel ~/.ssh/<pi-ssh-key>).
@@ -36,13 +37,14 @@ Pilotbotten (agent-id a73b6f15-30e8-4e5b-b3d6-ba65d2c65c7e) äger uppdragsplaner
 ## Status delmål 1 (flygbar och säker)
 - Klart: batteriparametrar, failsafe, flyglägen, FENCE+RTL, ESC/firmware omflashad.
 - Kompass KLAR 2026-11-24, se `loggbok/2026-11-24_kompass.md` (fitness 7,0, OFS −21/358/18, scale 0,80; 4 riktningar inom 15° mot sann nord, norr +11°).
-- Propellrar monterade, dras åt en sista gång på plats.
-- Kvar: hitta A3-plats (kolla LFV drönarkarta + markägare), fulladdat varmt batteri, sändare på → RC, GPS 3D-fix, PreArm grön, snabb kurskontroll (sann nord), kort hovring 1–2 m i 1–2 min, loggad.
-- Prognos: lördag 28/11 förmiddag nästan vindstilla, −7 °C. Dagsljus ca 09:30–14:00.
+- Propellrar monterade och verifierade. Jakob bekräftade 2026-12-04 att alla sitter rätt efter bytet A↔B och C↔D: alla roterar rätt och har rätt blad åt rätt håll (tjock, rundad framkant först i rotationsriktningen). Inspektera sprickor och muttrar före nästa försök, och dra åt en sista gång på plats.
+- Batterihållare v11 och GPS-mast v5 (senaste versionerna i cad/) sitter monterade (bekräftat av Jakob 2026-12-04). Vilken GPS-puck och vilket ELRS front clip som sitter är inte bekräftat.
+- Kvar före hovringsförsök 2: Rättarens grind 3 på batterihållare v11 (inklusive dragprov); ny parameterbackup och failsafe-genomgång (senaste backupen är från 17/11, kompassen kalibrerades 24/11; MOT_BAT_VOLT_MIN/MAX är 0, BATT_FS på rå spänning, FS_THR_ENABLE); propellerinspektion; vägning och tyngdpunkt; A3-plats (LFV drönarkarta + markägare) i dagsljus före civil skymning; fulladdat varmt batteri (25,2 V); sändare på → RC, GPS 3D-fix, PreArm grön, snabb kurskontroll (sann nord); kort hovring 1–2 m i 1–2 min, loggad.
 
 ## Öppna punkter
-- GPS-mast v5 (`cad/gps-mast/v5/`) printad och monterad på drönaren; kompasskalibreringen 2026-11-24 gjordes med v5 (bekräftat av Jakob 2026-11-28).
-- 2026-11-28: hovringsförsök 1 avbrutet utan lyftning (propellrar på fel motorer, C blåser fortfarande uppåt). Se `flygningar/2026-11-28_hovringsforsok1/faltlogg.md`. Motortest 2026-11-30: alla fyra motorer rätt riktning (se motortest_2026-11-30.md). Propellrar ommonterade och verifierade med motortest (luft nedåt på alla fyra). Nästa: nytt hovringsförsök. Regel: tjocka kanten först i rotationsriktningen.
+- GPS-mast v5 (`cad/gps-mast/v5/`, senaste versionen i cad/) printad och monterad på drönaren (bekräftat av Jakob 2026-11-28 och igen 2026-12-04). Kompasskalibreringen 2026-11-24 gjordes med v5.
+- Batterihållare v11 (senaste versionen i cad/) sitter monterad (bekräftat av Jakob 2026-12-04). Vilken GPS-puck och vilket ELRS front clip som sitter är inte bekräftat.
+- 2026-11-28: hovringsförsök 1 avbrutet utan lyftning. Se `flygningar/2026-11-28_hovringsforsok1/faltlogg.md`. Motortest 2026-11-30: alla fyra motorer rätt riktning och luft nedåt (se motortest_2026-11-30.md). Jakob bekräftade 2026-12-04 att propellrarna sitter rätt efter bytet A↔B och C↔D: alla roterar rätt och har rätt blad åt rätt håll. Regel: den tjocka, rundade framkanten först i rotationsriktningen.
 - Kamerabilder mörka/röda/suddiga – kolla om något täcker linsen.
 - Radiotest (sändare på, batteri, utan props) när Jakob vill.
 - Skiss för videoström från Pi via hotspot/Tailscale erbjuden, inget svar.

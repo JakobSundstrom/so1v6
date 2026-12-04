@@ -13,12 +13,12 @@ Vad som sitter (eller ska sitta) på drönaren just nu finns i
 |---|---|---|
 | `pi-lada/` | v11 | Pi Zero 2 W-låda med USB/PWR-in. Referensritning i `referens/`. |
 | `pi-lock/` | v12 | Lock till v11-lådan. |
-| `batterihallare/` | v11 | Koncept för Tattu 2200, status provpassning. |
+| `batterihallare/` | v11 | Senaste hållaren, monterad enligt Jakob 2026-12-04. Tattu 2200. Filnamnet säger fortfarande provpassning. Grind 3 hos Rättaren krävs innan hovringsförsök 2. |
 | `kapa/` | v6 (Tattu 2200) | Ingen separat FCStd; genereras från Python. Äldre v3–v5, rundad, stealth m.m. i arkiv. |
 | `elrs-front-clip/` | v10 | Gällande ELRS-fäste framtill. |
 | `elrs-pocket/` | v14 (senaste fickan) | Tidigare fick-linje, ersatt av front clip. |
 | `gps-puck/` | v4 | |
-| `gps-mast/` | v4 | Bakre mast. M9N-modulreferens i `referens-m9n/`. |
+| `gps-mast/` | v5 | Bakre mast, senaste versionen, monterad enligt Jakob 2026-12-04. v4 ligger kvar i mappen som underlag för v5-skriptet, sitter inte på drönaren. M9N-modulreferens i `referens-m9n/`. |
 | `gps-elrs-combo/` | senaste osignerade | Tidigare kombinat GPS+ELRS; se aktiv-tabellen. |
 | `kamera-faste/` | 22° v6 | Kilfäste. |
 | `kamera-skydd/` | v1 | |
