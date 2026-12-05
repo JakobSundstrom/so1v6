@@ -21,11 +21,11 @@ Pilotbotten (agent-id a73b6f15-30e8-4e5b-b3d6-ba65d2c65c7e) äger uppdragsplaner
 - Ingen flygning efter civil skymning utan grön blinkande lampa (UAS.OPEN.060(2)(g)). I Skellefteå slutar civil skymning ca 15:00 i december.
 
 ## Åtkomst
-- Pi Zero 2 W `jakobpi`, Tailscale <pi-tailscale-ip>, `ssh jakobpi-ts` från boxen (nyckel ~/.ssh/<pi-ssh-key>).
+- Pi Zero 2 W `<pi-hostname>`, Tailscale <pi-tailscale-ip>, `ssh <pi-ssh-alias>` från boxen (nyckel <pi-ssh-key>).
 - Box-tailscaled måste startas manuellt efter omstart:
   `cd /home/box/tailscale && nohup ./tailscaled --tun=userspace-networking --state=/home/box/tailscale/tailscaled.state --socket=/home/box/tailscale/tailscaled.sock --statedir=/home/box/tailscale >> tailscaled.log 2>&1 &`
-- scp: `-o "ProxyCommand=/home/box/tailscale/tailscale --socket=/home/box/tailscale/tailscaled.sock nc %h %p" -i ~/.ssh/<pi-ssh-key>`
-- Wifi: <home-ssid> (prio 10), hotspot "<phone-hotspot>" (prio 0, 2,4 GHz) – verifierat att Pi byter automatiskt ute.
+- scp: `-o "ProxyCommand=/home/box/tailscale/tailscale --socket=/home/box/tailscale/tailscaled.sock nc %h %p" -i <pi-ssh-key>`
+- Wifi: <home-ssid> (prio 10), hotspot <phone-hotspot> (prio 0, 2,4 GHz) – verifierat att Pi byter automatiskt ute.
 - MAVLink: /dev/serial0 115200. Stoppa kameran först: `export XDG_RUNTIME_DIR=/run/user/$(id -u); systemctl --user stop drone-cam` (starta igen efteråt).
 - /tmp på Pi töms vid omstart: kopiera `tools/fc_kurs.py` → /tmp/hdg.py, `tools/fc_halsokoll.py` → /tmp/chk.py. Använd inte `pkill -f <namn>` inne i ssh-kommandot (dödar egna skalet).
 

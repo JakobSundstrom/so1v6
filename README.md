@@ -1,5 +1,7 @@
 # SO1V6 – inspektionsdrönare
 
+SO1V6 is a custom power-line inspection drone running ArduPilot, with a Raspberry Pi Zero 2 W and an IMX477 camera on board. Post-flight image processing runs on a separate computer, not on the aircraft. Status: prototype, not yet flown.
+
 Prototyp för inspektion av kraftledningar (kamera vinklad ~30° åt sidan, 20–30 m sidoavstånd).
 Raspberry Pi Zero 2 W + IMX477-kamera ombord, ArduPilot-flygkontroller, styrs via korta kommandon.
 
